@@ -34,7 +34,7 @@ private:
 	using ReaderLock = rftl::shared_lock<rftl::shared_mutex>;
 	using WriterLock = rftl::unique_lock<rftl::shared_mutex>;
 	using HandlerDefinitionsByPriority = rftl::vector<HandlerEntry>;
-	using SeverityMasksByCategoryKey = rftl::unordered_map<CategoryKey, SeverityMask, math::NullTerminatedStringHash>;
+	using SeverityMasksByCategoryKey = rftl::unordered_map<CategoryKey, SeverityMask, math::NullTerminatedStringHash, rftl::equal_to<rftl::string_view>>;
 
 
 	//
