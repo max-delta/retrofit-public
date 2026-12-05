@@ -203,7 +203,7 @@ private:
 ///////////////////////////////////////////////////////////////////////////////
 
 template<typename Element>
-inline typename versioned_iterator<Element> operator+( ptrdiff_t offset, versioned_iterator<Element> const& iter )
+inline versioned_iterator<Element> operator+( ptrdiff_t offset, versioned_iterator<Element> const& iter )
 {
 	return iter + offset;
 }
