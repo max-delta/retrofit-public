@@ -145,6 +145,11 @@ public:
 		return *mPtr;
 	}
 
+	Element& operator[]( ptrdiff_t offset ) const
+	{
+		return *( operator+( offset ) );
+	}
+
 	bool operator<( versioned_iterator const& rhs ) const
 	{
 		assert_compatibility( rhs );
@@ -194,6 +199,14 @@ private:
 	container_version const* mContainerVersion = nullptr;
 	container_version mIteratorVersion = {};
 };
+
+///////////////////////////////////////////////////////////////////////////////
+
+template<typename Element>
+inline typename versioned_iterator<Element> operator+( ptrdiff_t offset, versioned_iterator<Element> const& iter )
+{
+	return iter + offset;
+}
 
 ///////////////////////////////////////////////////////////////////////////////
 }
