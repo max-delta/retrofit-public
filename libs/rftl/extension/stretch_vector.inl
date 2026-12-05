@@ -299,7 +299,12 @@ inline typename stretch_vector<Element, ElementCapacity, Alignment>::iterator st
 {
 	if( mStretch.has_value() )
 	{
-		return make_iter( *mStretch->begin() );
+		typename underlying_stretch::iterator const stretchIter = mStretch->begin();
+		if( stretchIter == mStretch->end() )
+		{
+			return end();
+		}
+		return make_iter( *stretchIter );
 	}
 	return make_iter( *mFixed.begin() );
 }
@@ -311,7 +316,12 @@ inline typename stretch_vector<Element, ElementCapacity, Alignment>::const_itera
 {
 	if( mStretch.has_value() )
 	{
-		return make_const_iter( *mStretch->begin() );
+		typename underlying_stretch::const_iterator const stretchIter = mStretch->begin();
+		if( stretchIter == mStretch->end() )
+		{
+			return end();
+		}
+		return make_const_iter( *stretchIter );
 	}
 	return make_const_iter( *mFixed.begin() );
 }
@@ -607,7 +617,12 @@ inline typename stretch_vector<Element, ElementCapacity, Alignment>::iterator st
 
 	if( mStretch.has_value() )
 	{
-		return make_iter( *mStretch->erase( mStretch->begin() + distance ) );
+		typename underlying_stretch::iterator const stretchIter = mStretch->erase( mStretch->begin() + distance );
+		if( stretchIter == mStretch->end() )
+		{
+			return end();
+		}
+		return make_iter( *stretchIter );
 	}
 
 	return make_iter( *mFixed.erase( mFixed.begin() + distance ) );
