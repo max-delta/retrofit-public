@@ -3,6 +3,7 @@
 
 #include "core/macros.h"
 
+#include "rftl/extension/stretch_set.h"
 #include "rftl/unordered_set"
 #include "rftl/vector"
 
@@ -65,11 +66,15 @@ enum : FocusEventType
 };
 }
 
+// Used for stretch-container sizing
+inline constexpr size_t kFocusDepthGuess = 10;
+inline constexpr size_t kContainerCountGuess = 20;
+
 using ContainerID = uint64_t;
 inline constexpr ContainerID kInvalidContainerID = 0;
 inline constexpr ContainerID kRootContainerID = 1;
 using ContainerIDList = rftl::vector<ContainerID>;
-using ContainerIDSet = rftl::unordered_set<ContainerID>;
+using ContainerIDSet = rftl::stretch_set<ContainerID, kContainerCountGuess>;
 
 using AnchorID = uint64_t;
 inline constexpr AnchorID kInvalidAnchorID = 0;

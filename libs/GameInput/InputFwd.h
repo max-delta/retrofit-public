@@ -5,6 +5,10 @@
 namespace RF::input {
 ///////////////////////////////////////////////////////////////////////////////
 
+// Used for stretch-container sizing
+inline constexpr size_t kPlayerCountGuess = 4;
+inline constexpr size_t kLayerCountGuess = 5;
+
 using RawCommandType = uint64_t;
 constexpr RawCommandType kInvalidRawCommand = 0;
 using RawSignalType = uint64_t;

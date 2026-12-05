@@ -7,6 +7,9 @@
 namespace RF::sync {
 ///////////////////////////////////////////////////////////////////////////////
 
+// Used for stretch-container sizing
+inline constexpr size_t kStreamCountGuess = 10;
+
 using ConnectionIdentifier = comm::EndpointIdentifier;
 inline constexpr ConnectionIdentifier kInvalidConnectionIdentifier = {};
 

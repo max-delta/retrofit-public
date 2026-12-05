@@ -16,6 +16,7 @@
 #include "core/ptr/default_creator.h"
 
 #include "rftl/extension/transparent_lookup.h"
+#include "rftl/extension/stretch_set.h"
 
 
 namespace RF::ui {
@@ -334,7 +335,7 @@ void ContainerManager::DebugRender( bool uzeZlayers, bool includeAnchors, bool i
 	static constexpr gfx::ppu::DepthLayer kFocusOffset = -2;
 
 	FocusTree::ConstNodeStack const focusStack = mFocusManager->GetFocusTree().GetCurrentFocusStack();
-	rftl::unordered_set<ContainerID> focusedContainers;
+	rftl::stretch_set<ContainerID, kFocusDepthGuess> focusedContainers;
 	for( WeakPtr<FocusTreeNode const> const& node : focusStack )
 	{
 		focusedContainers.emplace( node->GetContainerID() );

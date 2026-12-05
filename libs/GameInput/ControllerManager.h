@@ -6,9 +6,9 @@
 
 #include "core/ptr/unique_ptr.h"
 
+#include "rftl/extension/stretch_set.h"
 #include "rftl/vector"
 #include "rftl/unordered_map"
-#include "rftl/unordered_set"
 
 
 namespace RF::input {
@@ -23,8 +23,8 @@ class GAMEINPUT_API ControllerManager
 	//
 	// Types and constants
 public:
-	using PlayerIDs = rftl::unordered_set<PlayerID>;
-	using LayerIDs = rftl::unordered_set<LayerID>;
+	using PlayerIDs = rftl::stretch_set<PlayerID, kPlayerCountGuess>;
+	using LayerIDs = rftl::stretch_set<LayerID, kLayerCountGuess>;
 
 #if RF_IS_ALLOWED( RF_CONFIG_INPUT_DEBUG_ACCESS )
 	using DebugPeekInputDeviceHandles = rftl::vector<WeakPtr<InputDevice const>>;

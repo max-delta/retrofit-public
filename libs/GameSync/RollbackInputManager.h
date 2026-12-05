@@ -2,6 +2,7 @@
 #include "project.h"
 
 #include "GameSync/InputFwd.h"
+#include "GameSync/SyncFwd.h"
 #include "GameSync/RollbackInputPack.h"
 
 #include "Rollback/InputStream.h"
@@ -10,6 +11,7 @@
 
 #include "core/ptr/weak_ptr.h"
 
+#include "rftl/extension/stretch_set.h"
 #include "rftl/shared_mutex"
 #include "rftl/unordered_set"
 #include "rftl/vector"
@@ -29,7 +31,7 @@ public:
 	using Controller = input::RollbackController;
 	using Passthrough = input::PassthroughController;
 
-	using StreamIdentifiers = rftl::unordered_set<rollback::InputStreamIdentifier, math::DirectHash>;
+	using StreamIdentifiers = rftl::stretch_set<rollback::InputStreamIdentifier, kStreamCountGuess>;
 
 private:
 	using ReaderWriterMutex = rftl::shared_mutex;

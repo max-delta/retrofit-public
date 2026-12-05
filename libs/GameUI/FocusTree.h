@@ -6,6 +6,8 @@
 #include "core/ptr/weak_ptr.h"
 #include "core/ptr/unique_ptr.h"
 
+#include "rftl/extension/stretch_vector.h"
+
 
 namespace RF::ui {
 ///////////////////////////////////////////////////////////////////////////////
@@ -46,10 +48,10 @@ class GAMEUI_API FocusTree
 	RF_NO_COPY( FocusTree );
 
 	//
-	// Types
+	// Types and constants
 public:
-	using NodeStack = rftl::vector<WeakPtr<FocusTreeNode>>;
-	using ConstNodeStack = rftl::vector<WeakPtr<FocusTreeNode const>>;
+	using NodeStack = rftl::stretch_vector<WeakPtr<FocusTreeNode>, kFocusDepthGuess>;
+	using ConstNodeStack = rftl::stretch_vector<WeakPtr<FocusTreeNode const>, kFocusDepthGuess>;
 
 private:
 	using BackingNodeStorage = rftl::vector<UniquePtr<FocusTreeNode>>;
