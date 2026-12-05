@@ -132,6 +132,8 @@ public:
 	reference emplace_back( Args&&... args );
 	void pop_back();
 
+	template<class... Args>
+	iterator emplace( const_iterator pos, Args&&... args );
 	iterator insert( const_iterator pos, const value_type& value );
 	iterator insert( const_iterator pos, value_type&& value );
 	iterator erase( const_iterator pos );
@@ -153,6 +155,10 @@ private:
 	void extract( InputIterator first, InputIterator term );
 	void grow( size_type growthAmount );
 	void grow( size_type growthAmount, value_type const& value );
+
+	// Returns unconstructed memory
+	iterator insert_raw( const_iterator pos );
+
 
 	//
 	// Private data

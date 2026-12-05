@@ -522,6 +522,28 @@ TEST( StretchVector, ValueWipe )
 
 
 
+TEST( StretchVector, Emplace )
+{
+	rftl::stretch_vector<Proxy, 3> sa;
+	ASSERT_TRUE( sa.size() == 0 );
+	sa.emplace( sa.end(), 2 );
+	ASSERT_TRUE( sa.size() == 1 );
+	ASSERT_TRUE( sa.data()[0] == 2 );
+	sa.emplace( sa.end(), 7 );
+	ASSERT_TRUE( sa.size() == 2 );
+	ASSERT_TRUE( sa.data()[0] == 2 );
+	ASSERT_TRUE( sa.data()[1] == 7 );
+	sa.emplace( sa.begin() + 1, 5 );
+	ASSERT_TRUE( sa.size() == 3 );
+	ASSERT_TRUE( sa.data()[0] == 2 );
+	ASSERT_TRUE( sa.data()[1] == 5 );
+	ASSERT_TRUE( sa.data()[2] == 7 );
+	sa.clear();
+	ASSERT_TRUE( sa.size() == 0 );
+}
+
+
+
 TEST( StretchVector, Insert )
 {
 	rftl::stretch_vector<Proxy, 3> sa;
@@ -533,6 +555,11 @@ TEST( StretchVector, Insert )
 	ASSERT_TRUE( sa.size() == 2 );
 	ASSERT_TRUE( sa.data()[0] == 2 );
 	ASSERT_TRUE( sa.data()[1] == 7 );
+	sa.insert( sa.begin() + 1, 5 );
+	ASSERT_TRUE( sa.size() == 3 );
+	ASSERT_TRUE( sa.data()[0] == 2 );
+	ASSERT_TRUE( sa.data()[1] == 5 );
+	ASSERT_TRUE( sa.data()[2] == 7 );
 	sa.clear();
 	ASSERT_TRUE( sa.size() == 0 );
 }

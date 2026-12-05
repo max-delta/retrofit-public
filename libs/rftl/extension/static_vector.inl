@@ -513,6 +513,17 @@ inline void static_vector<Element, ElementCapacity, Alignment>::pop_back()
 
 
 template<typename Element, size_t ElementCapacity, size_t Alignment>
+template<class... Args>
+inline static_vector<Element, ElementCapacity, Alignment>::iterator static_vector<Element, ElementCapacity, Alignment>::emplace( const_iterator pos, Args&&... args )
+{
+	iterator const mutablePos = insert_raw( pos );
+	new( mutablePos ) Element( args... );
+	return mutablePos;
+}
+
+
+
+template<typename Element, size_t ElementCapacity, size_t Alignment>
 inline typename static_vector<Element, ElementCapacity, Alignment>::iterator static_vector<Element, ElementCapacity, Alignment>::insert( const_iterator pos, const value_type& value )
 {
 	value_type copy = value;
@@ -524,23 +535,8 @@ inline typename static_vector<Element, ElementCapacity, Alignment>::iterator sta
 template<typename Element, size_t ElementCapacity, size_t Alignment>
 inline typename static_vector<Element, ElementCapacity, Alignment>::iterator static_vector<Element, ElementCapacity, Alignment>::insert( const_iterator pos, value_type&& value )
 {
-	RF_ASSERT( pos >= begin() );
-	RF_ASSERT( pos <= end() );
-	RF_ASSERT( m_CurrentSize < fixed_capacity );
-	for( iterator iter = end(); iter > pos; iter-- )
-	{
-		iterator dest = iter;
-		iterator source = iter - 1;
-		if( dest != end() )
-		{
-			dest->~Element();
-		}
-		new( dest ) Element( rftl::move( *source ) );
-		source->~Element();
-	}
-	iterator const mutablePos = const_cast<iterator>( pos );
+	iterator const mutablePos = insert_raw( pos );
 	new( mutablePos ) Element( rftl::move( value ) );
-	m_CurrentSize++;
 	return mutablePos;
 }
 
@@ -683,6 +679,30 @@ inline void static_vector<Element, ElementCapacity, Alignment>::grow( size_type 
 	{
 		push_back( value );
 	}
+}
+
+
+
+template<typename Element, size_t ElementCapacity, size_t Alignment>
+inline static_vector<Element, ElementCapacity, Alignment>::iterator static_vector<Element, ElementCapacity, Alignment>::insert_raw( const_iterator pos )
+{
+	RF_ASSERT( pos >= begin() );
+	RF_ASSERT( pos <= end() );
+	RF_ASSERT( m_CurrentSize < fixed_capacity );
+	for( iterator iter = end(); iter > pos; iter-- )
+	{
+		iterator dest = iter;
+		iterator source = iter - 1;
+		if( dest != end() )
+		{
+			dest->~Element();
+		}
+		new( dest ) Element( rftl::move( *source ) );
+		source->~Element();
+	}
+	iterator const mutablePos = const_cast<iterator>( pos );
+	m_CurrentSize++;
+	return mutablePos;
 }
 
 ///////////////////////////////////////////////////////////////////////////////

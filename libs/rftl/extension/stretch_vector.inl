@@ -549,6 +549,28 @@ inline void stretch_vector<Element, ElementCapacity, Alignment>::pop_back()
 
 
 template<typename Element, size_t ElementCapacity, size_t Alignment>
+template<class... Args>
+inline typename stretch_vector<Element, ElementCapacity, Alignment>::iterator stretch_vector<Element, ElementCapacity, Alignment>::emplace( const_iterator pos, Args&&... args )
+{
+	ptrdiff_t const distance = pos - cbegin();
+
+	if( mStretch.has_value() )
+	{
+		return make_iter( *mStretch->emplace( mStretch->begin() + distance, args... ) );
+	}
+
+	if( mFixed.size() + 1 > mFixed.max_size() )
+	{
+		stretch();
+		return make_iter( *mStretch->emplace( mStretch->begin() + distance, args... ) );
+	}
+
+	return make_iter( *mFixed.emplace( mFixed.begin() + distance, args... ) );
+}
+
+
+
+template<typename Element, size_t ElementCapacity, size_t Alignment>
 inline typename stretch_vector<Element, ElementCapacity, Alignment>::iterator stretch_vector<Element, ElementCapacity, Alignment>::insert( const_iterator pos, const value_type& value )
 {
 	value_type copy = value;
