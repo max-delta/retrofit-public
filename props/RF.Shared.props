@@ -8,6 +8,10 @@
 	</PropertyGroup>
 
 	<PropertyGroup>
+		<!--Something to consider for the future, perhaps-->
+		<!--<UseMultiToolTask>true</UseMultiToolTask>-->
+		<!--<EnforceProcessCountAcrossBuilds>true</EnforceProcessCountAcrossBuilds>-->
+		
 		<!--Incremental linking is great for iteration speed, but leaves a bunch
 			of crap in the binaries for padding and patching, and is also
 			incompatible with COMDAT folding-->
