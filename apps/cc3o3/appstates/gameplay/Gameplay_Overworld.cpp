@@ -34,6 +34,9 @@
 #include "PPU/TileLayerCSVLoader.h"
 #include "PPU/Viewport.h"
 
+RF_TODO_ANNOTATION( "This should be handled by a Scene instead" );
+#include "PPU/AssetLifetime.h"
+
 #include "Timing/FrameClock.h"
 
 #include "core_component/TypedObjectRef.h"
@@ -66,6 +69,9 @@ struct Gameplay_Overworld::InternalState
 	gfx::PPUTimer mTimerCloudA = {};
 	gfx::PPUTimer mTimerCloudB = {};
 	overworld::Overworld::Areas mAreas;
+
+	RF_TODO_ANNOTATION( "This should be handled by a Scene instead" );
+	rftl::deque<gfx::ppu::AssetLifetime> mAssetLifetimes;
 
 	gfx::ppu::Viewport mViewport = {};
 
@@ -102,6 +108,23 @@ void Gameplay_Overworld::OnEnter( AppStateChangeContext& context )
 		gfx::ManagedTilesetID const terrainID = ppu.QueueDeferredLoadRequest<gfx::ppu::AssetType::Tileset>( "terrain", map.mTerrainTilesetPath );
 		gfx::ManagedTilesetID const cloud1ID = ppu.QueueDeferredLoadRequest<gfx::ppu::AssetType::Tileset>( "cloud1", map.mCloud1TilesetPath );
 		gfx::ManagedTilesetID const cloud2ID = ppu.QueueDeferredLoadRequest<gfx::ppu::AssetType::Tileset>( "cloud2", map.mCloud2TilesetPath );
+
+		RF_TODO_ANNOTATION( "This should be handled by a Scene instead" );
+		internalState.mAssetLifetimes.emplace_back(
+			app::gGraphics,
+			gfx::ppu::AssetLifetime::DestroyMode::Deferred,
+			gfx::ppu::AssetType::Tileset,
+			"terrain" );
+		internalState.mAssetLifetimes.emplace_back(
+			app::gGraphics,
+			gfx::ppu::AssetLifetime::DestroyMode::Deferred,
+			gfx::ppu::AssetType::Tileset,
+			"cloud1" );
+		internalState.mAssetLifetimes.emplace_back(
+			app::gGraphics,
+			gfx::ppu::AssetLifetime::DestroyMode::Deferred,
+			gfx::ppu::AssetType::Tileset,
+			"cloud2" );
 
 		gfx::ppu::TileLayer& land = internalState.mTerrainLand;
 		gfx::ppu::TileLayer& cloudA = internalState.mTerrainCloudA;
