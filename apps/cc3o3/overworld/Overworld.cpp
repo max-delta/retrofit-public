@@ -3,6 +3,7 @@
 
 #include "cc3o3/overworld/OverworldDesc.h"
 #include "cc3o3/resource/ResourceLoad.h"
+#include "cc3o3/scene/SceneLoader.h"
 
 #include "AppCommon_GraphicalClient/Common.h"
 
@@ -55,14 +56,11 @@ Overworld Overworld::LoadFromDesc( file::VFSPath const& descPath )
 		}
 	}
 
-	retVal.mTerrainTilesetPath = file::VFSPath::CreatePathFromString( desc.mTerrainTilesetPath );
-	retVal.mTerrainTilemapPath = file::VFSPath::CreatePathFromString( desc.mTerrainTilemapPath );
-	retVal.mCloud1TilesetPath = file::VFSPath::CreatePathFromString( desc.mCloud1TilesetPath );
-	retVal.mCloud1TilemapPath = file::VFSPath::CreatePathFromString( desc.mCloud1TilemapPath );
-	retVal.mCloud2TilesetPath = file::VFSPath::CreatePathFromString( desc.mCloud2TilesetPath );
-	retVal.mCloud2TilemapPath = file::VFSPath::CreatePathFromString( desc.mCloud2TilemapPath );
-	retVal.mCloud1ParallaxDelay = desc.mCloud1ParallaxDelay;
-	retVal.mCloud2ParallaxDelay = desc.mCloud1ParallaxDelay;
+	// Scene
+	retVal.mScene =
+		scene::SceneLoader::LoadFromDesc(
+			file::VFSPath::CreatePathFromString(
+				desc.mScenePath ) );
 
 	// Areas
 	retVal.mAreas.reserve( desc.mAreas.size() );

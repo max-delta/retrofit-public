@@ -34,9 +34,6 @@
 #include "PPU/TileLayerCSVLoader.h"
 #include "PPU/Viewport.h"
 
-RF_TODO_ANNOTATION( "This should be handled by a Scene instead" );
-#include "PPU/AssetLifetime.h"
-
 #include "Timing/FrameClock.h"
 
 #include "core_component/TypedObjectRef.h"
@@ -55,23 +52,17 @@ struct Gameplay_Overworld::InternalState
 	RF_NO_COPY( InternalState );
 	InternalState() = default;
 
-	static constexpr gfx::ppu::DepthLayer kLayerTerrain = 100;
-	static constexpr gfx::ppu::DepthLayer kLayerAreaDebug = 20;
-	static constexpr gfx::ppu::DepthLayer kLayerCharStart = 10;
-	static constexpr gfx::ppu::DepthLayer kLayerAreaLabel = -20;
-	static constexpr gfx::ppu::DepthLayer kLayerCloudStart = -50;
-	static constexpr gfx::ppu::DepthLayer kLayerDebugOverlay = -70;
+	static constexpr gfx::ppu::DepthLayer kLayerTerrain = 25;
+	static constexpr gfx::ppu::DepthLayer kLayerAreaDebug = 10;
+	static constexpr gfx::ppu::DepthLayer kLayerCharStart = 0;
+	static constexpr gfx::ppu::DepthLayer kLayerAreaLabel = -10;
+	static constexpr gfx::ppu::DepthLayer kLayerClouds = -25;
+	static constexpr gfx::ppu::DepthLayer kLayerDebugOverlay = gfx::ppu::kNearestLayer;
 
 	math::Bitmap mCollisionMap{ ExplicitDefaultConstruct{} };
-	gfx::ppu::TileLayer mTerrainLand = {};
-	gfx::ppu::TileLayer mTerrainCloudA = {};
-	gfx::ppu::TileLayer mTerrainCloudB = {};
-	gfx::PPUTimer mTimerCloudA = {};
-	gfx::PPUTimer mTimerCloudB = {};
+	scene::Scene mScene;
 	overworld::Overworld::Areas mAreas;
-
-	RF_TODO_ANNOTATION( "This should be handled by a Scene instead" );
-	rftl::deque<gfx::ppu::AssetLifetime> mAssetLifetimes;
+	rftl::vector<gfx::PPUTimer> mParallaxTimers;
 
 	gfx::ppu::Viewport mViewport = {};
 
@@ -86,12 +77,11 @@ void Gameplay_Overworld::OnEnter( AppStateChangeContext& context )
 	mInternalState = DefaultCreator<InternalState>::Create();
 	InternalState& internalState = *mInternalState;
 
-	gfx::ppu::PPUController& ppu = *app::gGraphics;
 	file::VFS& vfs = *app::gVfs;
 	campaign::CampaignManager& campaign = *gCampaignManager;
 
 	// Load overworld
-	overworld::Overworld const map = campaign.LoadDataForOverworld();
+	overworld::Overworld map = campaign.LoadDataForOverworld();
 
 	// Setup collision
 	{
@@ -105,76 +95,29 @@ void Gameplay_Overworld::OnEnter( AppStateChangeContext& context )
 
 	// Setup terrain
 	{
-		gfx::ManagedTilesetID const terrainID = ppu.QueueDeferredLoadRequest<gfx::ppu::AssetType::Tileset>( "terrain", map.mTerrainTilesetPath );
-		gfx::ManagedTilesetID const cloud1ID = ppu.QueueDeferredLoadRequest<gfx::ppu::AssetType::Tileset>( "cloud1", map.mCloud1TilesetPath );
-		gfx::ManagedTilesetID const cloud2ID = ppu.QueueDeferredLoadRequest<gfx::ppu::AssetType::Tileset>( "cloud2", map.mCloud2TilesetPath );
+		scene::Scene& sceneRef = internalState.mScene;
+		sceneRef = rftl::move( map.mScene );
 
-		RF_TODO_ANNOTATION( "This should be handled by a Scene instead" );
-		internalState.mAssetLifetimes.emplace_back(
-			app::gGraphics,
-			gfx::ppu::AssetLifetime::DestroyMode::Deferred,
-			gfx::ppu::AssetType::Tileset,
-			"terrain" );
-		internalState.mAssetLifetimes.emplace_back(
-			app::gGraphics,
-			gfx::ppu::AssetLifetime::DestroyMode::Deferred,
-			gfx::ppu::AssetType::Tileset,
-			"cloud1" );
-		internalState.mAssetLifetimes.emplace_back(
-			app::gGraphics,
-			gfx::ppu::AssetLifetime::DestroyMode::Deferred,
-			gfx::ppu::AssetType::Tileset,
-			"cloud2" );
+		bool const loaded = sceneRef.LoadResources( app::gGraphics, vfs, "gameplay_overworld" );
+		RFLOG_TEST_AND_NOTIFY( loaded, nullptr, RFCAT_CC3O3, "Failed to load resources for overworld scene" );
 
-		gfx::ppu::TileLayer& land = internalState.mTerrainLand;
-		gfx::ppu::TileLayer& cloudA = internalState.mTerrainCloudA;
-		gfx::ppu::TileLayer& cloudB = internalState.mTerrainCloudB;
-		gfx::PPUTimer& timerA = internalState.mTimerCloudA;
-		gfx::PPUTimer& timerB = internalState.mTimerCloudB;
-
-		land = {};
-		land.mTilesetReference = terrainID;
-		land.mTileZoomFactor = gfx::ppu::TileLayer::kTileZoomFactor_Normal;
-		land.mXCoord = 0;
-		land.mYCoord = 0;
-		land.mZLayer = InternalState::kLayerTerrain;
-		land.mHorizontalWrapping = false;
-		land.mVerticalWrapping = false;
-		land.mLooping = true;
+		internalState.mParallaxTimers.reserve( sceneRef.mLayers.size() );
+		for( scene::Layer& sceneLayer : sceneRef.mLayers )
 		{
-			bool const loadSuccess = gfx::ppu::TileLayerCSVLoader::LoadTiles( land, vfs, map.mTerrainTilemapPath );
-			RF_ASSERT( loadSuccess );
-		}
+			bool const inSafeDepthRanges = //
+				sceneLayer.mDepth >= InternalState::kLayerTerrain ||
+				sceneLayer.mDepth <= InternalState::kLayerClouds;
+			RFLOG_TEST_AND_NOTIFY( inSafeDepthRanges, nullptr, RFCAT_CC3O3,
+				"Layer is at depth {}, outside of safe ranges",
+				sceneLayer.mDepth );
 
-		cloudA = {};
-		cloudA.mTilesetReference = cloud1ID;
-		cloudA.mTileZoomFactor = gfx::ppu::TileLayer::kTileZoomFactor_Normal;
-		cloudA.mXCoord = 0;
-		cloudA.mYCoord = 0;
-		cloudA.mZLayer = InternalState::kLayerCloudStart - 0;
-		cloudA.mHorizontalWrapping = true;
-		cloudA.mVerticalWrapping = true;
-		cloudA.mLooping = true;
-		{
-			bool const loadSuccess = gfx::ppu::TileLayerCSVLoader::LoadTiles( cloudA, vfs, map.mCloud1TilemapPath );
-			RF_ASSERT( loadSuccess );
-		}
-		timerA.mMaxTimeIndex = map.mCloud1ParallaxDelay;
+			gfx::ppu::TileLayer& tileLayer = sceneLayer.mResources.mTileLayer;
+			tileLayer.mHorizontalWrapping = true;
+			tileLayer.mVerticalWrapping = true;
 
-		cloudB = {};
-		cloudB.mTilesetReference = cloud2ID;
-		cloudB.mTileZoomFactor = gfx::ppu::TileLayer::kTileZoomFactor_Normal;
-		cloudB.mXCoord = 0;
-		cloudB.mYCoord = 0;
-		cloudB.mZLayer = InternalState::kLayerCloudStart - 1;
-		cloudB.mHorizontalWrapping = true;
-		cloudB.mVerticalWrapping = true;
-		cloudB.mLooping = true;
-		{
-			bool const loadSuccess = gfx::ppu::TileLayerCSVLoader::LoadTiles( cloudB, vfs, map.mCloud2TilemapPath );
-			RF_ASSERT( loadSuccess );
+			gfx::PPUTimer& timer = internalState.mParallaxTimers.emplace_back();
+			timer.mMaxTimeIndex = sceneLayer.mParallax;
 		}
-		timerB.mMaxTimeIndex = map.mCloud2ParallaxDelay;
 	}
 
 	// Setup overworld characters
@@ -517,13 +460,15 @@ void Gameplay_Overworld::OnTick( AppStateTickContext& context )
 	ppu.ApplyViewport( internalState.mViewport );
 
 	// Draw terrain
+	size_t const numLayers = internalState.mScene.mLayers.size();
+	RF_ASSERT( internalState.mParallaxTimers.size() == numLayers );
+	for( size_t i = 0; i < numLayers; i++ )
 	{
-		gfx::ppu::TileLayer& land = internalState.mTerrainLand;
-		gfx::ppu::TileLayer& cloudA = internalState.mTerrainCloudA;
-		gfx::ppu::TileLayer& cloudB = internalState.mTerrainCloudB;
-		gfx::PPUTimer& timerA = internalState.mTimerCloudA;
-		gfx::PPUTimer& timerB = internalState.mTimerCloudB;
+		scene::Layer& sceneLayer = internalState.mScene.mLayers.at( i );
+		gfx::ppu::TileLayer& tileLayer = sceneLayer.mResources.mTileLayer;
+		gfx::PPUTimer& timer = internalState.mParallaxTimers.at( i );
 
+		// Apply parallax
 		constexpr auto parallax =
 			[](
 				gfx::ppu::PPUController const& ppu,
@@ -548,16 +493,16 @@ void Gameplay_Overworld::OnTick( AppStateTickContext& context )
 				}
 			}
 		};
-		parallax( ppu, cloudA, timerA );
-		parallax( ppu, cloudB, timerB );
+		if( sceneLayer.mParallax != 0 )
+		{
+			parallax( ppu, sceneLayer.mResources.mTileLayer, timer );
+		}
 
-		land.Animate();
-		cloudA.Animate();
-		cloudB.Animate();
+		// Animate the tiles
+		tileLayer.Animate();
 
-		ppu.DrawTileLayer( land );
-		ppu.DrawTileLayer( cloudA );
-		ppu.DrawTileLayer( cloudB );
+		// Render the layer
+		ppu.DrawTileLayer( tileLayer );
 	}
 
 	// Process areas

@@ -1,6 +1,8 @@
 #pragma once
 #include "cc3o3/overworld/Area.h"
 
+#include "GameScene/Scene.h"
+
 #include "PlatformFilesystem/VFSPath.h"
 
 #include "core_math/Bitmap.h"
@@ -11,6 +13,9 @@ namespace RF::cc::overworld {
 
 class Overworld
 {
+	RF_NO_COPY( Overworld );
+	RF_DEFAULT_MOVE( Overworld );
+
 	//
 	// Types and constants
 public:
@@ -29,14 +34,7 @@ public:
 	// Public data
 public:
 	math::Bitmap mCollisionMap{ ExplicitDefaultConstruct{} };
-	file::VFSPath mTerrainTilesetPath;
-	file::VFSPath mTerrainTilemapPath;
-	file::VFSPath mCloud1TilesetPath;
-	file::VFSPath mCloud1TilemapPath;
-	file::VFSPath mCloud2TilesetPath;
-	file::VFSPath mCloud2TilemapPath;
-	uint8_t mCloud1ParallaxDelay = 0;
-	uint8_t mCloud2ParallaxDelay = 0;
+	scene::Scene mScene;
 	Areas mAreas;
 };
 
