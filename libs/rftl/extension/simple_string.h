@@ -2,6 +2,7 @@
 #include "core/compiler.h"
 #include "core/macros.h"
 
+#include "rftl/string"
 #include "rftl/string_view"
 #include "rftl/memory"
 

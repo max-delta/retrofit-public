@@ -352,7 +352,7 @@ SegmentedIdentifier<rftl::basic_string<CharT>> CreateIdentifierFromString( rftl:
 {
 	SegmentedIdentifier<rftl::basic_string<CharT>> retVal;
 
-	typename SegmentedIdentifier<rftl::basic_string<CharT>>::Element elementBuilder;
+	rftl::basic_string<CharT> elementBuilder;
 	elementBuilder.reserve( identifier.size() );
 
 	for( CharT const& ch : identifier )
@@ -377,14 +377,14 @@ SegmentedIdentifier<rftl::basic_string<CharT>> CreateIdentifierFromString( rftl:
 
 
 template<typename CharT, CharT DelimiterT>
-rftl::string CreateStringFromIdentifer( SegmentedIdentifier<rftl::basic_string<CharT>> const& identifier )
+rftl::basic_string<CharT> CreateStringFromIdentifer( SegmentedIdentifier<rftl::basic_string<CharT>> const& identifier )
 {
-	rftl::stringstream ss;
+	rftl::basic_stringstream<CharT> ss;
 
 	size_t const numElements = identifier.NumElements();
 	for( size_t i = 0; i < numElements; i++ )
 	{
-		typename SegmentedIdentifier<rftl::basic_string<CharT>>::Element const& element = identifier.GetElement( i );
+		rftl::basic_string<CharT> const& element = identifier.GetElement( i );
 
 		if( i != 0 )
 		{

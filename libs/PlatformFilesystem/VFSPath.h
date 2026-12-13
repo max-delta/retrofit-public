@@ -28,7 +28,7 @@ public:
 
 	// Gets the extensions after and including the first dot in the final
 	//  element (if present)
-	PLATFORMFILESYSTEM_API rftl::string GetTrailingExtensions() const;
+	PLATFORMFILESYSTEM_API rftl::string_view GetTrailingExtensions() const;
 
 	// Removes everything after the first dot in the final element (if present)
 	PLATFORMFILESYSTEM_API VFSPath& RemoveTrailingExtensions();

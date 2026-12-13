@@ -181,7 +181,7 @@ LocEngine::Keymap LocEngine::LoadKeymapFromFile( file::VFS const& vfs, file::VFS
 	RFLOG_DEBUG( path, RFCAT_LOCALIZATION, "Loading keymap from file" );
 
 	char separator = serialization::CsvReader::kDefaultSeparator;
-	rftl::string extension = path.GetTrailingExtensions();
+	rftl::string_view const extension = path.GetTrailingExtensions();
 	if( extension == ".keymap.psv" )
 	{
 		// PSV (pipe-separated values)

@@ -26,7 +26,7 @@ VFSPath::VFSPath( SegmentedIdentifier<rftl::string> const& path )
 
 
 
-rftl::string VFSPath::GetTrailingExtensions() const
+rftl::string_view VFSPath::GetTrailingExtensions() const
 {
 	if( m_ElementList.empty() )
 	{
@@ -34,15 +34,15 @@ rftl::string VFSPath::GetTrailingExtensions() const
 	}
 
 	// Find first dot
-	rftl::string const& lastElement = m_ElementList.back();
+	rftl::string_view const lastElement = m_ElementList.back();
 	size_t const firstDotIndex = lastElement.find_first_of( '.', 0 );
-	if( firstDotIndex == rftl::string::npos )
+	if( firstDotIndex == rftl::string_view::npos )
 	{
 		return {};
 	}
 
 	// Substring
-	return lastElement.substr( firstDotIndex, rftl::string::npos );
+	return lastElement.substr( firstDotIndex, rftl::string_view::npos );
 }
 
 
@@ -55,15 +55,16 @@ VFSPath& VFSPath::RemoveTrailingExtensions()
 	}
 
 	// Find first dot
-	rftl::string& lastElement = m_ElementList.back();
+	rftl::string_view const lastElement = m_ElementList.back();
 	size_t const firstDotIndex = lastElement.find_first_of( '.', 0 );
-	if( firstDotIndex == rftl::string::npos )
+	if( firstDotIndex == rftl::string_view::npos )
 	{
 		return *this;
 	}
 
 	// Shrink
-	lastElement.resize( firstDotIndex, '?' );
+	rftl::string_view const trimmed = lastElement.substr( 0, firstDotIndex );
+	m_ElementList.back() = trimmed;
 
 	return *this;
 }

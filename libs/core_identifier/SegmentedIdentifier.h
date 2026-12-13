@@ -93,7 +93,7 @@ protected:
 template<typename CharT, CharT DelimiterT>
 SegmentedIdentifier<rftl::basic_string<CharT>> CreateIdentifierFromString( rftl::basic_string_view<CharT> path );
 template<typename CharT, CharT DelimiterT>
-rftl::string CreateStringFromIdentifer( SegmentedIdentifier<rftl::basic_string<CharT>> const& identifier );
+rftl::basic_string<CharT> CreateStringFromIdentifer( SegmentedIdentifier<rftl::basic_string<CharT>> const& identifier );
 
 ///////////////////////////////////////////////////////////////////////////////
 }
