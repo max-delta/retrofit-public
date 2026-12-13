@@ -40,11 +40,7 @@ struct TitleScreen::InternalState
 	InternalState() = default;
 
 	scene::Scene mScene = {};
-
-	gfx::ppu::TileLayer* mBackgroundBack = nullptr;
-	gfx::ppu::TileLayer* mBackgroundMid = nullptr;
-	gfx::PPUTimer mTimerBack = {};
-	gfx::PPUTimer mTimerMid = {};
+	rftl::vector<gfx::PPUTimer> mParallaxTimers;
 
 	AppStateManager mAppStateManager;
 };
@@ -56,46 +52,27 @@ void TitleScreen::OnEnter( AppStateChangeContext& context )
 	mInternalState = DefaultCreator<InternalState>::Create();
 	InternalState& internalState = *mInternalState;
 
-	// Load scene desc
-	scene::Layer* backPtr = nullptr;
-	scene::Layer* midPtr = nullptr;
+	// Setup background
 	{
 		scene::Scene& scene = internalState.mScene;
 
 		file::VFSPath const& scenePath = paths::UIScenes().GetChild( "title_screen.oo" );
 
 		scene = scene::SceneLoader::LoadFromDesc( scenePath );
-		scene.LoadResources( app::gGraphics, *app::gVfs, "main_menu" );
+		bool const loaded = scene.LoadResources( app::gGraphics, *app::gVfs, "main_menu" );
+		RFLOG_TEST_AND_NOTIFY( loaded, nullptr, RFCAT_CC3O3, "Failed to load resources for title screen scene" );
 
-		backPtr = scene.FindFirstOfMutable( "back" );
-		midPtr = scene.FindFirstOfMutable( "mid" );
-		RFLOG_TEST_AND_FATAL( backPtr != nullptr, scenePath, RFCAT_CC3O3, "Expected 'back' layer" );
-		RFLOG_TEST_AND_FATAL( midPtr != nullptr, scenePath, RFCAT_CC3O3, "Expected 'mid' layer" );
+		internalState.mParallaxTimers.reserve( scene.mLayers.size() );
+		for( scene::Layer& sceneLayer : scene.mLayers )
+		{
+			gfx::ppu::TileLayer& tileLayer = sceneLayer.mResources.mTileLayer;
+			tileLayer.mHorizontalWrapping = true;
+			tileLayer.mVerticalWrapping = false;
+
+			gfx::PPUTimer& timer = internalState.mParallaxTimers.emplace_back();
+			timer.mMaxTimeIndex = sceneLayer.mParallax;
+		}
 	}
-
-	// Setup background
-	{
-		internalState.mBackgroundBack = &backPtr->mResources.mTileLayer;
-		internalState.mBackgroundMid = &midPtr->mResources.mTileLayer;
-
-		gfx::ppu::TileLayer& back = *internalState.mBackgroundBack;
-		gfx::ppu::TileLayer& mid = *internalState.mBackgroundMid;
-		gfx::PPUTimer& timerBack = internalState.mTimerBack;
-		gfx::PPUTimer& timerMid = internalState.mTimerMid;
-
-		back.mXCoord = 0;
-		back.mYCoord = 0;
-		back.mHorizontalWrapping = true;
-		back.mVerticalWrapping = false;
-		timerBack.mMaxTimeIndex = backPtr->mParallax;
-
-		mid.mXCoord = 0;
-		mid.mYCoord = 0;
-		mid.mHorizontalWrapping = true;
-		mid.mVerticalWrapping = false;
-		timerMid.mMaxTimeIndex = midPtr->mParallax;
-	}
-
 
 	// Start sub-states
 	AppStateManager& appStateMan = internalState.mAppStateManager;
@@ -125,12 +102,15 @@ void TitleScreen::OnTick( AppStateTickContext& context )
 	gfx::ppu::PPUController& ppu = *app::gGraphics;
 
 	// Draw background
+	size_t const numLayers = internalState.mScene.mLayers.size();
+	RF_ASSERT( internalState.mParallaxTimers.size() == numLayers );
+	for( size_t i = 0; i < numLayers; i++ )
 	{
-		gfx::ppu::TileLayer& back = *internalState.mBackgroundBack;
-		gfx::ppu::TileLayer& mid = *internalState.mBackgroundMid;
-		gfx::PPUTimer& timerBack = internalState.mTimerBack;
-		gfx::PPUTimer& timerMid = internalState.mTimerMid;
+		scene::Layer& sceneLayer = internalState.mScene.mLayers.at( i );
+		gfx::ppu::TileLayer& tileLayer = sceneLayer.mResources.mTileLayer;
+		gfx::PPUTimer& timer = internalState.mParallaxTimers.at( i );
 
+		// Apply parallax
 		constexpr auto parallax =
 			[](
 				gfx::ppu::PPUController const& ppu,
@@ -147,14 +127,16 @@ void TitleScreen::OnTick( AppStateTickContext& context )
 				}
 			}
 		};
-		parallax( ppu, back, timerBack );
-		parallax( ppu, mid, timerMid );
+		if( sceneLayer.mParallax != 0 )
+		{
+			parallax( ppu, sceneLayer.mResources.mTileLayer, timer );
+		}
 
-		back.Animate();
-		mid.Animate();
+		// Animate the tiles
+		tileLayer.Animate();
 
-		ppu.DrawTileLayer( back );
-		ppu.DrawTileLayer( mid );
+		// Render the layer
+		ppu.DrawTileLayer( tileLayer );
 	}
 
 	// Tick sub-states
