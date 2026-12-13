@@ -12,6 +12,7 @@ struct GAMESCENE_API LayerDesc
 {
 	rftl::string mTileset;
 	rftl::string mTileLayer;
+	rftl::string mRole;
 	rftl::string mMode;
 	int8_t mDepth = 0;
 	uint8_t mParallax = 0;

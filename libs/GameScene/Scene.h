@@ -75,7 +75,8 @@ public:
 public:
 	file::VFSPath mTilesetPath;
 	file::VFSPath mTileLayerPath;
-	rftl::string mMode;
+	rftl::simple_string mRole;
+	rftl::simple_string mMode;
 	int8_t mDepth = 0;
 	uint8_t mParallax = 0;
 
@@ -115,10 +116,10 @@ public:
 		rftl::string_view resourcePrefix );
 	bool UnloadResources();
 
-	// Runs a filter on the mode, meant to be used for a common case of looking
+	// Runs a filter on the role, meant to be used for a common case of looking
 	//  for a specific layer when there should only be one of them
-	Layer const* FindFirstOf( rftl::string_view mode ) const;
-	Layer* FindFirstOfMutable( rftl::string_view mode );
+	Layer const* FindFirstOf( rftl::string_view role ) const;
+	Layer* FindFirstOfMutable( rftl::string_view role );
 
 
 	//

@@ -107,6 +107,7 @@ Scene Scene::CreateFromDesc( SceneDesc const& desc )
 		Layer layer = {};
 		layer.mTilesetPath = file::VFSPath::CreatePathFromString( entityDesc.mTileset );
 		layer.mTileLayerPath = file::VFSPath::CreatePathFromString( entityDesc.mTileLayer );
+		layer.mRole = entityDesc.mRole;
 		layer.mMode = entityDesc.mMode;
 		layer.mDepth = entityDesc.mDepth;
 		layer.mParallax = entityDesc.mParallax;
@@ -152,11 +153,11 @@ bool Scene::UnloadResources()
 
 
 
-Layer const* Scene::FindFirstOf( rftl::string_view mode ) const
+Layer const* Scene::FindFirstOf( rftl::string_view role ) const
 {
 	for( Layer const& layer : mLayers )
 	{
-		if( layer.mMode == mode )
+		if( layer.mRole == role )
 		{
 			return &layer;
 		}
@@ -166,9 +167,9 @@ Layer const* Scene::FindFirstOf( rftl::string_view mode ) const
 
 
 
-Layer* Scene::FindFirstOfMutable( rftl::string_view mode )
+Layer* Scene::FindFirstOfMutable( rftl::string_view role )
 {
-	return const_cast<Layer*>( FindFirstOf( mode ) );
+	return const_cast<Layer*>( FindFirstOf( role ) );
 }
 
 ///////////////////////////////////////////////////////////////////////////////

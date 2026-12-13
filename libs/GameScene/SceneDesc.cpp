@@ -12,6 +12,7 @@ RFTYPE_CREATE_META( RF::scene::LayerDesc )
 	using RF::scene::LayerDesc;
 	RFTYPE_META().ExtensionProperty( "mTileset", &LayerDesc::mTileset );
 	RFTYPE_META().ExtensionProperty( "mTileLayer", &LayerDesc::mTileLayer );
+	RFTYPE_META().ExtensionProperty( "mRole", &LayerDesc::mRole );
 	RFTYPE_META().ExtensionProperty( "mMode", &LayerDesc::mMode );
 	RFTYPE_META().RawProperty( "mDepth", &LayerDesc::mDepth );
 	RFTYPE_META().RawProperty( "mParallax", &LayerDesc::mParallax );
