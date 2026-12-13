@@ -95,14 +95,14 @@ void Gameplay_Overworld::OnEnter( AppStateChangeContext& context )
 
 	// Setup terrain
 	{
-		scene::Scene& sceneRef = internalState.mScene;
-		sceneRef = rftl::move( map.mScene );
+		scene::Scene& scene = internalState.mScene;
+		scene = rftl::move( map.mScene );
 
-		bool const loaded = sceneRef.LoadResources( app::gGraphics, vfs, "gameplay_overworld" );
+		bool const loaded = scene.LoadResources( app::gGraphics, vfs, "gameplay_overworld" );
 		RFLOG_TEST_AND_NOTIFY( loaded, nullptr, RFCAT_CC3O3, "Failed to load resources for overworld scene" );
 
-		internalState.mParallaxTimers.reserve( sceneRef.mLayers.size() );
-		for( scene::Layer& sceneLayer : sceneRef.mLayers )
+		internalState.mParallaxTimers.reserve( scene.mLayers.size() );
+		for( scene::Layer& sceneLayer : scene.mLayers )
 		{
 			bool const inSafeDepthRanges = //
 				sceneLayer.mDepth >= InternalState::kLayerTerrain ||
