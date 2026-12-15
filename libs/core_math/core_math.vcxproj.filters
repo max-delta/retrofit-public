@@ -26,6 +26,7 @@
 		<ClInclude Include="Color3u8.h" />
 		<ClInclude Include="ColorFwd.h" />
 		<ClInclude Include="Color4a5.h" />
+		<ClInclude Include="ColorSource.h" />
 	</ItemGroup>
 	<ItemGroup>
 		<ClCompile Include="stdafx.cpp" />
@@ -42,6 +43,7 @@
 		<ClCompile Include="Ratio.cpp" />
 		<ClCompile Include="Color3u8.cpp" />
 		<ClCompile Include="Color4a5.cpp" />
+		<ClCompile Include="ColorSource.cpp" />
 	</ItemGroup>
 	<ItemGroup>
 		<None Include="Vector2.inl" />
