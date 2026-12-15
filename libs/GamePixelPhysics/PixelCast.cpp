@@ -19,7 +19,7 @@ using StepAttempts = rftl::static_vector<Coord, 3>;
 
 Coord GetStep( Direction::Value direction )
 {
-	using namespace Direction;
+	using namespace math::compass::Direction;
 
 	switch( direction )
 	{
@@ -41,6 +41,7 @@ Coord GetStep( Direction::Value direction )
 			return Coord( -1, 1 );
 		case Invalid:
 			return Coord( 0, 0 );
+		case RF_FINE_CARDINAL_SWITCH_SUPPRESSION:
 		default:
 			RF_DBGFAIL();
 			return Coord( 0, 0 );
@@ -134,7 +135,7 @@ Coord PixelCast::CardinalStepCast(
 {
 	details::StepAttempts attempts;
 	{
-		using namespace Direction;
+		using namespace math::compass::Direction;
 
 		auto const addAttempt = [&attempts, &pos]( Value dir ) -> void //
 		{
@@ -179,6 +180,7 @@ Coord PixelCast::CardinalStepCast(
 				addAttempt( West );
 				break;
 			case Invalid:
+			case RF_FINE_CARDINAL_SWITCH_SUPPRESSION:
 			default:
 				RF_DBGFAIL();
 				break;
@@ -198,7 +200,7 @@ Coord PixelCast::SlideStepCast(
 {
 	details::StepAttempts attempts;
 	{
-		using namespace Direction;
+		using namespace math::compass::Direction;
 
 		auto const addAttempt = [&attempts, &pos]( Value dir ) -> void //
 		{
@@ -250,6 +252,7 @@ Coord PixelCast::SlideStepCast(
 				addAttempt( West );
 				break;
 			case Invalid:
+			case RF_FINE_CARDINAL_SWITCH_SUPPRESSION:
 			default:
 				RF_DBGFAIL();
 				break;

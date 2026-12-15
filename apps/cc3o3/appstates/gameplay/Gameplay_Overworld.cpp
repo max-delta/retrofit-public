@@ -123,6 +123,7 @@ void Gameplay_Overworld::OnEnter( AppStateChangeContext& context )
 	// Setup overworld characters
 	{
 		using namespace state;
+		using namespace math::compass::Direction;
 
 		// Get the active party characters
 		rftl::array<state::MutableObjectRef, company::kActiveTeamSize> const activePartyCharacters =
@@ -140,9 +141,9 @@ void Gameplay_Overworld::OnEnter( AppStateChangeContext& context )
 
 			// Clear movement
 			comp::OverworldMovement& movement = *character.GetMutableComponentInstanceT<comp::OverworldMovement>();
-			movement.mCurPos.mPrimary = phys::Direction::South;
-			movement.mCurPos.mSecondary = phys::Direction::Invalid;
-			movement.mCurPos.mLatent = phys::Direction::Invalid;
+			movement.mCurPos.mPrimary = South;
+			movement.mCurPos.mSecondary = Invalid;
+			movement.mCurPos.mLatent = Invalid;
 			movement.mCurPos.mMoving = false;
 		}
 	}
@@ -220,6 +221,8 @@ void Gameplay_Overworld::OnExit( AppStateChangeContext& context )
 
 void Gameplay_Overworld::OnTick( AppStateTickContext& context )
 {
+	using namespace math::compass::Direction;
+
 	InternalState& internalState = *mInternalState;
 	gfx::ppu::PPUController& ppu = *app::gGraphics;
 	campaign::CampaignManager& campaign = *gCampaignManager;
@@ -279,7 +282,7 @@ void Gameplay_Overworld::OnTick( AppStateTickContext& context )
 		[&pawnMovementPtr] //
 		( phys::Direction::Value moveStart, phys::Direction::Value moveStop ) -> void //
 	{
-		using namespace enable_bitwise_enums;
+		using namespace math::compass::Direction;
 
 		RF_ASSERT( pawnMovementPtr != nullptr );
 		state::comp::OverworldMovement& pawnMovement = *pawnMovementPtr;
@@ -296,13 +299,13 @@ void Gameplay_Overworld::OnTick( AppStateTickContext& context )
 			primary = curPos.mPrimary;
 			secondary = curPos.mSecondary;
 			latent = curPos.mLatent;
-			RF_ASSERT( primary != phys::Direction::Invalid );
+			RF_ASSERT( primary != Invalid );
 		}
 		else
 		{
-			primary = phys::Direction::Invalid;
-			secondary = phys::Direction::Invalid;
-			latent = phys::Direction::Invalid;
+			primary = Invalid;
+			secondary = Invalid;
+			latent = Invalid;
 		}
 		phys::DirectionLogic::UpdateStack(
 			primary, secondary, latent,
@@ -310,21 +313,21 @@ void Gameplay_Overworld::OnTick( AppStateTickContext& context )
 
 		// Are we moving?
 		phys::Direction::Value desiredMovement = primary | secondary;
-		if( desiredMovement == phys::Direction::Invalid )
+		if( desiredMovement == Invalid )
 		{
 			// Standing only, not actually moving
-			RF_ASSERT( primary == phys::Direction::Invalid );
+			RF_ASSERT( primary == Invalid );
 			( (void)curPos.mPrimary ); // Don't change, used for visuals
-			RF_ASSERT( secondary == phys::Direction::Invalid );
+			RF_ASSERT( secondary == Invalid );
 			curPos.mSecondary = secondary;
-			RF_ASSERT( latent == phys::Direction::Invalid );
+			RF_ASSERT( latent == Invalid );
 			curPos.mLatent = latent;
 			curPos.mMoving = false;
 		}
 		else
 		{
 			// Moving
-			RF_ASSERT( primary != phys::Direction::Invalid );
+			RF_ASSERT( primary != Invalid );
 			curPos.mPrimary = primary;
 			curPos.mSecondary = secondary;
 			curPos.mLatent = latent;
@@ -333,11 +336,11 @@ void Gameplay_Overworld::OnTick( AppStateTickContext& context )
 	};
 	auto const onMoveStart = [&onMoveIntent]( phys::Direction::Value direction ) -> void //
 	{
-		onMoveIntent( direction, phys::Direction::Invalid );
+		onMoveIntent( direction, Invalid );
 	};
 	auto const onMoveStop = [&onMoveIntent]( phys::Direction::Value direction ) -> void //
 	{
-		onMoveIntent( phys::Direction::Invalid, direction );
+		onMoveIntent( Invalid, direction );
 	};
 
 	// Interactions handled in later processing
@@ -359,35 +362,35 @@ void Gameplay_Overworld::OnTick( AppStateTickContext& context )
 		}
 		else if( charCommand.mType == input::command::game::WalkNorth )
 		{
-			onMoveStart( phys::Direction::North );
+			onMoveStart( North );
 		}
 		else if( charCommand.mType == input::command::game::WalkNorthStop )
 		{
-			onMoveStop( phys::Direction::North );
+			onMoveStop( North );
 		}
 		else if( charCommand.mType == input::command::game::WalkEast )
 		{
-			onMoveStart( phys::Direction::East );
+			onMoveStart( East );
 		}
 		else if( charCommand.mType == input::command::game::WalkEastStop )
 		{
-			onMoveStop( phys::Direction::East );
+			onMoveStop( East );
 		}
 		else if( charCommand.mType == input::command::game::WalkSouth )
 		{
-			onMoveStart( phys::Direction::South );
+			onMoveStart( South );
 		}
 		else if( charCommand.mType == input::command::game::WalkSouthStop )
 		{
-			onMoveStop( phys::Direction::South );
+			onMoveStop( South );
 		}
 		else if( charCommand.mType == input::command::game::WalkWest )
 		{
-			onMoveStart( phys::Direction::West );
+			onMoveStart( West );
 		}
 		else if( charCommand.mType == input::command::game::WalkWestStop )
 		{
-			onMoveStop( phys::Direction::West );
+			onMoveStop( West );
 		}
 	}
 
@@ -603,23 +606,24 @@ void Gameplay_Overworld::OnTick( AppStateTickContext& context )
 				comp::OverworldVisual::Anim const* anim;
 				switch( movement.mCurPos.mPrimary )
 				{
-					case phys::Direction::North:
+					case North:
 						anim = idle ? &visual.mIdleNorth : &visual.mWalkNorth;
 						break;
-					case phys::Direction::East:
+					case East:
 						anim = idle ? &visual.mIdleEast : &visual.mWalkEast;
 						break;
-					case phys::Direction::South:
+					case South:
 						anim = idle ? &visual.mIdleSouth : &visual.mWalkSouth;
 						break;
-					case phys::Direction::West:
+					case West:
 						anim = idle ? &visual.mIdleWest : &visual.mWalkWest;
 						break;
-					case phys::Direction::NE:
-					case phys::Direction::NW:
-					case phys::Direction::SE:
-					case phys::Direction::SW:
-					case phys::Direction::Invalid:
+					case NE:
+					case NW:
+					case SE:
+					case SW:
+					case Invalid:
+					case RF_FINE_CARDINAL_SWITCH_SUPPRESSION:
 					default:
 						RFLOG_FATAL( character, RFCAT_CC3O3, "Unexpected codepath" );
 				}

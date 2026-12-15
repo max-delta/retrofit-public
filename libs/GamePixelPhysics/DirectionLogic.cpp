@@ -15,7 +15,8 @@ using Cardinals = rftl::static_vector<Direction::Value, 4>;
 
 Direction::Value GetConflictOf( Direction::Value cardinal )
 {
-	using namespace Direction;
+	using namespace math::compass;
+	using namespace math::compass::Direction;
 	RF_ASSERT( rftl::contains( kCardinals, cardinal ) );
 	if( cardinal == North )
 	{
@@ -46,7 +47,8 @@ Cardinals DecomposeStack(
 	Direction::Value secondary,
 	Direction::Value latent )
 {
-	using namespace Direction;
+	using namespace math::compass;
+	using namespace math::compass::Direction;
 
 	Cardinals retVal;
 
@@ -82,7 +84,8 @@ void ConvertStack(
 	Direction::Value& latent,
 	Cardinals&& stack )
 {
-	using namespace Direction;
+	using namespace math::compass;
+	using namespace math::compass::Direction;
 
 	primary = Invalid;
 	secondary = Invalid;
@@ -129,9 +132,10 @@ void ConvertStack(
 
 bool DirectionLogic::HasConflicts( Direction::Value dir )
 {
-	using namespace Direction;
+	using namespace math::compass;
+	using namespace math::compass::Direction;
 
-	for( Value const& conflict : kConflicts )
+	for( Value const& conflict : kCardinalConflicts )
 	{
 		bool const hasConflict = ( dir & conflict ) == conflict;
 		if( hasConflict )
@@ -163,7 +167,8 @@ void DirectionLogic::UpdateStack(
 	Direction::Value adds,
 	Direction::Value removes )
 {
-	using namespace Direction;
+	using namespace math::compass;
+	using namespace math::compass::Direction;
 
 	// Decompose for easy adds/removes
 	details::Cardinals stack = details::DecomposeStack( primary, secondary, latent );

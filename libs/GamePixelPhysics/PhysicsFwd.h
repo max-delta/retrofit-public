@@ -3,6 +3,7 @@
 
 #include "core/meta/BitwiseEnums.h"
 
+#include "core_math/CompassFwd.h"
 #include "core_math/MathFwd.h"
 
 
@@ -10,25 +11,8 @@ namespace RF::phys {
 ///////////////////////////////////////////////////////////////////////////////
 
 namespace Direction {
-enum Value : uint8_t
-{
-	Invalid = 0,
-
-	North = 1 << 0,
-	East = 1 << 1,
-	South = 1 << 2,
-	West = 1 << 3,
-
-	NE = North | East,
-	SE = South | East,
-	NW = North | West,
-	SW = South | West,
-};
-
-using namespace enable_bitwise_enums;
-inline constexpr Value kCardinals[4] = { North, East, South, West };
-inline constexpr Value kInterCardinals[4] = { NE, SE, NW, SW };
-inline constexpr Value kConflicts[2] = { North | South, East | West };
+// TODO: Remove this alias and fix usages
+using math::compass::Direction::Value;
 }
 
 

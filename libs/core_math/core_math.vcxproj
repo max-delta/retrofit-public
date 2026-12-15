@@ -36,6 +36,7 @@
 		<ClInclude Include="Color4u8.h" />
 		<ClInclude Include="ColorFwd.h" />
 		<ClInclude Include="ColorSource.h" />
+		<ClInclude Include="CompassFwd.h" />
 		<ClInclude Include="Hash.h" />
 		<ClInclude Include="Limits.h" />
 		<ClInclude Include="ListOperations.h" />

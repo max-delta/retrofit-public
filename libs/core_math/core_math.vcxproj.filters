@@ -27,6 +27,7 @@
 		<ClInclude Include="ColorFwd.h" />
 		<ClInclude Include="Color4a5.h" />
 		<ClInclude Include="ColorSource.h" />
+		<ClInclude Include="CompassFwd.h" />
 	</ItemGroup>
 	<ItemGroup>
 		<ClCompile Include="stdafx.cpp" />
