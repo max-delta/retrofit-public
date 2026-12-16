@@ -18,7 +18,7 @@ class GAMEPIXELPHYSICS_API DirectionLogic
 	// Public methods
 public:
 	// SEE: Direction::kConflicts
-	static bool HasConflicts( Direction::Value dir );
+	static bool HasConflicts( Direction dir );
 
 	// A clean stack is formed of the following:
 	//  * Primary - A single cardinal
@@ -26,19 +26,19 @@ public:
 	//      primary to create an intercardinal
 	//  * Latent - Any remaining directional bits that create conflicts
 	static void CleanStack(
-		Direction::Value& primary,
-		Direction::Value& secondary,
-		Direction::Value& latent );
+		Direction& primary,
+		Direction& secondary,
+		Direction& latent );
 
 	// Update a stack based on new direction changes
 	// NOTE: Performs stack cleaning functionality as well
 	// SEE: CleanStack(...)
 	static void UpdateStack(
-		Direction::Value& primary,
-		Direction::Value& secondary,
-		Direction::Value& latent,
-		Direction::Value adds,
-		Direction::Value removes );
+		Direction& primary,
+		Direction& secondary,
+		Direction& latent,
+		Direction adds,
+		Direction removes );
 };
 
 ///////////////////////////////////////////////////////////////////////////////

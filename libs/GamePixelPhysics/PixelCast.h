@@ -38,11 +38,11 @@ public:
 	static Coord CardinalStepCast(
 		math::Bitmap const& collisionMap,
 		Coord const& pos,
-		Direction::Value direction );
+		Direction direction );
 	static Coord SlideStepCast(
 		math::Bitmap const& collisionMap,
 		Coord const& pos,
-		Direction::Value direction );
+		Direction direction );
 };
 
 ///////////////////////////////////////////////////////////////////////////////

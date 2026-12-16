@@ -36,9 +36,9 @@ public:
 		rollback::AutoVar<phys::CoordElem> mX;
 		rollback::AutoVar<phys::CoordElem> mY;
 
-		rollback::AutoVar<phys::Direction::Value> mPrimary;
-		rollback::AutoVar<phys::Direction::Value> mSecondary;
-		rollback::AutoVar<phys::Direction::Value> mLatent;
+		rollback::AutoVar<phys::Direction> mPrimary;
+		rollback::AutoVar<phys::Direction> mSecondary;
+		rollback::AutoVar<phys::Direction> mLatent;
 
 		rollback::AutoVar<bool> mMoving;
 	};

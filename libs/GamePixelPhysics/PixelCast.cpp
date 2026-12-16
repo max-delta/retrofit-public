@@ -17,7 +17,7 @@ using StepAttempts = rftl::static_vector<Coord, 3>;
 
 
 
-Coord GetStep( Direction::Value direction )
+Coord GetStep( Direction direction )
 {
 	using namespace math::compass::Direction;
 
@@ -131,7 +131,7 @@ Coord PixelCast::FixOutOfBounds( math::Bitmap const& collisionMap, Coord const& 
 Coord PixelCast::CardinalStepCast(
 	math::Bitmap const& collisionMap,
 	Coord const& pos,
-	Direction::Value direction )
+	Direction direction )
 {
 	details::StepAttempts attempts;
 	{
@@ -196,7 +196,7 @@ Coord PixelCast::CardinalStepCast(
 Coord PixelCast::SlideStepCast(
 	math::Bitmap const& collisionMap,
 	Coord const& pos,
-	Direction::Value direction )
+	Direction direction )
 {
 	details::StepAttempts attempts;
 	{

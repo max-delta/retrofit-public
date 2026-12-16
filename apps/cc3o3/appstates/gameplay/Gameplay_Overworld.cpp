@@ -280,7 +280,7 @@ void Gameplay_Overworld::OnTick( AppStateTickContext& context )
 	// Want to determine movement intent
 	auto const onMoveIntent = //
 		[&pawnMovementPtr] //
-		( phys::Direction::Value moveStart, phys::Direction::Value moveStop ) -> void //
+		( phys::Direction moveStart, phys::Direction moveStop ) -> void //
 	{
 		using namespace math::compass::Direction;
 
@@ -291,9 +291,9 @@ void Gameplay_Overworld::OnTick( AppStateTickContext& context )
 		state::comp::OverworldMovement::Pos& curPos = pawnMovement.mCurPos;
 
 		// Calc movement layers
-		phys::Direction::Value primary;
-		phys::Direction::Value secondary;
-		phys::Direction::Value latent;
+		phys::Direction primary;
+		phys::Direction secondary;
+		phys::Direction latent;
 		if( curPos.mMoving )
 		{
 			primary = curPos.mPrimary;
@@ -312,7 +312,7 @@ void Gameplay_Overworld::OnTick( AppStateTickContext& context )
 			moveStart, moveStop );
 
 		// Are we moving?
-		phys::Direction::Value desiredMovement = primary | secondary;
+		phys::Direction desiredMovement = primary | secondary;
 		if( desiredMovement == Invalid )
 		{
 			// Standing only, not actually moving
@@ -334,11 +334,11 @@ void Gameplay_Overworld::OnTick( AppStateTickContext& context )
 			curPos.mMoving = true;
 		}
 	};
-	auto const onMoveStart = [&onMoveIntent]( phys::Direction::Value direction ) -> void //
+	auto const onMoveStart = [&onMoveIntent]( phys::Direction direction ) -> void //
 	{
 		onMoveIntent( direction, Invalid );
 	};
-	auto const onMoveStop = [&onMoveIntent]( phys::Direction::Value direction ) -> void //
+	auto const onMoveStop = [&onMoveIntent]( phys::Direction direction ) -> void //
 	{
 		onMoveIntent( Invalid, direction );
 	};
@@ -417,7 +417,7 @@ void Gameplay_Overworld::OnTick( AppStateTickContext& context )
 			using namespace enable_bitwise_enums;
 
 			phys::Coord pos = pawnMovement.mCurPos.GetCoord();
-			phys::Direction::Value dir = pawnMovement.mCurPos.mPrimary.As() | pawnMovement.mCurPos.mSecondary.As();
+			phys::Direction dir = pawnMovement.mCurPos.mPrimary.As() | pawnMovement.mCurPos.mSecondary.As();
 
 			// Step
 			static constexpr bool kDoubleSpeed = false;

@@ -9,11 +9,11 @@ namespace RF::phys {
 ///////////////////////////////////////////////////////////////////////////////
 namespace details {
 
-using Cardinals = rftl::static_vector<Direction::Value, 4>;
+using Cardinals = rftl::static_vector<Direction, 4>;
 
 
 
-Direction::Value GetConflictOf( Direction::Value cardinal )
+Direction GetConflictOf( Direction cardinal )
 {
 	using namespace math::compass;
 	using namespace math::compass::Direction;
@@ -43,9 +43,9 @@ Direction::Value GetConflictOf( Direction::Value cardinal )
 
 // Index 0 is primary
 Cardinals DecomposeStack(
-	Direction::Value primary,
-	Direction::Value secondary,
-	Direction::Value latent )
+	Direction primary,
+	Direction secondary,
+	Direction latent )
 {
 	using namespace math::compass;
 	using namespace math::compass::Direction;
@@ -79,9 +79,9 @@ Cardinals DecomposeStack(
 
 
 void ConvertStack(
-	Direction::Value& primary,
-	Direction::Value& secondary,
-	Direction::Value& latent,
+	Direction& primary,
+	Direction& secondary,
+	Direction& latent,
 	Cardinals&& stack )
 {
 	using namespace math::compass;
@@ -130,7 +130,7 @@ void ConvertStack(
 }
 ///////////////////////////////////////////////////////////////////////////////
 
-bool DirectionLogic::HasConflicts( Direction::Value dir )
+bool DirectionLogic::HasConflicts( Direction dir )
 {
 	using namespace math::compass;
 	using namespace math::compass::Direction;
@@ -149,9 +149,9 @@ bool DirectionLogic::HasConflicts( Direction::Value dir )
 
 
 void DirectionLogic::CleanStack(
-	Direction::Value& primary,
-	Direction::Value& secondary,
-	Direction::Value& latent )
+	Direction& primary,
+	Direction& secondary,
+	Direction& latent )
 {
 	// Decompose and convert back
 	details::Cardinals stack = details::DecomposeStack( primary, secondary, latent );
@@ -161,11 +161,11 @@ void DirectionLogic::CleanStack(
 
 
 void DirectionLogic::UpdateStack(
-	Direction::Value& primary,
-	Direction::Value& secondary,
-	Direction::Value& latent,
-	Direction::Value adds,
-	Direction::Value removes )
+	Direction& primary,
+	Direction& secondary,
+	Direction& latent,
+	Direction adds,
+	Direction removes )
 {
 	using namespace math::compass;
 	using namespace math::compass::Direction;
