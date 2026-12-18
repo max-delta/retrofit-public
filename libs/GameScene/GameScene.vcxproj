@@ -31,6 +31,7 @@
 	</ItemDefinitionGroup>
 	<ItemGroup>
 		<ClCompile Include="dllmain.cpp" />
+		<ClCompile Include="SceneDriver.cpp" />
 		<ClCompile Include="Scene.cpp" />
 		<ClCompile Include="SceneDesc.cpp" />
 		<ClCompile Include="stdafx.cpp">
@@ -38,6 +39,7 @@
 		</ClCompile>
 	</ItemGroup>
 	<ItemGroup>
+		<ClInclude Include="SceneDriver.h" />
 		<ClInclude Include="project.h" />
 		<ClInclude Include="Scene.h" />
 		<ClInclude Include="SceneDesc.h" />

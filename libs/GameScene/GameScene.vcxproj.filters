@@ -5,6 +5,7 @@
 		<ClCompile Include="stdafx.cpp" />
 		<ClCompile Include="SceneDesc.cpp" />
 		<ClCompile Include="Scene.cpp" />
+		<ClCompile Include="SceneDriver.cpp" />
 	</ItemGroup>
 	<ItemGroup>
 		<ClInclude Include="project.h" />
@@ -12,5 +13,6 @@
 		<ClInclude Include="SceneDesc.h" />
 		<ClInclude Include="SceneFwd.h" />
 		<ClInclude Include="Scene.h" />
+		<ClInclude Include="SceneDriver.h" />
 	</ItemGroup>
 </Project>
