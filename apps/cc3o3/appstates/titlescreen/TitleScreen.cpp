@@ -1,8 +1,6 @@
 #include "stdafx.h"
 #include "TitleScreen.h"
 
-#include "cc3o3/ui/UIFwd.h"
-#include "cc3o3/input/InputFwd.h"
 #include "cc3o3/appstates/titlescreen/TitleScreen_MainMenu.h"
 #include "cc3o3/appstates/titlescreen/TitleScreen_CharCreate.h"
 #include "cc3o3/appstates/titlescreen/TitleScreen_Options.h"
@@ -15,18 +13,8 @@
 #include "GameAppState/AppStateManager.h"
 #include "GameAppState/AppStateTickContext.h"
 
-#include "GameInput/ControllerManager.h"
-#include "GameInput/GameController.h"
-
 #include "GameScene/Scene.h"
-
-#include "GameUI/FontRegistry.h"
-
-#include "PPU/PPUController.h"
-#include "PPU/TilesetManager.h"
-#include "PPU/TileLayerCSVLoader.h"
-
-#include "PlatformFilesystem/VFS.h"
+#include "GameScene/SceneDriver.h"
 
 #include "core/ptr/default_creator.h"
 
@@ -40,7 +28,7 @@ struct TitleScreen::InternalState
 	InternalState() = default;
 
 	scene::Scene mScene = {};
-	rftl::vector<gfx::PPUTimer> mParallaxTimers;
+	scene::SceneDriver mSceneDriver = {};
 
 	AppStateManager mAppStateManager;
 };
@@ -51,6 +39,7 @@ void TitleScreen::OnEnter( AppStateChangeContext& context )
 {
 	mInternalState = DefaultCreator<InternalState>::Create();
 	InternalState& internalState = *mInternalState;
+	gfx::ppu::PPUController const& ppu = *app::gGraphics;
 
 	// Setup background
 	{
@@ -62,16 +51,7 @@ void TitleScreen::OnEnter( AppStateChangeContext& context )
 		bool const loaded = scene.LoadResources( app::gGraphics, *app::gVfs, "main_menu" );
 		RFLOG_TEST_AND_NOTIFY( loaded, nullptr, RFCAT_CC3O3, "Failed to load resources for title screen scene" );
 
-		internalState.mParallaxTimers.reserve( scene.mLayers.size() );
-		for( scene::Layer& sceneLayer : scene.mLayers )
-		{
-			gfx::ppu::TileLayer& tileLayer = sceneLayer.mResources.mTileLayer;
-			tileLayer.mHorizontalWrapping = true;
-			tileLayer.mVerticalWrapping = false;
-
-			gfx::PPUTimer& timer = internalState.mParallaxTimers.emplace_back();
-			timer.mMaxTimeIndex = sceneLayer.mParallax;
-		}
+		internalState.mSceneDriver.ConfigureFromScene( ppu, scene );
 	}
 
 	// Start sub-states
@@ -102,42 +82,7 @@ void TitleScreen::OnTick( AppStateTickContext& context )
 	gfx::ppu::PPUController& ppu = *app::gGraphics;
 
 	// Draw background
-	size_t const numLayers = internalState.mScene.mLayers.size();
-	RF_ASSERT( internalState.mParallaxTimers.size() == numLayers );
-	for( size_t i = 0; i < numLayers; i++ )
-	{
-		scene::Layer& sceneLayer = internalState.mScene.mLayers.at( i );
-		gfx::ppu::TileLayer& tileLayer = sceneLayer.mResources.mTileLayer;
-		gfx::PPUTimer& timer = internalState.mParallaxTimers.at( i );
-
-		// Apply parallax
-		constexpr auto parallax =
-			[](
-				gfx::ppu::PPUController const& ppu,
-				gfx::ppu::TileLayer& tileLayer,
-				gfx::PPUTimer& timer ) -> void //
-		{
-			timer.Animate( true, false );
-			if( timer.IsFullZero() )
-			{
-				tileLayer.mXCoord--;
-				if( tileLayer.mXCoord <= 0 )
-				{
-					tileLayer.mXCoord = ppu.CalculateTileLayerSize( tileLayer ).x;
-				}
-			}
-		};
-		if( sceneLayer.mParallax != 0 )
-		{
-			parallax( ppu, sceneLayer.mResources.mTileLayer, timer );
-		}
-
-		// Animate the tiles
-		tileLayer.Animate();
-
-		// Render the layer
-		ppu.DrawTileLayer( tileLayer );
-	}
+	internalState.mSceneDriver.AnimateAndRender( ppu, internalState.mScene );
 
 	// Tick sub-states
 	AppStateManager& appStateMan = internalState.mAppStateManager;
