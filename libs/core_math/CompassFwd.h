@@ -11,12 +11,10 @@ namespace RF::math::compass {
 //  that has 'using namespace Direction'
 namespace Direction {
 
-namespace details {
 // Secondary intercardinals (called fine cardinals for brevity) are merely
 //  additive adjustments to normal intercardinals, which are themselves just
 //  combinations of cardinals
 inline constexpr uint8_t kFineCardinalAdjustmentShift = 4;
-}
 
 enum Value : uint8_t
 {
@@ -32,14 +30,14 @@ enum Value : uint8_t
 	NW = North | West,
 	SW = South | West,
 
-	NNE = NE | ( North << details::kFineCardinalAdjustmentShift ),
-	ENE = NE | ( East << details::kFineCardinalAdjustmentShift ),
-	SSE = SE | ( South << details::kFineCardinalAdjustmentShift ),
-	ESE = SE | ( East << details::kFineCardinalAdjustmentShift ),
-	NNW = NW | ( North << details::kFineCardinalAdjustmentShift ),
-	WNW = NW | ( West << details::kFineCardinalAdjustmentShift ),
-	SSW = SW | ( South << details::kFineCardinalAdjustmentShift ),
-	WSW = SW | ( West << details::kFineCardinalAdjustmentShift ),
+	NNE = NE | ( North << kFineCardinalAdjustmentShift ),
+	ENE = NE | ( East << kFineCardinalAdjustmentShift ),
+	SSE = SE | ( South << kFineCardinalAdjustmentShift ),
+	ESE = SE | ( East << kFineCardinalAdjustmentShift ),
+	NNW = NW | ( North << kFineCardinalAdjustmentShift ),
+	WNW = NW | ( West << kFineCardinalAdjustmentShift ),
+	SSW = SW | ( South << kFineCardinalAdjustmentShift ),
+	WSW = SW | ( West << kFineCardinalAdjustmentShift ),
 };
 
 using namespace enable_bitwise_enums;
