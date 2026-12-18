@@ -36,6 +36,18 @@ LayerResources::~LayerResources()
 
 
 
+bool LayerResources::HaveResourcesBeenLoaded() const
+{
+	if( mPpu == nullptr )
+	{
+		return false;
+	}
+
+	return true;
+}
+
+
+
 bool LayerResources::Unload()
 {
 	RF_ASSERT_MSG( mPpu != nullptr, "Already unbound" );
@@ -115,6 +127,24 @@ Scene Scene::CreateFromDesc( SceneDesc const& desc )
 	}
 
 	return retVal;
+}
+
+
+
+bool Scene::HaveResourcesBeenLoaded() const
+{
+	RF_ASSERT( mLayers.empty() == false );
+	bool const expectedTotalState = mLayers.at( 0 ).mResources.HaveResourcesBeenLoaded();
+
+	if constexpr( config::flag::kAsserts )
+	{
+		for( Layer const& layer : mLayers )
+		{
+			RF_ASSERT( layer.mResources.HaveResourcesBeenLoaded() == expectedTotalState );
+		}
+	}
+
+	return expectedTotalState;
 }
 
 

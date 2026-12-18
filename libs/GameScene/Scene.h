@@ -30,6 +30,10 @@ public:
 	LayerResources( LayerResources&& rhs );
 	~LayerResources();
 
+	// SUBTLE: Returns whether a load has been attempted, not necessarily that
+	//  it has succeeded
+	bool HaveResourcesBeenLoaded() const;
+
 	bool Unload();
 
 
@@ -105,6 +109,8 @@ public:
 
 	// Loads the metadata, not the resources
 	static Scene CreateFromDesc( SceneDesc const& desc );
+
+	bool HaveResourcesBeenLoaded() const;
 
 	// Load / unload the actual resources
 	// NOTE: Returns true only on total success, a partial failure returns
