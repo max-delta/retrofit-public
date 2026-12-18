@@ -139,11 +139,11 @@ void SceneDriver::ApplyParallax(
 	Coord coarse{ 0, 0 };
 	if( dir & North )
 	{
-		coarse.y++;
+		coarse.y--;
 	}
 	if( dir & South )
 	{
-		coarse.y--;
+		coarse.y++;
 	}
 	if( dir & East )
 	{
@@ -158,11 +158,11 @@ void SceneDriver::ApplyParallax(
 	Coord scaled = coarse * 2;
 	if( dir & North << kFineCardinalAdjustmentShift )
 	{
-		scaled.y++;
+		scaled.y--;
 	}
 	if( dir & South << kFineCardinalAdjustmentShift )
 	{
-		scaled.y--;
+		scaled.y++;
 	}
 	if( dir & East << kFineCardinalAdjustmentShift )
 	{
@@ -177,10 +177,10 @@ void SceneDriver::ApplyParallax(
 	static constexpr auto getMag = []( CoordElem const& offset ) -> CoordElem
 	{
 		CoordElem const abs = math::Abs( offset );
-		RF_ASSERT( abs <= 2 );
-		return math::Min<CoordElem>( 2, abs );
+		RF_ASSERT( abs <= 3 );
+		return math::Min<CoordElem>( 3, abs );
 	};
-	Coord const mag( getMag( scaled.x ), getMag( scaled.y ) );
+	Coord const rawMag( getMag( scaled.x ), getMag( scaled.y ) );
 
 	// Extract sign
 	static constexpr auto getSign = []( CoordElem const& offset ) -> CoordElem
@@ -188,6 +188,25 @@ void SceneDriver::ApplyParallax(
 		return math::Clamp<CoordElem>( -1, offset, 1 );
 	};
 	Coord const sign( getSign( scaled.x ), getSign( scaled.y ) );
+
+	// Tune the magnitude to keep everything in the [-2,2] range
+	Coord mag = rawMag;
+	RF_ASSERT( mag.x <= 3 );
+	RF_ASSERT( mag.y <= 3 );
+	if( mag.x == 3 )
+	{
+		RF_ASSERT( mag.y < 3 );
+		RF_ASSERT( mag.y > 0 );
+		mag.x--;
+		mag.y--;
+	}
+	if( mag.y == 3 )
+	{
+		RF_ASSERT( mag.x < 3 );
+		RF_ASSERT( mag.x > 0 );
+		mag.x--;
+		mag.y--;
+	}
 
 	// Move x
 	if( mag.x == 2 )
@@ -219,7 +238,7 @@ void SceneDriver::ApplyParallax(
 		}
 		else if( coord < 0 )
 		{
-			coord = size;
+			coord = size - 1;
 		}
 	};
 	wrap( tileLayer.mXCoord, layerSize.x );
