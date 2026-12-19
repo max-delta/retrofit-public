@@ -49,6 +49,7 @@ constexpr bool kDebugUILayering = kAllowDebug && true;
 constexpr bool kDebugUIAnchors = kAllowDebug && false;
 constexpr bool kDebugUIHidden = kAllowDebug && false;
 static bool sShowingDebugUI = kDebugUI;
+static bool sFramesUnlimited = false;
 
 constexpr bool kAllowDevTests = true;
 constexpr bool kAllowDeveloperHud = true;
@@ -622,6 +623,20 @@ bool DebugIsShowingContainerLayout()
 void DebugSetContainerLayoutDisplay( bool enabled )
 {
 	sShowingDebugUI = enabled;
+}
+
+
+
+bool DebugIsFrameUnlimited()
+{
+	return sFramesUnlimited;
+}
+
+
+
+void DebugSetFrameUnlimited( bool unlimited )
+{
+	sFramesUnlimited = unlimited;
 }
 
 

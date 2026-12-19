@@ -42,6 +42,11 @@ struct StaticLimiter : public details::Limiter
 	{
 		return StallToMatch( kSpanDuration + adjust );
 	}
+
+	CommonClock::duration UnlimitedStall()
+	{
+		return StallToMatch( CommonClock::duration{ 0 } );
+	}
 };
 
 ///////////////////////////////////////////////////////////////////////////////

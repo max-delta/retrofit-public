@@ -33,6 +33,9 @@ void Shutdown();
 bool DebugIsShowingContainerLayout();
 void DebugSetContainerLayoutDisplay( bool enabled );
 
+bool DebugIsFrameUnlimited();
+void DebugSetFrameUnlimited( bool unlimited );
+
 void DebugSetLastFrameTime( time::CommonClock::duration dur );
 time::CommonClock::duration DebugGetLastFrameTime();
 

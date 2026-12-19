@@ -48,7 +48,14 @@ RF_MODULE_POINT int module_main( int argc, char* argv[] )
 			adjustment = kSpeedAdjustment;
 		}
 
-		frameLimiter.AdjustedStall( adjustment );
+		if( cc::DebugIsFrameUnlimited() )
+		{
+			frameLimiter.UnlimitedStall();
+		}
+		else
+		{
+			frameLimiter.AdjustedStall( adjustment );
+		}
 
 		return frameLimiter.GetLastNonStallDuration();
 	};

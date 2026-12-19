@@ -28,7 +28,7 @@ CommonClock::duration Limiter::GetLastNonStallDuration() const
 
 CommonClock::duration Limiter::StallToMatch( CommonClock::duration desiredSpanTime )
 {
-	RF_ASSERT( desiredSpanTime.count() > 0 );
+	RF_ASSERT( desiredSpanTime.count() >= 0 );
 
 	PerfClock::time_point const naturalSpanEnd = PerfClock::now();
 	PerfClock::duration const naturalSpanTime = naturalSpanEnd - mSpanStart;

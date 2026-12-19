@@ -515,6 +515,7 @@ void ProcessPerf( RF::input::GameCommand const& command )
 		}
 		case input::command::game::DeveloperAction5:
 		{
+			DebugSetFrameUnlimited( !DebugIsFrameUnlimited() );
 			break;
 		}
 		default:
@@ -583,7 +584,11 @@ void RenderPerf()
 	drawText( x, y, math::Color3u8::kMagenta, "PERF" );
 	y++;
 
-	drawText( x, y, math::Color3u8::kCyan, "FRAME: {}", rftl::chrono::duration_cast<rftl::chrono::microseconds>( DebugGetLastFrameTime() ) );
+	drawText( x, y, math::Color3u8::kCyan,
+		"FRAME: {}"
+		"  F6:Unlimited({})",
+		rftl::chrono::duration_cast<rftl::chrono::microseconds>( DebugGetLastFrameTime() ),
+		DebugIsFrameUnlimited() ? 1 : 0 );
 	y++;
 }
 
