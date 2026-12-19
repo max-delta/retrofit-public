@@ -7,7 +7,7 @@
 #include "rftl/cstdio"
 
 
-// Keeping Windows.h quaratined
+// Keeping Windows.h quarantined
 #if defined( _DEBUG ) && defined( RF_PLATFORM_MSVC )
 __pragma( pack( push, _CRT_PACKING ) ) extern "C"
 {
