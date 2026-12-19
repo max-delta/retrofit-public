@@ -44,11 +44,12 @@ bool shim::DeleteObject( HGDIOBJ ho )
 
 bool shim::wglUseFontBitmapsW( HDC a, DWORD b, DWORD c, DWORD d )
 {
-	return win32::wglUseFontBitmapsW(
+	win32::BOOL const success = win32::wglUseFontBitmapsW(
 		static_cast<win32::HDC>( a ),
 		static_cast<win32::DWORD>( b ),
 		static_cast<win32::DWORD>( c ),
-		static_cast<win32::DWORD>( d ) ) != 0;
+		static_cast<win32::DWORD>( d ) );
+	return success != 0;
 }
 
 shim::HFONT shim::CreateFontW( int cHeight, int cWidth, int cEscapement, int cOrientation, int cWeight, DWORD bItalic, DWORD bUnderline, DWORD bStrikeOut, DWORD iCharSet, DWORD iOutPrecision, DWORD iClipPrecision, DWORD iQuality, DWORD iPitchAndFamily, LPCWSTR pszFaceName )
