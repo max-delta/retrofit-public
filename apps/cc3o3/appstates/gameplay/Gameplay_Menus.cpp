@@ -415,7 +415,7 @@ void Gameplay_Menus::OnEnter( AppStateChangeContext& context )
 			internalState.mElementStockpileSelector = elementStockpileSelector;
 
 			// Raise the stockpile selector over the grid selector
-			uiManager.AdjustRecommendedRenderDepth( elementStockpileSelector->GetContainerID(), -3 );
+			uiManager.AdjustRecommendedRenderDepth( elementStockpileSelector->GetContainerID(), -4 );
 
 			// Hide grid and stockpile selectors by default
 			elementGridSelector->SetRenderingBlocked( true );
