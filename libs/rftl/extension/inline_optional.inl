@@ -252,7 +252,7 @@ inline constexpr bool operator==( inline_optional<T, InvalidVal> const& lhs, inl
 		( lhs.has_value() && rhs.has_value() && *lhs == *rhs );
 }
 
-inline bool rftl::operator==( inline_optional_bool const& lhs, inline_optional_bool const& rhs )
+inline bool operator==( inline_optional_bool const& lhs, inline_optional_bool const& rhs )
 {
 	return //
 		( lhs.has_value() == false && rhs.has_value() == false ) ||
