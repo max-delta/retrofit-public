@@ -16,9 +16,9 @@ rftl::vector<uint8_t> RF::sprite::BitmapWriter::WriteRGBABitmap( math::Color4u8 
 
 	// NOTE: Using the lowest version that officialy supported 32-bit pixels to
 	//  be directly written into the bitmap data without palettes
-	constexpr size_t kFileHeaderSize = 14;
-	constexpr size_t kBitmapHeaderSize = 40;
-	constexpr size_t kBytesPerPixel = 4;
+	static constexpr size_t kFileHeaderSize = 14;
+	static constexpr size_t kBitmapHeaderSize = 40;
+	static constexpr size_t kBytesPerPixel = 4;
 	size_t const numPixels = width * height;
 	size_t const bitmapDataSize = numPixels * kBytesPerPixel;
 	size_t const totalFileSize = kFileHeaderSize + kBitmapHeaderSize + bitmapDataSize;
@@ -51,12 +51,12 @@ rftl::vector<uint8_t> RF::sprite::BitmapWriter::WriteRGBABitmap( math::Color4u8 
 
 	// File header
 	{
-		constexpr char kSigB = 'B';
-		constexpr char kSigM = 'M';
+		static constexpr char kSigB = 'B';
+		static constexpr char kSigM = 'M';
 		uint32_t const fileSize = math::integer_cast<uint32_t>( totalFileSize );
-		constexpr uint16_t kReserved1 = 0;
-		constexpr uint16_t kReserved2 = 0;
-		constexpr uint32_t kFileOffsetToPixelArray = kFileHeaderSize + kBitmapHeaderSize;
+		static constexpr uint16_t kReserved1 = 0;
+		static constexpr uint16_t kReserved2 = 0;
+		static constexpr uint32_t kFileOffsetToPixelArray = kFileHeaderSize + kBitmapHeaderSize;
 
 		write8( writeHead, kSigB );
 		write8( writeHead, kSigM );
@@ -69,17 +69,17 @@ rftl::vector<uint8_t> RF::sprite::BitmapWriter::WriteRGBABitmap( math::Color4u8 
 
 	// Bitmap header
 	{
-		constexpr uint32_t headerSize = kBitmapHeaderSize;
+		static constexpr uint32_t headerSize = kBitmapHeaderSize;
 		uint32_t const bitmapWidth = math::integer_cast<uint32_t>( width ); // Left-to-right
 		uint32_t const bitmapHeight = static_cast<uint32_t>( -math::integer_cast<int32_t>( height ) ); // Top-to-bottom
-		constexpr uint16_t kColorPlanes = 1;
-		constexpr uint16_t kBitsPerPixel = kBytesPerPixel * 8;
-		constexpr uint32_t kCompressionType = 0; // Uncompressed
-		constexpr uint32_t kBitmapSizeInHeader = 0; // Uncompressed
-		constexpr uint32_t kHoriResolutionPixelsPerMeter = 1000; // Millimeter
-		constexpr uint32_t kVertResolutionPixelsPerMeter = 1000; // Millimeter
-		constexpr uint32_t kNumColorsInPalette = 0; // No palette
-		constexpr uint32_t kNumImportantColors = 0; // All colors meaningful
+		static constexpr uint16_t kColorPlanes = 1;
+		static constexpr uint16_t kBitsPerPixel = kBytesPerPixel * 8;
+		static constexpr uint32_t kCompressionType = 0; // Uncompressed
+		static constexpr uint32_t kBitmapSizeInHeader = 0; // Uncompressed
+		static constexpr uint32_t kHoriResolutionPixelsPerMeter = 1000; // Millimeter
+		static constexpr uint32_t kVertResolutionPixelsPerMeter = 1000; // Millimeter
+		static constexpr uint32_t kNumColorsInPalette = 0; // No palette
+		static constexpr uint32_t kNumImportantColors = 0; // All colors meaningful
 
 		write32( writeHead, headerSize );
 		write32( writeHead, bitmapWidth );

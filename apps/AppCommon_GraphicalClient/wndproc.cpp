@@ -44,7 +44,7 @@ shim::LRESULT WIN32_CALLBACK WndProc( shim::HWND hWnd, shim::UINT message, shim:
 				// *grumble* This came in with VS2013 apparently
 				xPadding += win32::GetSystemMetrics( SM_CXPADDEDBORDER );
 			}
-			constexpr bool kAddMissingPixels = true;
+			static constexpr bool kAddMissingPixels = true;
 			if( kAddMissingPixels )
 			{
 				// HACK: Somewhere, in the last 15 years, MS fucked this up.

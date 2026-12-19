@@ -106,16 +106,16 @@ public:
 		: kResultBuf{} // MSVC requires this to be initialized
 		, kResult( kResultBuf, literal::details::WeakTag{} )
 	{
-		constexpr size_t kFirstBytes = LenU;
-		constexpr size_t kSecondBytes = kLen - LenU + 1;
+		static constexpr size_t kFirstBytes = LenU;
+		static constexpr size_t kSecondBytes = kLen - LenU + 1;
 
-		constexpr size_t kStartOfFirstWrite = 0;
+		static constexpr size_t kStartOfFirstWrite = 0;
 		for( size_t i = 0; i < kFirstBytes; i++ )
 		{
 			kResultBuf[kStartOfFirstWrite + i] = lhs[i];
 		}
 
-		constexpr size_t kStartOfSecondWrite = kFirstBytes - 1;
+		static constexpr size_t kStartOfSecondWrite = kFirstBytes - 1;
 		for( size_t i = 0; i < kSecondBytes; i++ )
 		{
 			kResultBuf[kStartOfSecondWrite + i] = rhs[i];

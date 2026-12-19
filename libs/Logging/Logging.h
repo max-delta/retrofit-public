@@ -45,9 +45,9 @@ namespace RF::logging {
 namespace details {
 
 #define ___RFLOG_WHITELIST_IMPL( CATEGORY, SEVERITY ) \
-	constexpr uint64_t ___kCategorySeverityWhitelist = RF_CONCAT( CATEGORY, _SEV_WHITELIST ); \
-	constexpr uint64_t ___kRestrictedWhitelist = ___kCategorySeverityWhitelist & ___RFLOG_GLOBAL_SEV_WHITELIST_MASK; \
-	constexpr uint64_t ___kSeverity = ( SEVERITY ) & ___kRestrictedWhitelist;
+	static constexpr uint64_t ___kCategorySeverityWhitelist = RF_CONCAT( CATEGORY, _SEV_WHITELIST ); \
+	static constexpr uint64_t ___kRestrictedWhitelist = ___kCategorySeverityWhitelist & ___RFLOG_GLOBAL_SEV_WHITELIST_MASK; \
+	static constexpr uint64_t ___kSeverity = ( SEVERITY ) & ___kRestrictedWhitelist;
 
 #define ___RFLOG_IMPL( CONTEXT, CATEGORY, SEVERITY, ... ) \
 	do \
@@ -55,7 +55,7 @@ namespace details {
 		___RFLOG_WHITELIST_IMPL( CATEGORY, SEVERITY ); \
 		if( ___kSeverity != 0 ) \
 		{ \
-			constexpr uint64_t ___kBannedBits = ___kSeverity & ___RFLOG_GLOBAL_SEV_BLACKLIST; \
+			static constexpr uint64_t ___kBannedBits = ___kSeverity & ___RFLOG_GLOBAL_SEV_BLACKLIST; \
 			if( ___kBannedBits == 0 ) \
 			{ \
 				::RF::logging::details::Log( CONTEXT, CATEGORY, SEVERITY, RF_FILENAME(), static_cast<size_t>( __LINE__ ), __VA_ARGS__ ); \

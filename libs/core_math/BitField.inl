@@ -23,9 +23,9 @@ inline AccessTypeT BitField<fieldSizes...>::ReadAt() const
 {
 	using AccessType = AccessTypeT;
 
-	constexpr size_t kBytesBeforeIndex = GetBytesBeforeIndex<index>();
-	constexpr size_t kBitsOffsetIntoIndex = GetBitsOffsetIntoIndex<index>();
-	constexpr size_t kBitsAtIndex = GetBitsAtIndex<index>();
+	static constexpr size_t kBytesBeforeIndex = GetBytesBeforeIndex<index>();
+	static constexpr size_t kBitsOffsetIntoIndex = GetBitsOffsetIntoIndex<index>();
+	static constexpr size_t kBitsAtIndex = GetBitsAtIndex<index>();
 	static_assert( sizeof( AccessType ) * 8 >= kBitsAtIndex, "Field has more bits than access type" );
 
 	void const* const source = reinterpret_cast<uint8_t const*>( &mStorage ) + kBytesBeforeIndex;
@@ -40,9 +40,9 @@ inline void BitField<fieldSizes...>::WriteAt( AccessTypeT const& value )
 {
 	using AccessType = AccessTypeT;
 
-	constexpr size_t kBytesBeforeIndex = GetBytesBeforeIndex<index>();
-	constexpr size_t kBitsOffsetIntoIndex = GetBitsOffsetIntoIndex<index>();
-	constexpr size_t kBitsAtIndex = GetBitsAtIndex<index>();
+	static constexpr size_t kBytesBeforeIndex = GetBytesBeforeIndex<index>();
+	static constexpr size_t kBitsOffsetIntoIndex = GetBitsOffsetIntoIndex<index>();
+	static constexpr size_t kBitsAtIndex = GetBitsAtIndex<index>();
 	static_assert( sizeof( AccessType ) * 8 >= kBitsAtIndex, "Field has more bits than access type" );
 
 	void* const destination = reinterpret_cast<uint8_t*>( &mStorage ) + kBytesBeforeIndex;
@@ -55,8 +55,8 @@ template<size_t... fieldSizes>
 template<size_t index>
 inline constexpr size_t BitField<fieldSizes...>::GetBytesBeforeIndex()
 {
-	constexpr size_t kBitsBeforeIndex = ListSum<size_t, FieldsBeforeIndex<index>>::value;
-	constexpr size_t kBytesBeforeIndex = kBitsBeforeIndex / 8;
+	static constexpr size_t kBitsBeforeIndex = ListSum<size_t, FieldsBeforeIndex<index>>::value;
+	static constexpr size_t kBytesBeforeIndex = kBitsBeforeIndex / 8;
 	return kBytesBeforeIndex;
 }
 
@@ -66,9 +66,9 @@ template<size_t... fieldSizes>
 template<size_t index>
 inline constexpr size_t BitField<fieldSizes...>::GetBitsOffsetIntoIndex()
 {
-	constexpr size_t kBitsBeforeIndex = ListSum<size_t, FieldsBeforeIndex<index>>::value;
-	constexpr size_t kBytesBeforeIndex = kBitsBeforeIndex / 8;
-	constexpr size_t kBitsOffsetIntoIndex = kBitsBeforeIndex - ( kBytesBeforeIndex * 8 );
+	static constexpr size_t kBitsBeforeIndex = ListSum<size_t, FieldsBeforeIndex<index>>::value;
+	static constexpr size_t kBytesBeforeIndex = kBitsBeforeIndex / 8;
+	static constexpr size_t kBitsOffsetIntoIndex = kBitsBeforeIndex - ( kBytesBeforeIndex * 8 );
 	return kBitsOffsetIntoIndex;
 }
 
@@ -80,7 +80,7 @@ inline constexpr size_t BitField<fieldSizes...>::GetBitsAtIndex()
 {
 	static_assert( FieldsAtOrAfterIndex<index>::kNumValues > 0, "Index past number of fields" );
 	using FirstFieldAfterIndex = typename FieldsAtOrAfterIndex<index>::template ByIndex<0>;
-	constexpr size_t kBitsAtIndex = FirstFieldAfterIndex::value;
+	static constexpr size_t kBitsAtIndex = FirstFieldAfterIndex::value;
 	return kBitsAtIndex;
 }
 
@@ -133,12 +133,12 @@ struct Compressor
 		AccessType const sourceValue = ReverseByteOrder( source );
 #endif
 
-		constexpr size_t kBytesNeededingModification = SnapHighest<size_t>( storageSizeBits, 8 ) / 8;
-		constexpr int64_t kLeftMostByte = 0;
-		constexpr int64_t kRightmostByte = kBytesNeededingModification - 1;
+		static constexpr size_t kBytesNeededingModification = SnapHighest<size_t>( storageSizeBits, 8 ) / 8;
+		static constexpr int64_t kLeftMostByte = 0;
+		static constexpr int64_t kRightmostByte = kBytesNeededingModification - 1;
 
-		constexpr size_t kExcessBytesToTrim = ( sizeof( AccessType ) * 8 ) - storageSizeBits;
-		constexpr AccessType kIncomingSizeMask = static_cast<AccessType>( integer_unsigned_bitcast( GetAllBitsSet<AccessType>() ) >> kExcessBytesToTrim );
+		static constexpr size_t kExcessBytesToTrim = ( sizeof( AccessType ) * 8 ) - storageSizeBits;
+		static constexpr AccessType kIncomingSizeMask = static_cast<AccessType>( integer_unsigned_bitcast( GetAllBitsSet<AccessType>() ) >> kExcessBytesToTrim );
 		AccessType incomingBitsFromRight = static_cast<AccessType>( sourceValue & kIncomingSizeMask );
 		size_t bitsLeft = storageSizeBits;
 		for( int64_t byteOffset = kRightmostByte; byteOffset >= kLeftMostByte; byteOffset-- )
@@ -149,7 +149,7 @@ struct Compressor
 				RF_ASSERT( bitsLeft <= 8 );
 				size_t const bitsInByte = bitsLeft;
 				size_t const leftShiftToMatchSize = 8 - bitsInByte;
-				constexpr size_t rightShiftToMatchOffset = storageOffsetBits;
+				static constexpr size_t rightShiftToMatchOffset = storageOffsetBits;
 				uint8_t const incomingBits = static_cast<uint8_t>( static_cast<uint8_t>( static_cast<uint8_t>( incomingBitsFromRight ) << leftShiftToMatchSize ) >> rightShiftToMatchOffset );
 				uint8_t const incomingMask = static_cast<uint8_t>( static_cast<uint8_t>( GetAllBitsSet<uint8_t>() << leftShiftToMatchSize ) >> rightShiftToMatchOffset );
 				uint8_t sharedBits = storageByte; // Load
@@ -164,12 +164,12 @@ struct Compressor
 			{
 				RF_ASSERT( bitsLeft > 0 );
 				RF_ASSERT( bitsLeft <= storageSizeBits );
-				constexpr size_t bitsInByteMod = ( storageSizeBits + storageOffsetBits ) % 8;
-				constexpr size_t bitsInByte = bitsInByteMod == 0 ? 8 : bitsInByteMod;
-				constexpr size_t leftShiftToMatchSize = 8 - bitsInByte;
-				constexpr size_t rightShiftToMatchOffset = 0;
+				static constexpr size_t bitsInByteMod = ( storageSizeBits + storageOffsetBits ) % 8;
+				static constexpr size_t bitsInByte = bitsInByteMod == 0 ? 8 : bitsInByteMod;
+				static constexpr size_t leftShiftToMatchSize = 8 - bitsInByte;
+				static constexpr size_t rightShiftToMatchOffset = 0;
 				uint8_t const incomingBits = static_cast<uint8_t>( static_cast<uint8_t>( static_cast<uint8_t>( incomingBitsFromRight ) << leftShiftToMatchSize ) >> rightShiftToMatchOffset );
-				constexpr uint8_t incomingMask = static_cast<uint8_t>( static_cast<uint8_t>( GetAllBitsSet<uint8_t>() << leftShiftToMatchSize ) >> rightShiftToMatchOffset );
+				static constexpr uint8_t incomingMask = static_cast<uint8_t>( static_cast<uint8_t>( GetAllBitsSet<uint8_t>() << leftShiftToMatchSize ) >> rightShiftToMatchOffset );
 				uint8_t sharedBits = storageByte; // Load
 				sharedBits &= ~incomingMask; // Clear
 				sharedBits |= incomingBits; // Set
@@ -192,9 +192,9 @@ struct Compressor
 			{
 				RF_ASSERT( bitsLeft > 0 );
 				RF_ASSERT( bitsLeft <= storageSizeBits );
-				constexpr size_t bitsInByte = 8;
+				static constexpr size_t bitsInByte = 8;
 				size_t const leftShiftToMatchSize = 8 - bitsInByte;
-				constexpr size_t rightShiftToMatchOffset = 0;
+				static constexpr size_t rightShiftToMatchOffset = 0;
 				uint8_t const incomingBits = static_cast<uint8_t>( static_cast<uint8_t>( static_cast<uint8_t>( incomingBitsFromRight ) << leftShiftToMatchSize ) >> rightShiftToMatchOffset );
 				uint8_t const incomingMask = ( static_cast<uint8_t>( 0xffu ) << leftShiftToMatchSize ) >> rightShiftToMatchOffset;
 				uint8_t sharedBits = storageByte; // Load
@@ -223,9 +223,9 @@ struct Compressor
 		typename rftl::enable_if<rftl::is_integral<AccessType>::value, int>::type = 0>
 	static AccessType DecompressImpl( void const* source )
 	{
-		constexpr size_t kBytesNeededingReads = SnapHighest<size_t>( storageSizeBits + storageOffsetBits, 8 ) / 8;
-		constexpr int64_t kLeftMostByte = 0;
-		constexpr int64_t kRightmostByte = kBytesNeededingReads - 1;
+		static constexpr size_t kBytesNeededingReads = SnapHighest<size_t>( storageSizeBits + storageOffsetBits, 8 ) / 8;
+		static constexpr int64_t kLeftMostByte = 0;
+		static constexpr int64_t kRightmostByte = kBytesNeededingReads - 1;
 
 		AccessType destination = 0;
 
@@ -237,10 +237,10 @@ struct Compressor
 			{
 				RF_ASSERT( bitsLeft > 0 );
 				RF_ASSERT( bitsLeft <= storageSizeBits );
-				constexpr size_t bitsInByte = math::Min<size_t>( storageSizeBits, 8 - storageOffsetBits );
-				constexpr size_t rightShiftToMatchOffset = ( 8 - bitsInByte ) - storageOffsetBits;
-				constexpr size_t leftShiftToMatchSize = bitsInByte;
-				constexpr AccessType outgoingMask = static_cast<AccessType>( ~static_cast<AccessType>( integer_unsigned_bitcast( GetAllBitsSet<AccessType>() ) << leftShiftToMatchSize ) );
+				static constexpr size_t bitsInByte = math::Min<size_t>( storageSizeBits, 8 - storageOffsetBits );
+				static constexpr size_t rightShiftToMatchOffset = ( 8 - bitsInByte ) - storageOffsetBits;
+				static constexpr size_t leftShiftToMatchSize = bitsInByte;
+				static constexpr AccessType outgoingMask = static_cast<AccessType>( ~static_cast<AccessType>( integer_unsigned_bitcast( GetAllBitsSet<AccessType>() ) << leftShiftToMatchSize ) );
 				uint8_t const outgoingBits = static_cast<uint8_t>( static_cast<uint8_t>( static_cast<uint8_t>( storageByte ) >> rightShiftToMatchOffset ) & outgoingMask );
 				if constexpr( leftShiftToMatchSize == sizeof( AccessType ) * 8 )
 				{
@@ -276,10 +276,10 @@ struct Compressor
 			{
 				RF_ASSERT( bitsLeft > 0 );
 				RF_ASSERT( bitsLeft <= storageSizeBits );
-				constexpr size_t bitsInByte = 8;
-				constexpr size_t rightShiftToMatchOffset = 0;
-				constexpr size_t leftShiftToMatchSize = bitsInByte;
-				constexpr AccessType outgoingMask = static_cast<AccessType>( ~static_cast<AccessType>( integer_unsigned_bitcast( GetAllBitsSet<AccessType>() ) << leftShiftToMatchSize ) );
+				static constexpr size_t bitsInByte = 8;
+				static constexpr size_t rightShiftToMatchOffset = 0;
+				static constexpr size_t leftShiftToMatchSize = bitsInByte;
+				static constexpr AccessType outgoingMask = static_cast<AccessType>( ~static_cast<AccessType>( integer_unsigned_bitcast( GetAllBitsSet<AccessType>() ) << leftShiftToMatchSize ) );
 				uint8_t const outgoingBits = static_cast<uint8_t>( static_cast<uint8_t>( static_cast<uint8_t>( storageByte ) >> rightShiftToMatchOffset ) & outgoingMask );
 				if constexpr( leftShiftToMatchSize == sizeof( AccessType ) * 8 )
 				{

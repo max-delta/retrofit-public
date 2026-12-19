@@ -11,7 +11,7 @@ namespace RF::logging {
 
 void ANSIConsoleLogger( LoggingRouter const& router, LogEvent<char8_t> const& event, rftl::format_args const& args )
 {
-	constexpr size_t kBufSize = 512;
+	static constexpr size_t kBufSize = 512;
 	rftl::array<char8_t, kBufSize> buffer;
 
 	LogBufferResult const result = LogToBuffer(

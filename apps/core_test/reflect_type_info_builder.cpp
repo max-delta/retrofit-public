@@ -33,7 +33,7 @@ TEST( ReflectBuilder, ClassInfos )
 {
 	// Virtual table changes alignment on some compilers, such as with a
 	//  pointer to the table stored in the instances
-	constexpr size_t kAlignmentConstraintOfPolymorphism = sizeof( void* );
+	static constexpr size_t kAlignmentConstraintOfPolymorphism = sizeof( void* );
 
 	{
 		// Empty

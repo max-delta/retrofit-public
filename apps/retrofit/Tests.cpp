@@ -592,7 +592,7 @@ void InitUITest()
 	uiManager.SetDebugAABBReduction( gfx::ppu::kTileSize / 16 );
 
 	// Slice the root canvas
-	constexpr bool kSlicesEnabled[9] = { false, false, true, false, false, false, true, false, true };
+	static constexpr bool kSlicesEnabled[9] = { false, false, true, false, false, false, true, false, true };
 	WeakPtr<ui::controller::NineSlicer> const nineSlicer =
 		uiManager.AssignStrongController(
 			ui::kRootContainerID,
@@ -952,7 +952,7 @@ void SQReflectTest()
 
 	// Load
 	{
-		constexpr char source[] =
+		static constexpr char source[] =
 			"x <- SQReflectTestClass();\n"
 			"x.mBool = true;\n"
 			"x.mVoidPtr = null;\n"

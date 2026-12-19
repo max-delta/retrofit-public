@@ -28,8 +28,8 @@ TEST( Logging, MacroResolution )
 	// Don't want to run, just want to test compilation
 	if( false )
 	{
-		constexpr char const* RFCAT_TEST = "Test";
-		constexpr uint64_t RFCAT_TEST_SEV_WHITELIST = static_cast<uint64_t>( -1 );
+		static constexpr char const* RFCAT_TEST = "Test";
+		static constexpr uint64_t RFCAT_TEST_SEV_WHITELIST = static_cast<uint64_t>( -1 );
 
 		RFLOGF_TRACE( nullptr, RFCAT_TEST, "This is a test {}", 0x0 );
 		RFLOGF_DEBUG( nullptr, RFCAT_TEST, "This is a test {}", 0x0 );
@@ -51,8 +51,8 @@ TEST( Logging, CustomContext )
 	// Don't want to run, just want to test compilation
 	if( false )
 	{
-		constexpr char const* RFCAT_TEST = "Test";
-		constexpr uint64_t RFCAT_TEST_SEV_WHITELIST = static_cast<uint64_t>( -1 );
+		static constexpr char const* RFCAT_TEST = "Test";
+		static constexpr uint64_t RFCAT_TEST_SEV_WHITELIST = static_cast<uint64_t>( -1 );
 
 		details::TestLoggingContext context;
 

@@ -480,8 +480,8 @@ DeviceFontID SimpleGL::CreateBitmapFont( rftl::byte_view const& buffer, uint32_t
 	}
 
 	// Expect 16x16 characters
-	constexpr size_t kCharactersPerRow = 16;
-	constexpr size_t kCharactersPerColumn = 16;
+	static constexpr size_t kCharactersPerRow = 16;
+	static constexpr size_t kCharactersPerColumn = 16;
 	bool const divisibleAlongWidth = ( x % kCharactersPerRow ) == 0;
 	bool const divisibleAlongHeight = ( y % kCharactersPerColumn ) == 0;
 	if( divisibleAlongWidth == false || divisibleAlongHeight == false )

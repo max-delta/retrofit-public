@@ -13,10 +13,10 @@ uint32_t StableRandLCGPeek( uint32_t previousValue )
 
 	// Linear congruential generator
 	// Numbers from Park, Miller, and Stockmeyer MINSTD
-	constexpr uint32_t kModulus = static_cast<uint32_t>( 1ull << 31 );
-	constexpr uint32_t kMultiplier = 48271;
-	constexpr uint32_t kIncrement = 12345;
-	constexpr uint32_t kMask = ~kModulus;
+	static constexpr uint32_t kModulus = static_cast<uint32_t>( 1ull << 31 );
+	static constexpr uint32_t kMultiplier = 48271;
+	static constexpr uint32_t kIncrement = 12345;
+	static constexpr uint32_t kMask = ~kModulus;
 	static_assert( kMask == 0x7FFFFFFF, "Unexpected value" );
 	static_assert( kStableRandLCGMaxEntropy == kMask, "Unexpected value" );
 	return ( ( previousValue * kMultiplier ) + kIncrement ) & kMask;

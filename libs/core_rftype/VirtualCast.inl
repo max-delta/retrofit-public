@@ -50,7 +50,7 @@ TargetT virtual_cast_impl( SourceT* source )
 	// Ensure we enforce return const-ness based on the source type's const-ness
 	using ConstType = typename rftl::add_const<TargetType>::type;
 	ConstType* constResult = reinterpret_cast<ConstType*>( result );
-	constexpr bool shouldBeConst = rftl::is_const<SourceT>::value;
+	static constexpr bool shouldBeConst = rftl::is_const<SourceT>::value;
 	using ReturnType = typename rftl::conditional<shouldBeConst, ConstType*, TargetType*>::type;
 	ReturnType const retVal = const_cast<ReturnType>( constResult );
 

@@ -9,7 +9,7 @@ namespace details {
 
 void GetByte( void const* root, size_t offsetInBits, uint8_t const*& byte, uint8_t& mask )
 {
-	constexpr size_t kBitsPerByte = 8;
+	static constexpr size_t kBitsPerByte = 8;
 	size_t const offsetAsindex = offsetInBits / kBitsPerByte;
 
 	uint8_t const* const rootByte = reinterpret_cast<uint8_t const*>( root );

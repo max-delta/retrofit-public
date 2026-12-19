@@ -678,8 +678,8 @@ bool VFS::ProcessMountFile( MountPriority priority, SeekHandle& file )
 
 VFSMount VFS::ProcessMountRule( MountPriority priority, rftl::string const& type, rftl::string const& permissions, rftl::string const& virtualPoint, rftl::string const& realPoint )
 {
-	constexpr size_t prefixLen = sizeof( VFSMountTableTokens::kMountTokenAffix );
-	constexpr size_t affixesLen = sizeof( VFSMountTableTokens::kMountTokenAffix ) * 2;
+	static constexpr size_t prefixLen = sizeof( VFSMountTableTokens::kMountTokenAffix );
+	static constexpr size_t affixesLen = sizeof( VFSMountTableTokens::kMountTokenAffix ) * 2;
 	RF_ASSERT( type.size() >= affixesLen );
 	RF_ASSERT( permissions.size() >= affixesLen );
 	RF_ASSERT( virtualPoint.size() >= affixesLen );

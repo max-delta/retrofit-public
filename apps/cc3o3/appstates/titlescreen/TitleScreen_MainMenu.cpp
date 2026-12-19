@@ -166,8 +166,8 @@ void TitleScreen_MainMenu::OnEnter( AppStateChangeContext& context )
 		menuText.emplace_back( ui::LocalizeKey( "$mainmenu_opt" ) );
 		menuText.emplace_back( ui::LocalizeKey( "$mainmenu_exit" ) );
 		uint8_t const menuFontHeight = fontReg.SelectBestFont( ui::font::LargeMenuSelection, 1 ).mFontHeight;
-		constexpr gfx::ppu::CoordElem kMenuEntryHitboxWidth = 160;
-		constexpr gfx::ppu::CoordElem kMenuEntryPadding = 6;
+		static constexpr gfx::ppu::CoordElem kMenuEntryHitboxWidth = 160;
+		static constexpr gfx::ppu::CoordElem kMenuEntryPadding = 6;
 		gfx::ppu::Coord const menuDimensions = {
 			kMenuEntryHitboxWidth,
 			math::integer_cast<gfx::ppu::CoordElem>( ( menuFontHeight + kMenuEntryPadding ) * menuText.size() ),
@@ -197,8 +197,8 @@ void TitleScreen_MainMenu::OnEnter( AppStateChangeContext& context )
 		// Basic debug in top left
 		rftl::vector<rftl::string> debugText = details::GenerateDebugText();
 		uint8_t const debugFontHeight = fontReg.SelectBestFont( ui::font::MinSize, 1 ).mFontHeight;
-		constexpr gfx::ppu::CoordElem kDebugEntryHitboxWidth = 80;
-		constexpr gfx::ppu::CoordElem kDebugEntryPadding = 1;
+		static constexpr gfx::ppu::CoordElem kDebugEntryHitboxWidth = 80;
+		static constexpr gfx::ppu::CoordElem kDebugEntryPadding = 1;
 		gfx::ppu::Coord const debugDimensions = {
 			kDebugEntryHitboxWidth,
 			math::integer_cast<gfx::ppu::CoordElem>( ( debugFontHeight + kDebugEntryPadding ) * debugText.size() ),
@@ -228,8 +228,8 @@ void TitleScreen_MainMenu::OnEnter( AppStateChangeContext& context )
 		buildText.emplace_back( buildstamp::kSource );
 		buildText.emplace_back( compiler::kToolDesc );
 		uint8_t const buildFontHeight = fontReg.SelectBestFont( ui::font::MinSize, 1 ).mFontHeight;
-		constexpr gfx::ppu::CoordElem kBuildEntryHitboxWidth = 80;
-		constexpr gfx::ppu::CoordElem kBuildEntryPadding = 1;
+		static constexpr gfx::ppu::CoordElem kBuildEntryHitboxWidth = 80;
+		static constexpr gfx::ppu::CoordElem kBuildEntryPadding = 1;
 		gfx::ppu::Coord const buildDimensions = {
 			kBuildEntryHitboxWidth,
 			math::integer_cast<gfx::ppu::CoordElem>( ( buildFontHeight + kBuildEntryPadding ) * buildText.size() ),

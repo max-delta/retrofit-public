@@ -15,7 +15,7 @@ void DebuggerLogger( logging::LoggingRouter const& router, logging::LogEvent<cha
 {
 	using namespace RF::logging;
 
-	constexpr size_t kBufSize = 512;
+	static constexpr size_t kBufSize = 512;
 	rftl::array<char8_t, kBufSize> buffer;
 
 	LogBufferResult const result = LogToBuffer(

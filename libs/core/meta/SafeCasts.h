@@ -9,9 +9,9 @@ namespace RF {
 template<typename DST, typename SRC>
 inline constexpr DST broaden_cast( SRC in )
 {
-	constexpr bool kBothIntegers = rftl::is_integral<DST>::value && rftl::is_integral<SRC>::value;
+	static constexpr bool kBothIntegers = rftl::is_integral<DST>::value && rftl::is_integral<SRC>::value;
 	static_assert( kBothIntegers );
-	constexpr bool kSameSigns = rftl::is_signed<DST>::value == rftl::is_signed<SRC>::value;
+	static constexpr bool kSameSigns = rftl::is_signed<DST>::value == rftl::is_signed<SRC>::value;
 	static_assert( kSameSigns );
 	static_assert( sizeof( DST ) > sizeof( SRC ) );
 	return in;
@@ -22,7 +22,7 @@ inline constexpr DST broaden_cast( SRC in )
 template<typename DST, typename SRC>
 inline constexpr DST explicit_cast( SRC const& in )
 {
-	constexpr bool kIncludesClasses = rftl::is_class<DST>::value || rftl::is_class<SRC>::value;
+	static constexpr bool kIncludesClasses = rftl::is_class<DST>::value || rftl::is_class<SRC>::value;
 	static_assert( kIncludesClasses );
 	return in;
 }

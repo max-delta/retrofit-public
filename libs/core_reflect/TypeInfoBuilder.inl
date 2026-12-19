@@ -26,7 +26,7 @@ struct ParamUnpacker<TypeList<CurrentType, RemainingTypes...>>
 {
 	static void Unpack( rftl::vector<Value::Type>& paramTypes )
 	{
-		constexpr Value::Type kType = Value::DetermineType<CurrentType>();
+		static constexpr Value::Type kType = Value::DetermineType<CurrentType>();
 		paramTypes.push_back( kType );
 		ParamUnpacker<TypeList<RemainingTypes...>>::Unpack( paramTypes );
 	}

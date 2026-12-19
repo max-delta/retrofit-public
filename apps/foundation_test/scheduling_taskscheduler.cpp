@@ -33,8 +33,8 @@ void IncU8Val()
 TEST( Scheduling, SingleThreadedSchedulerLifetime )
 {
 	TaskScheduler scheduler;
-	constexpr uint8_t kInitialValue = 0;
-	constexpr uint8_t kDesiredValue = 10;
+	static constexpr uint8_t kInitialValue = 0;
+	static constexpr uint8_t kDesiredValue = 10;
 	details::sU8Val.store( kInitialValue, rftl::memory_order::memory_order_release );
 
 	// Register worker
@@ -149,8 +149,8 @@ TEST( Scheduling, SingleThreadedSchedulerLifetime )
 TEST( Scheduling, AsyncThreadedSchedulerLifetime )
 {
 	TaskScheduler scheduler;
-	constexpr uint8_t kInitialValue = 0;
-	constexpr uint8_t kDesiredValue = 10;
+	static constexpr uint8_t kInitialValue = 0;
+	static constexpr uint8_t kDesiredValue = 10;
 	details::sU8Val.store( kInitialValue, rftl::memory_order::memory_order_release );
 
 	// Register worker

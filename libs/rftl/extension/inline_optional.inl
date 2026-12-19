@@ -23,7 +23,7 @@ inline constexpr void inline_optional_constexpr_assert( bool val )
 	}
 	else
 	{
-		constexpr auto assertion = []( bool val ) -> void
+		static constexpr auto assertion = []( bool val ) -> void
 		{
 			RF_ASSERT( val );
 		};

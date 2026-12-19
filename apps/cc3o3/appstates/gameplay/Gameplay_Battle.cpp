@@ -590,7 +590,7 @@ void Gameplay_Battle::OnEnter( AppStateChangeContext& context )
 		ui::BorderFrameDef const activeBorder = ui::QueryBorderFrameDef( tsetMan, ui::standard::frame::k4pxFlat_Active );
 
 		// Nine-slice the whole screen
-		constexpr bool kSlicesEnabled[9] = {
+		static constexpr bool kSlicesEnabled[9] = {
 			true, false, true,
 			false, true, false,
 			false, true, false };

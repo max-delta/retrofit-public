@@ -153,7 +153,7 @@ TEST( Logging, GetStringFromCategoryKey )
 {
 	LoggingRouter router;
 
-	constexpr CategoryKey key = "literal";
+	static constexpr CategoryKey key = "literal";
 	char const* string = router.GetStringFromCategoryKey( key );
 	ASSERT_EQ( string, key );
 }

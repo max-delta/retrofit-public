@@ -111,7 +111,7 @@ bool Uuid::ExposesComputerInformation() const
 	// Version 1 and 2 DEFINITELY expose computer information.
 	// Version 3 and 5 MAY expose computer information, but it's not knowable.
 	// Version 5 is much less likely to expose information than version 3.
-	constexpr bool kParanoid = true;
+	static constexpr bool kParanoid = true;
 	bool const knownSafe = //
 		version == 4 ||
 		( kParanoid == false && version == 3 ) ||
@@ -160,7 +160,7 @@ Uuid::OctetSequence const& Uuid::GetSequence() const
 rftl::string Uuid::GetDebugString() const
 {
 	char octetBuf[3] = { '0', '0', '\0' };
-	constexpr char kExample[] = "{11223344-1122-1122-1122-112233445566}(v1!$,1)";
+	static constexpr char kExample[] = "{11223344-1122-1122-1122-112233445566}(v1!$,1)";
 	rftl::string retVal;
 	retVal.reserve( sizeof( kExample ) );
 

@@ -91,7 +91,7 @@ TEST( MathBits, IsBitSet )
 {
 	// Every 7th bit is set
 	uint8_t const array[] = { 1, 2, 4, 8, 16 };
-	constexpr size_t numBits = sizeof( array ) * 8;
+	static constexpr size_t numBits = sizeof( array ) * 8;
 
 	for( size_t i = 0; i < numBits; i++ )
 	{
@@ -112,7 +112,7 @@ TEST( MathBits, IsBitSet )
 TEST( MathBits, SetBit )
 {
 	uint8_t array[] = { 0, 0, 0, 0, 0 };
-	constexpr size_t numBits = sizeof( array ) * 8;
+	static constexpr size_t numBits = sizeof( array ) * 8;
 
 	// Every 7th bit is set
 	for( size_t i = 7; i < numBits; i += 7 )
@@ -132,7 +132,7 @@ TEST( MathBits, SetBit )
 TEST( MathBits, ClearBit )
 {
 	uint8_t array[] = { 0xff, 0xff, 0xff, 0xff, 0xff };
-	constexpr size_t numBits = sizeof( array ) * 8;
+	static constexpr size_t numBits = sizeof( array ) * 8;
 
 	// Every 7th bit is cleared
 	for( size_t i = 7; i < numBits; i += 7 )

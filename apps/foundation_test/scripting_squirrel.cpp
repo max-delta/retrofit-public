@@ -17,7 +17,7 @@ TEST( Squirrel, GlobalInteger )
 {
 	SquirrelVM vm;
 
-	constexpr char source[] =
+	static constexpr char source[] =
 		"x <- 5;"
 		"\n";
 	bool const sourceAdd = vm.AddSourceFromBuffer( source );
@@ -37,7 +37,7 @@ TEST( Squirrel, GlobalFloat )
 {
 	SquirrelVM vm;
 
-	constexpr char source[] =
+	static constexpr char source[] =
 		"x <- 7.0;"
 		"\n";
 	bool const sourceAdd = vm.AddSourceFromBuffer( source );
@@ -57,7 +57,7 @@ TEST( Squirrel, GlobalBoolean )
 {
 	SquirrelVM vm;
 
-	constexpr char source[] =
+	static constexpr char source[] =
 		"x <- true;"
 		"\n";
 	bool const sourceAdd = vm.AddSourceFromBuffer( source );
@@ -77,7 +77,7 @@ TEST( Squirrel, GlobalNull )
 {
 	SquirrelVM vm;
 
-	constexpr char source[] =
+	static constexpr char source[] =
 		"x <- null;"
 		"\n";
 	bool const sourceAdd = vm.AddSourceFromBuffer( source );
@@ -97,7 +97,7 @@ TEST( Squirrel, GlobalString )
 {
 	SquirrelVM vm;
 
-	constexpr char source[] =
+	static constexpr char source[] =
 		"x <- \"STRING\";"
 		"\n";
 	bool const sourceAdd = vm.AddSourceFromBuffer( source );
@@ -115,7 +115,7 @@ TEST( Squirrel, GlobalArray )
 {
 	SquirrelVM vm;
 
-	constexpr char source[] =
+	static constexpr char source[] =
 		"x <- [\"first\", \"second\"];"
 		"\n";
 	bool const sourceAdd = vm.AddSourceFromBuffer( source );
@@ -145,7 +145,7 @@ TEST( Squirrel, GlobalClass )
 {
 	SquirrelVM vm;
 
-	constexpr char source[] =
+	static constexpr char source[] =
 		"class C\n"
 		"{\n"
 		"  a = null;\n"
@@ -211,7 +211,7 @@ TEST( Squirrel, NestedClass )
 {
 	SquirrelVM vm;
 
-	constexpr char source[] =
+	static constexpr char source[] =
 		"class C\n"
 		"{\n"
 		"  a = null;\n"
@@ -309,7 +309,7 @@ TEST( Squirrel, ArrayClasses )
 {
 	SquirrelVM vm;
 
-	constexpr char source[] =
+	static constexpr char source[] =
 		"class C\n"
 		"{\n"
 		"  a = null;\n"
@@ -404,7 +404,7 @@ TEST( Squirrel, InjectSimpleStruct )
 	bool const inject = vm.InjectSimpleStruct( kClassName, kMemberNames );
 	ASSERT_TRUE( inject );
 
-	constexpr char source[] =
+	static constexpr char source[] =
 		"x <- C();\n"
 		"x.a = \"first\";\n"
 		"x.b = \"second\";\n"

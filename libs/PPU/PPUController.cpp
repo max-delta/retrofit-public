@@ -1222,7 +1222,7 @@ void PPUController::CalculateDepthOrder( DepthOrder& depthOrder ) const
 			return 1 < 1;
 		}
 	};
-	constexpr size_t kMaxCount = depthOrder.size();
+	static constexpr size_t kMaxCount = depthOrder.size();
 	if( i_depthOrder == 0 )
 	{
 		// No sort needed
@@ -1509,7 +1509,7 @@ void PPUController::RenderTileLayer( TileLayer const& tileLayer ) const
 		doWrap( rootY, yLayerStep, drawRootY, yStep, tileRowOffset, GetHeight(), posRowEnd );
 	}
 
-	constexpr auto determineTileIndex =
+	static constexpr auto determineTileIndex =
 		[](
 			TileLayer::Tile const& tile,
 			Tileset const& tileset,
@@ -1551,7 +1551,7 @@ void PPUController::RenderTileLayer( TileLayer const& tileLayer ) const
 		return squashed;
 	};
 
-	constexpr auto renderTile =
+	static constexpr auto renderTile =
 		[](
 			DeviceInterface* deviceInterface,
 			TileIndex tileIndex,
@@ -1912,8 +1912,8 @@ float PPUController::LayerToDevice( DepthLayer zDepth ) const
 math::Vector2f PPUController::TileToDevice( TileElem xTile, TileElem yTile ) const
 {
 	// TODO: Windowing, scaling, etc
-	//constexpr uint8_t zoomFactor = 1;
-	constexpr uint8_t diagonalTiles = 15;
+	//static constexpr uint8_t zoomFactor = 1;
+	static constexpr uint8_t diagonalTiles = 15;
 
 	// Baseline
 	float x = xTile;

@@ -34,7 +34,7 @@ Uuid Uuid::GenerateNewUuid()
 		// RNG and pray
 		Secure
 	};
-	constexpr GenerationMode kGenerationMode = GenerationMode::Secure;
+	static constexpr GenerationMode kGenerationMode = GenerationMode::Secure;
 
 	switch( kGenerationMode )
 	{

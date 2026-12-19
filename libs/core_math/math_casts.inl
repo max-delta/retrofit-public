@@ -36,8 +36,8 @@ constexpr typename rftl::enable_if<rftl::is_integral<DST>::value && rftl::is_flo
 template<typename DST, typename SRC>
 constexpr typename rftl::enable_if<rftl::is_integral<DST>::value && rftl::is_integral<SRC>::value, bool>::type could_overflow_v()
 {
-	constexpr SRC maxSrc = rftl::numeric_limits<SRC>::max();
-	constexpr DST maxDest = rftl::numeric_limits<DST>::max();
+	static constexpr SRC maxSrc = rftl::numeric_limits<SRC>::max();
+	static constexpr DST maxDest = rftl::numeric_limits<DST>::max();
 	return //
 		static_cast<DST>( maxSrc ) > maxDest ||
 		maxSrc > static_cast<SRC>( maxDest );
@@ -76,8 +76,8 @@ constexpr typename rftl::enable_if<rftl::is_signed<SRC>::value && rftl::is_unsig
 template<typename DST, typename SRC>
 constexpr typename rftl::enable_if<rftl::is_signed<SRC>::value && rftl::is_signed<DST>::value, bool>::type could_underflow_v()
 {
-	constexpr DST lowestDest = rftl::numeric_limits<DST>::lowest();
-	constexpr SRC lowestSrc = rftl::numeric_limits<SRC>::lowest();
+	static constexpr DST lowestDest = rftl::numeric_limits<DST>::lowest();
+	static constexpr SRC lowestSrc = rftl::numeric_limits<SRC>::lowest();
 	return lowestSrc < lowestDest;
 }
 
@@ -90,8 +90,8 @@ struct could_underflow : public rftl::bool_constant<could_underflow_v<DST, SRC>(
 template<typename DST, typename SRC>
 constexpr typename rftl::enable_if<could_overflow<DST, SRC>::value, bool>::type will_overflow( SRC const src )
 {
-	constexpr DST maxDest = rftl::numeric_limits<DST>::max();
-	constexpr auto lessThan = []( auto lhs, auto rhs ) -> bool
+	static constexpr DST maxDest = rftl::numeric_limits<DST>::max();
+	static constexpr auto lessThan = []( auto lhs, auto rhs ) -> bool
 	{
 		RF_CLANG_PUSH();
 		// This can raise warnings when using high value integers and
@@ -137,7 +137,7 @@ constexpr typename rftl::enable_if<could_underflow<DST, SRC>::value && could_dro
 template<typename DST, typename SRC>
 constexpr typename rftl::enable_if<could_underflow<DST, SRC>::value && could_drop_sign<DST, SRC>::value == false, bool>::type will_underflow( SRC const src )
 {
-	constexpr DST lowestDest = rftl::numeric_limits<DST>::lowest();
+	static constexpr DST lowestDest = rftl::numeric_limits<DST>::lowest();
 	return src < lowestDest;
 }
 
@@ -187,13 +187,13 @@ DST integer_truncast( SRC const src )
 
 	if( details::will_overflow<DST, SRC>( src ) )
 	{
-		constexpr DST maxDest = rftl::numeric_limits<DST>::max();
+		static constexpr DST maxDest = rftl::numeric_limits<DST>::max();
 		return maxDest;
 	}
 
 	if( details::will_underflow<DST, SRC>( src ) )
 	{
-		constexpr DST lowestDest = rftl::numeric_limits<DST>::lowest();
+		static constexpr DST lowestDest = rftl::numeric_limits<DST>::lowest();
 		return lowestDest;
 	}
 
@@ -240,8 +240,8 @@ RF_TODO_ANNOTATION( "Be more clever about how to do this metaprogramming" );
 	template<> \
 	consteval DST integer_constcast<DST, SRC>( SRC const src ) \
 	{ \
-		constexpr bool kBothSigned = rftl::is_signed<DST>::value && rftl::is_signed<SRC>::value; \
-		constexpr bool kBothUnsigned = rftl::is_unsigned<DST>::value && rftl::is_unsigned<SRC>::value; \
+		static constexpr bool kBothSigned = rftl::is_signed<DST>::value && rftl::is_signed<SRC>::value; \
+		static constexpr bool kBothUnsigned = rftl::is_unsigned<DST>::value && rftl::is_unsigned<SRC>::value; \
 		static_assert( kBothSigned || kBothUnsigned ); \
 		static_assert( sizeof( DST ) >= sizeof( SRC ) ); \
 		return src; \
@@ -250,7 +250,7 @@ RF_TODO_ANNOTATION( "Be more clever about how to do this metaprogramming" );
 	template<> \
 	consteval DST integer_constcast<DST, SRC>( SRC const src ) \
 	{ \
-		constexpr bool kAddsSign = rftl::is_signed<DST>::value && rftl::is_signed<SRC>::value == false; \
+		static constexpr bool kAddsSign = rftl::is_signed<DST>::value && rftl::is_signed<SRC>::value == false; \
 		static_assert( kAddsSign ); \
 		static_assert( sizeof( DST ) > sizeof( SRC ) ); \
 		return src; \
@@ -259,7 +259,7 @@ RF_TODO_ANNOTATION( "Be more clever about how to do this metaprogramming" );
 	template<> \
 	consteval DST integer_constcast<DST, SRC>( SRC const src ) \
 	{ \
-		constexpr bool kDropsSign = rftl::is_signed<DST>::value == false && rftl::is_signed<SRC>::value; \
+		static constexpr bool kDropsSign = rftl::is_signed<DST>::value == false && rftl::is_signed<SRC>::value; \
 		static_assert( kDropsSign ); \
 		static_assert( sizeof( DST ) >= sizeof( SRC ) ); \
 		if( src < 0 ) \
@@ -272,7 +272,7 @@ RF_TODO_ANNOTATION( "Be more clever about how to do this metaprogramming" );
 	template<> \
 	consteval DST integer_constcast<DST, SRC>( SRC const src ) \
 	{ \
-		constexpr bool kAddsSign = rftl::is_signed<DST>::value && rftl::is_signed<SRC>::value == false; \
+		static constexpr bool kAddsSign = rftl::is_signed<DST>::value && rftl::is_signed<SRC>::value == false; \
 		static_assert( kAddsSign ); \
 		static_assert( sizeof( DST ) <= sizeof( SRC ) ); \
 		TEMP const asSigned = static_cast<TEMP>( src ); \

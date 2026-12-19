@@ -45,7 +45,7 @@ StandardTaskScheduler::StandardTaskScheduler( bool createMainThreadWorker, size_
 			-> void
 		{
 			time::PerfClock::time_point sleepAccumulator = time::PerfClock::now();
-			constexpr rftl::chrono::milliseconds kSleepTrigger = rftl::chrono::milliseconds( 1 );
+			static constexpr rftl::chrono::milliseconds kSleepTrigger = rftl::chrono::milliseconds( 1 );
 			bool sleepMode = false;
 
 			// Run until terminated

@@ -41,8 +41,8 @@ TEST( SharedPtr, TransformToUnique )
 {
 	// This is a dangerous transformation, which can be made to fail by using
 	//  these flags to violate the ownership contracts
-	constexpr bool kCauseFailureOnCreate = false;
-	constexpr bool kCauseFailureOnDestroy = false;
+	static constexpr bool kCauseFailureOnCreate = false;
+	static constexpr bool kCauseFailureOnDestroy = false;
 	WeakSharedPtr<int> unsafe_wsptr;
 	SharedPtr<int> unsafe_sptr;
 

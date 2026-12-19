@@ -151,7 +151,7 @@ void Gameplay_Overworld::OnEnter( AppStateChangeContext& context )
 		uiManager.RecreateRootContainer();
 
 		// Nine-slice the whole screen
-		constexpr bool kSlicesEnabled[9] = {
+		static constexpr bool kSlicesEnabled[9] = {
 			false, false, true,
 			false, false, false,
 			true, false, false };

@@ -40,7 +40,7 @@ LogBufferResult LogToBuffer( rftl::byte_span destination, LogBufferOptions optio
 	// C++20 APIs won't take Unicode, hope that ASCII is good enough
 	rftl::string_view const legacyFormatString = rftl::string_view( reinterpret_cast<char const*>( event.mTransientMessageFormatString.data() ), event.mTransientMessageFormatString.size() );
 
-	constexpr size_t kMessageBufSize = 512;
+	static constexpr size_t kMessageBufSize = 512;
 	rftl::array<char, kMessageBufSize> messageBuffer;
 	rftl::var_vformat_to( messageBuffer, legacyFormatString, args );
 	*messageBuffer.rbegin() = '\0';

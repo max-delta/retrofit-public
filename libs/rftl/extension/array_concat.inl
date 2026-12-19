@@ -13,7 +13,7 @@ inline constexpr auto array_concat( rftl::array<T, SizeT> const&... arrays )
 	// Figure out the total size
 	// NOTE: Of the form '(pack op ...)'
 	// SEE: https://en.cppreference.com/cpp/language/fold
-	constexpr size_t kTotalSize = ( SizeT + ... );
+	static constexpr size_t kTotalSize = ( SizeT + ... );
 
 	// Implicitly coerce all the arrays into being tuples, while simultaneously
 	//  concatenating them all

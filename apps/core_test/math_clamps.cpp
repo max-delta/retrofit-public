@@ -9,22 +9,22 @@ namespace RF::math {
 TEST( MathClamps, MinInt )
 {
 	{
-		constexpr int min = Min( 5, 2 );
+		static constexpr int min = Min( 5, 2 );
 		static_assert( min == 2 );
 		ASSERT_EQ( min, 2 );
 	}
 	{
-		constexpr int min = Min( 2, 5 );
+		static constexpr int min = Min( 2, 5 );
 		static_assert( min == 2 );
 		ASSERT_EQ( min, 2 );
 	}
 	{
-		constexpr int min = Min( 2, 2 );
+		static constexpr int min = Min( 2, 2 );
 		static_assert( min == 2 );
 		ASSERT_EQ( min, 2 );
 	}
 	{
-		constexpr int min = Min( 2, 2, 1 );
+		static constexpr int min = Min( 2, 2, 1 );
 		static_assert( min == 1 );
 		ASSERT_EQ( min, 1 );
 	}
@@ -35,22 +35,22 @@ TEST( MathClamps, MinInt )
 TEST( MathClamps, MinFloat )
 {
 	{
-		constexpr float min = Min( 5.f, 2.f );
+		static constexpr float min = Min( 5.f, 2.f );
 		static_assert( min == 2.f );
 		ASSERT_EQ( min, 2.f );
 	}
 	{
-		constexpr float min = Min( 2.f, 5.f );
+		static constexpr float min = Min( 2.f, 5.f );
 		static_assert( min == 2.f );
 		ASSERT_EQ( min, 2.f );
 	}
 	{
-		constexpr float min = Min( 2.f, 2.f );
+		static constexpr float min = Min( 2.f, 2.f );
 		static_assert( min == 2.f );
 		ASSERT_EQ( min, 2.f );
 	}
 	{
-		constexpr float min = Min( 2.f, 2.f, 1.f );
+		static constexpr float min = Min( 2.f, 2.f, 1.f );
 		static_assert( min == 1.f );
 		ASSERT_EQ( min, 1.f );
 	}
@@ -60,27 +60,27 @@ TEST( MathClamps, MinFloat )
 TEST( MathClamps, MinNegative )
 {
 	{
-		constexpr int min = Min( -7, 7 );
+		static constexpr int min = Min( -7, 7 );
 		static_assert( min == -7 );
 		ASSERT_EQ( min, -7 );
 	}
 	{
-		constexpr int min = Min( 7, -7 );
+		static constexpr int min = Min( 7, -7 );
 		static_assert( min == -7 );
 		ASSERT_EQ( min, -7 );
 	}
 	{
-		constexpr int min = Min( -5, -7 );
+		static constexpr int min = Min( -5, -7 );
 		static_assert( min == -7 );
 		ASSERT_EQ( min, -7 );
 	}
 	{
-		constexpr int min = Min( -7, -5 );
+		static constexpr int min = Min( -7, -5 );
 		static_assert( min == -7 );
 		ASSERT_EQ( min, -7 );
 	}
 	{
-		constexpr int min = Min( -7, -5, -9 );
+		static constexpr int min = Min( -7, -5, -9 );
 		static_assert( min == -9 );
 		ASSERT_EQ( min, -9 );
 	}
@@ -91,22 +91,22 @@ TEST( MathClamps, MinNegative )
 TEST( MathClamps, MaxInt )
 {
 	{
-		constexpr int max = Max( 5, 2 );
+		static constexpr int max = Max( 5, 2 );
 		static_assert( max == 5 );
 		ASSERT_EQ( max, 5 );
 	}
 	{
-		constexpr int max = Max( 2, 5 );
+		static constexpr int max = Max( 2, 5 );
 		static_assert( max == 5 );
 		ASSERT_EQ( max, 5 );
 	}
 	{
-		constexpr int max = Max( 2, 2 );
+		static constexpr int max = Max( 2, 2 );
 		static_assert( max == 2 );
 		ASSERT_EQ( max, 2 );
 	}
 	{
-		constexpr int max = Max( 2, 2, 5 );
+		static constexpr int max = Max( 2, 2, 5 );
 		static_assert( max == 5 );
 		ASSERT_EQ( max, 5 );
 	}
@@ -117,22 +117,22 @@ TEST( MathClamps, MaxInt )
 TEST( MathClamps, MaxFloat )
 {
 	{
-		constexpr float max = Max( 5.f, 2.f );
+		static constexpr float max = Max( 5.f, 2.f );
 		static_assert( max == 5.f );
 		ASSERT_EQ( max, 5.f );
 	}
 	{
-		constexpr float max = Max( 2.f, 5.f );
+		static constexpr float max = Max( 2.f, 5.f );
 		static_assert( max == 5.f );
 		ASSERT_EQ( max, 5.f );
 	}
 	{
-		constexpr float max = Max( 2.f, 2.f );
+		static constexpr float max = Max( 2.f, 2.f );
 		static_assert( max == 2.f );
 		ASSERT_EQ( max, 2.f );
 	}
 	{
-		constexpr float max = Max( 2.f, 5.f );
+		static constexpr float max = Max( 2.f, 5.f );
 		static_assert( max == 5.f );
 		ASSERT_EQ( max, 5.f );
 	}
@@ -142,27 +142,27 @@ TEST( MathClamps, MaxFloat )
 TEST( MathClamps, MaxNegative )
 {
 	{
-		constexpr int max = Max( -7, 7 );
+		static constexpr int max = Max( -7, 7 );
 		static_assert( max == 7 );
 		ASSERT_EQ( max, 7 );
 	}
 	{
-		constexpr int max = Max( 7, -7 );
+		static constexpr int max = Max( 7, -7 );
 		static_assert( max == 7 );
 		ASSERT_EQ( max, 7 );
 	}
 	{
-		constexpr int max = Max( -5, -7 );
+		static constexpr int max = Max( -5, -7 );
 		static_assert( max == -5 );
 		ASSERT_EQ( max, -5 );
 	}
 	{
-		constexpr int max = Max( -7, -5 );
+		static constexpr int max = Max( -7, -5 );
 		static_assert( max == -5 );
 		ASSERT_EQ( max, -5 );
 	}
 	{
-		constexpr int max = Max( -7, -5, -3 );
+		static constexpr int max = Max( -7, -5, -3 );
 		static_assert( max == -3 );
 		ASSERT_EQ( max, -3 );
 	}
@@ -173,22 +173,22 @@ TEST( MathClamps, MaxNegative )
 TEST( MathClamps, ClampInt )
 {
 	{
-		constexpr int clamp = Clamp( 2, 5, 10 );
+		static constexpr int clamp = Clamp( 2, 5, 10 );
 		static_assert( clamp == 5 );
 		ASSERT_EQ( clamp, 5 );
 	}
 	{
-		constexpr int clamp = Clamp( 2, 15, 10 );
+		static constexpr int clamp = Clamp( 2, 15, 10 );
 		static_assert( clamp == 10 );
 		ASSERT_EQ( clamp, 10 );
 	}
 	{
-		constexpr int clamp = Clamp( 2, 1, 10 );
+		static constexpr int clamp = Clamp( 2, 1, 10 );
 		static_assert( clamp == 2 );
 		ASSERT_EQ( clamp, 2 );
 	}
 	{
-		constexpr int clamp = Clamp( 2, 2, 2 );
+		static constexpr int clamp = Clamp( 2, 2, 2 );
 		static_assert( clamp == 2 );
 		ASSERT_EQ( clamp, 2 );
 	}
@@ -199,22 +199,22 @@ TEST( MathClamps, ClampInt )
 TEST( MathClamps, ClampFloat )
 {
 	{
-		constexpr float clamp = Clamp( 2.f, 5.f, 10.f );
+		static constexpr float clamp = Clamp( 2.f, 5.f, 10.f );
 		static_assert( clamp == 5.f );
 		ASSERT_EQ( clamp, 5.f );
 	}
 	{
-		constexpr float clamp = Clamp( 2.f, 15.f, 10.f );
+		static constexpr float clamp = Clamp( 2.f, 15.f, 10.f );
 		static_assert( clamp == 10.f );
 		ASSERT_EQ( clamp, 10.f );
 	}
 	{
-		constexpr float clamp = Clamp( 2.f, 1.f, 10.f );
+		static constexpr float clamp = Clamp( 2.f, 1.f, 10.f );
 		static_assert( clamp == 2.f );
 		ASSERT_EQ( clamp, 2.f );
 	}
 	{
-		constexpr float clamp = Clamp( 2.f, 2.f, 2.f );
+		static constexpr float clamp = Clamp( 2.f, 2.f, 2.f );
 		static_assert( clamp == 2.f );
 		ASSERT_EQ( clamp, 2.f );
 	}
@@ -225,22 +225,22 @@ TEST( MathClamps, ClampFloat )
 TEST( MathClamps, ClampNegative )
 {
 	{
-		constexpr int clamp = Clamp( -10, -5, -2 );
+		static constexpr int clamp = Clamp( -10, -5, -2 );
 		static_assert( clamp == -5 );
 		ASSERT_EQ( clamp, -5 );
 	}
 	{
-		constexpr int clamp = Clamp( -10, -15, -2 );
+		static constexpr int clamp = Clamp( -10, -15, -2 );
 		static_assert( clamp == -10 );
 		ASSERT_EQ( clamp, -10 );
 	}
 	{
-		constexpr int clamp = Clamp( -10, -1, -2 );
+		static constexpr int clamp = Clamp( -10, -1, -2 );
 		static_assert( clamp == -2 );
 		ASSERT_EQ( clamp, -2 );
 	}
 	{
-		constexpr int clamp = Clamp( -2, -2, -2 );
+		static constexpr int clamp = Clamp( -2, -2, -2 );
 		static_assert( clamp == -2 );
 		ASSERT_EQ( clamp, -2 );
 	}
@@ -369,15 +369,15 @@ TEST( MathClamps, WrapPositiveOffset )
 TEST( MathClamps, AbsInt )
 {
 	{
-		constexpr int abs = Abs( 5 );
+		static constexpr int abs = Abs( 5 );
 		static_assert( abs == 5 );
 	}
 	{
-		constexpr int abs = Abs( -5 );
+		static constexpr int abs = Abs( -5 );
 		static_assert( abs == 5 );
 	}
 	{
-		constexpr int abs = Abs( rftl::numeric_limits<int>::min() );
+		static constexpr int abs = Abs( rftl::numeric_limits<int>::min() );
 		static_assert( abs == rftl::numeric_limits<int>::max() );
 	}
 }
