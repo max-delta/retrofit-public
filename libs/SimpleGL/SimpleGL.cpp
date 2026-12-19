@@ -29,6 +29,8 @@ static DeviceTextureID ConvertToTextureID( GLuint id )
 	return static_cast<DeviceTextureID>( id );
 }
 
+
+
 void ConsumeErrors()
 {
 	GLenum const error = glGetError();
