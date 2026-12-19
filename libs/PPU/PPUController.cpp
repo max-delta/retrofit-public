@@ -1000,7 +1000,7 @@ void PPUController::Render() const
 	// Convert palette to device type
 	// NOTE: This is done to speed up extensive palette-based rendering, at the
 	//  expense of potentially wasting processing time when palette's aren't
-	//  used, as teh expected cost of doing this here is low relative to the
+	//  used, as the expected cost of doing this here is low relative to the
 	//  rest of the rendering logic
 	// NOTE: Uses the palette from the non-debug state
 	DevicePalette devicePalette = {};
