@@ -23,6 +23,16 @@ namespace RF::gfx {
 ///////////////////////////////////////////////////////////////////////////////
 namespace details {
 
+// NOTE: May not be needed if depth-sorting is performed before raster
+inline constexpr bool kDoDepthTesting = true;
+
+// WARNING: Even with depth testing disabled, it's bad to set this to zero, as
+//  in practice anything but 16 seems to cause a preference for 32 bits, which
+//  is wasteful on memory
+inline constexpr uint8_t kNumDepthLayers = 16;
+
+
+
 static DeviceTextureID ConvertToTextureID( GLuint id )
 {
 	static_assert( sizeof( DeviceTextureID ) >= sizeof( id ) );
@@ -65,7 +75,7 @@ bool SimpleGL::AttachToWindow( shim::HWND hWnd )
 	pfd.iPixelType = shim::kPFD_TYPE_RGBA;
 	pfd.cColorBits = 24; // 24-bit colors
 	pfd.cAlphaBits = 8; // 8-bit alpha channel
-	pfd.cDepthBits = 16; // Number of depth layers per pixel
+	pfd.cDepthBits = details::kNumDepthLayers; // Number of depth layers per pixel
 	pfd.iLayerType = shim::kPFD_MAIN_PLANE; // Supposedly ignored
 
 	// Try to find an appropriate pixel format to meet our demands
@@ -210,15 +220,23 @@ bool SimpleGL::Initialize2DGraphics()
 	glEnable( GL_TEXTURE_2D );
 	CONSUME_ERRORS();
 
-	// Enable depth-buffer
+	// Enable / disable depth-buffer
 	// NOTE: May not be needed if depth-sorting is performed before raster
-	glDepthMask( GL_TRUE );
+	glDepthMask( details::kDoDepthTesting ? GL_TRUE : GL_FALSE );
 	CONSUME_ERRORS();
 
-	// Enable depth-testing
+	// Enable / disable depth-testing
 	// NOTE: May not be needed if depth-sorting is performed before raster
-	glEnable( GL_DEPTH_TEST );
-	CONSUME_ERRORS();
+	if constexpr( details::kDoDepthTesting )
+	{
+		glEnable( GL_DEPTH_TEST );
+		CONSUME_ERRORS();
+	}
+	else
+	{
+		glDisable( GL_DEPTH_TEST );
+		CONSUME_ERRORS();
+	}
 
 	// Passes if the incoming depth value is GL_LEQUAL than the stored depth
 	//  value, so a subsequent write to the same depth will succeed (in
