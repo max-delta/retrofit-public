@@ -19,6 +19,8 @@
 
 #include "core/ptr/default_creator.h"
 
+#include "rftl/extension/inline_optional.h"
+
 
 namespace RF::cc::appstate {
 ///////////////////////////////////////////////////////////////////////////////
@@ -33,7 +35,7 @@ struct DevTestElementLab::InternalState
 	size_t mIndex = 0;
 	combat::SimDelta mLevelOffset = 0;
 
-	using ElemResultCache = rftl::unordered_map<element::ElementIdentifier, rftl::optional<bool>, math::DirectHash>;
+	using ElemResultCache = rftl::unordered_map<element::ElementIdentifier, rftl::inline_optional_bool, math::DirectHash>;
 	ElemResultCache mElemResultCache;
 };
 
@@ -317,7 +319,7 @@ void DevTestElementLab::OnTick( AppStateTickContext& context )
 			ElementIdentifier const identifier = identifiers.at( i );
 
 			// Color based on cached result
-			rftl::optional<bool> const& result = elemResultCache[identifier];
+			rftl::inline_optional_bool const& result = elemResultCache[identifier];
 			math::Color3u8 color = math::Color3u8::kWhite;
 			if( result.has_value() )
 			{

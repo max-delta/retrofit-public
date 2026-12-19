@@ -1,5 +1,6 @@
 #pragma once
 
+#include "rftl/extension/inline_optional.h"
 #include "rftl/array"
 #include "rftl/cstdint"
 #include "rftl/optional"
@@ -23,7 +24,7 @@ struct PPUParseState
 
 	// Reserved for more state, currently only used for unit tests until more
 	//  state is available
-	rftl::optional<bool> mReserved = rftl::nullopt;
+	rftl::inline_optional_bool mReserved = rftl::nullopt;
 };
 
 // The PPU control sequence is a single escape character, followed by a series
