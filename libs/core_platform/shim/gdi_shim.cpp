@@ -7,6 +7,11 @@ int shim::ChoosePixelFormat( HDC hdc, PIXELFORMATDESCRIPTOR const* ppfd )
 	return win32::ChoosePixelFormat( static_cast<win32::HDC>( hdc ), reinterpret_cast<win32::PIXELFORMATDESCRIPTOR const*>( ppfd ) );
 }
 
+int shim::DescribePixelFormat( HDC hdc, int format, UINT pfdBytes, PIXELFORMATDESCRIPTOR* ppfd )
+{
+	return win32::DescribePixelFormat( static_cast<win32::HDC>( hdc ), format, pfdBytes, reinterpret_cast<win32::PIXELFORMATDESCRIPTOR*>( ppfd ) );
+}
+
 bool shim::SetPixelFormat( HDC hdc, int format, PIXELFORMATDESCRIPTOR const* ppfd )
 {
 	return win32::SetPixelFormat( static_cast<win32::HDC>( hdc ), format, reinterpret_cast<win32::PIXELFORMATDESCRIPTOR const*>( ppfd ) ) != 0;

@@ -62,6 +62,7 @@ bool SimpleGL::AttachToWindow( shim::HWND hWnd )
 		shim::kPFD_DOUBLEBUFFER; // This buffer is double-buffered
 	pfd.iPixelType = shim::kPFD_TYPE_RGBA;
 	pfd.cColorBits = 24; // 24-bit colors
+	pfd.cAlphaBits = 8; // 8-bit alpha channel
 	pfd.cDepthBits = 16; // Number of depth layers per pixel
 	pfd.iLayerType = shim::kPFD_MAIN_PLANE; // Supposedly ignored
 
@@ -71,6 +72,11 @@ bool SimpleGL::AttachToWindow( shim::HWND hWnd )
 	{
 		return false;
 	}
+
+	// Fill in the structure with the results of the selection, for diagnostics
+	//  when under debugger
+	int const maxFormat = shim::DescribePixelFormat( mHDC, iFormat, sizeof( pfd ), &pfd );
+	( (void)maxFormat );
 
 	// Set the chosen pixel format
 	bool const pixelFormatSuccess = shim::SetPixelFormat( mHDC, iFormat, &pfd );

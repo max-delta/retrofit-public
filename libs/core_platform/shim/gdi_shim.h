@@ -136,6 +136,7 @@ enum PIXELFORMATDESCRIPTOR_flags
 	kPFD_SUPPORT_COMPOSITION = 0x00008000,
 };
 int ChoosePixelFormat( HDC hdc, PIXELFORMATDESCRIPTOR const* ppfd );
+int DescribePixelFormat( HDC hdc, int format, UINT pfdBytes, PIXELFORMATDESCRIPTOR* ppfd );
 bool SetPixelFormat( HDC hdc, int format, PIXELFORMATDESCRIPTOR const* ppfd );
 HGLRC wglCreateContext( HDC );
 bool wglDeleteContext( HGLRC );
