@@ -280,7 +280,7 @@ bool SimpleGL::SetSurfaceSize( uint16_t width, uint16_t height )
 	glPolygonMode( GL_FRONT, GL_FILL );
 	CONSUME_ERRORS();
 
-	//The back faces of polygons will be drawn filled
+	// The back faces of polygons will be drawn filled
 	glPolygonMode( GL_BACK, GL_FILL );
 	CONSUME_ERRORS();
 
