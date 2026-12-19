@@ -39,12 +39,11 @@ shim::LRESULT WIN32_CALLBACK WndProc( shim::HWND hWnd, shim::UINT message, shim:
 			// Lets us tell the window the limits that it can be resized to.
 			int xPadding = win32::GetSystemMetrics( SM_CXFRAME ) * 2;
 			int yPadding = win32::GetSystemMetrics( SM_CYFRAME ) * 2 + win32::GetSystemMetrics( SM_CYCAPTION );
-			#if( _WIN32_WINNT >= 0x0600 )
+			if constexpr( _WIN32_WINNT >= 0x0600 )
 			{
 				// *grumble* This came in with VS2013 apparently
 				xPadding += win32::GetSystemMetrics( SM_CXPADDEDBORDER );
 			}
-			#endif
 			constexpr bool kAddMissingPixels = true;
 			if( kAddMissingPixels )
 			{
