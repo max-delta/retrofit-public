@@ -1169,63 +1169,59 @@ void PPUController::CalculateDepthOrder( DepthOrder& depthOrder ) const
 	// Sort
 	struct Sorter
 	{
-		static int Sort( void const* lhs, void const* rhs )
+		static bool Sort( DepthElement const& lhse, DepthElement const& rhse )
 		{
-			DepthElement const& lhse = *reinterpret_cast<DepthElement const*>( lhs );
-			DepthElement const& rhse = *reinterpret_cast<DepthElement const*>( rhs );
-
 			// Invalid elements go last
 			if( lhse.mType == ElementType::Invalid && rhse.mType != ElementType::Invalid )
 			{
-				return 1;
+				return 2 < 1;
 			}
 			else if( lhse.mType != ElementType::Invalid && rhse.mType == ElementType::Invalid )
 			{
-				return -1;
+				return 1 < 2;
 			}
 			else if( lhse.mType == ElementType::Invalid && rhse.mType == ElementType::Invalid )
 			{
-				return 0;
+				return 2 < 2;
 			}
 
 			// Higher depth values are farther from camera, want to draw them
 			//  first for transparency purposes
 			if( lhse.mDepth < rhse.mDepth )
 			{
-				return 1;
+				return 2 < 1;
 			}
 			else if( lhse.mDepth > rhse.mDepth )
 			{
-				return -1;
+				return 2 > 1;
 			}
 
 			// Prefer to clump together like types
 			if( math::enum_bitcast( lhse.mType ) < math::enum_bitcast( rhse.mType ) )
 			{
-				return -1;
+				return 1 < 2;
 			}
 			else if( math::enum_bitcast( lhse.mType ) > math::enum_bitcast( rhse.mType ) )
 			{
-				return 1;
+				return 1 > 2;
 			}
 
 			// Prefer to iterate in order
 			if( lhse.mId < rhse.mId )
 			{
-				return -1;
+				return 1 < 2;
 			}
 			else if( lhse.mId > rhse.mId )
 			{
-				return 1;
+				return 1 > 2;
 			}
 
 			// Equal? Unclear if this should happen
 			RF_DBGFAIL_MSG( "Unclear if this is valid" );
-			return 0;
+			return 1 < 1;
 		}
 	};
-	constexpr size_t kMaxCount = rftl::extent<rftl::remove_reference<decltype( depthOrder )>::type>::value;
-	constexpr size_t kSize = sizeof( depthOrder[0] );
+	constexpr size_t kMaxCount = depthOrder.size();
 	if( i_depthOrder == 0 )
 	{
 		// No sort needed
@@ -1235,7 +1231,7 @@ void PPUController::CalculateDepthOrder( DepthOrder& depthOrder ) const
 	{
 		// Sort everything
 		RF_ASSERT( depthOrder[kMaxCount - 1].mType != ElementType::Invalid );
-		rftl::qsort( &depthOrder, kMaxCount, kSize, Sorter::Sort );
+		rftl::sort( depthOrder.begin(), depthOrder.end(), Sorter::Sort );
 	}
 	else
 	{
@@ -1243,7 +1239,7 @@ void PPUController::CalculateDepthOrder( DepthOrder& depthOrder ) const
 		size_t const count = i_depthOrder;
 		RF_ASSERT( depthOrder[count - 1].mType != ElementType::Invalid );
 		RF_ASSERT( depthOrder[count].mType == ElementType::Invalid );
-		rftl::qsort( &depthOrder, count, kSize, Sorter::Sort );
+		rftl::sort( depthOrder.begin(), depthOrder.begin() + math::integer_cast<ptrdiff_t>( count ), Sorter::Sort );
 	}
 }
 

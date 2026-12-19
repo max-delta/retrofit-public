@@ -47,7 +47,7 @@ using std::wcstombs;
 
 using std::rand;
 using std::srand;
-using std::qsort;
+//using std::qsort; // Use C++ rftl::sort instead
 using std::bsearch;
 using std::abs;
 using std::labs;
