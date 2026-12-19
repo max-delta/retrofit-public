@@ -1200,11 +1200,11 @@ void PPUController::CalculateDepthOrder( DepthOrder& depthOrder ) const
 			}
 
 			// Prefer to clump together like types
-			if( math::enum_bitcast( lhse.mType ) < math::integer_unsigned_bitcast( rhse.mDepth ) )
+			if( math::enum_bitcast( lhse.mType ) < math::enum_bitcast( rhse.mType ) )
 			{
 				return -1;
 			}
-			else if( math::enum_bitcast( lhse.mType ) > math::integer_unsigned_bitcast( rhse.mDepth ) )
+			else if( math::enum_bitcast( lhse.mType ) > math::enum_bitcast( rhse.mType ) )
 			{
 				return 1;
 			}
