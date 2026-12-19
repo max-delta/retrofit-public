@@ -138,7 +138,7 @@ namespace details {
 #define RFLOG_NOTIFY( CONTEXT, CATEGORY, ... ) ___RFLOG_IMPL( CONTEXT, CATEGORY, ::RF::logging::RF_SEV_ERROR | ::RF::logging::RF_SEV_USER_ATTENTION_REQUESTED, __VA_ARGS__ )
 #define RFLOG_TEST_AND_NOTIFY( TEST, CONTEXT, CATEGORY, ... ) ___RFLOG_TEST_IMPL( TEST, ___RFLOG_IMPL( CONTEXT, CATEGORY, ::RF::logging::RF_SEV_ERROR | ::RF::logging::RF_SEV_USER_ATTENTION_REQUESTED, __VA_ARGS__ ) )
 
-// For custom log severities, not recommented to be used directly, should be
+// For custom log severities, not recommended to be used directly, should be
 //  wrapped in a macro to centralize authoring of potential log types
 #define RFLOG_CUSTOM( CONTEXT, CATEGORY, SEVERITY, ... ) ___RFLOG_IMPL( CONTEXT, CATEGORY, SEVERITY, __VA_ARGS__ )
 

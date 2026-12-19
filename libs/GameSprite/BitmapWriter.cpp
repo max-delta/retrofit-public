@@ -14,8 +14,8 @@ rftl::vector<uint8_t> RF::sprite::BitmapWriter::WriteRGBABitmap( math::Color4u8 
 	//  won't need to add any padding
 	static_assert( sizeof( uint8_t ) * 4 == sizeof( uint32_t ), "Unexpected size" );
 
-	// NOTE: Using the lowest version that officialy supported 32-bit pixels to
-	//  be directly written into the bitmap data without palettes
+	// NOTE: Using the lowest version that officially supported 32-bit pixels
+	//  to be directly written into the bitmap data without palettes
 	static constexpr size_t kFileHeaderSize = 14;
 	static constexpr size_t kBitmapHeaderSize = 40;
 	static constexpr size_t kBytesPerPixel = 4;

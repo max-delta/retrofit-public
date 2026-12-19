@@ -133,9 +133,9 @@ struct Compressor
 		AccessType const sourceValue = ReverseByteOrder( source );
 #endif
 
-		static constexpr size_t kBytesNeededingModification = SnapHighest<size_t>( storageSizeBits, 8 ) / 8;
+		static constexpr size_t kBytesNeedingModification = SnapHighest<size_t>( storageSizeBits, 8 ) / 8;
 		static constexpr int64_t kLeftMostByte = 0;
-		static constexpr int64_t kRightmostByte = kBytesNeededingModification - 1;
+		static constexpr int64_t kRightmostByte = kBytesNeedingModification - 1;
 
 		static constexpr size_t kExcessBytesToTrim = ( sizeof( AccessType ) * 8 ) - storageSizeBits;
 		static constexpr AccessType kIncomingSizeMask = static_cast<AccessType>( integer_unsigned_bitcast( GetAllBitsSet<AccessType>() ) >> kExcessBytesToTrim );
@@ -223,9 +223,9 @@ struct Compressor
 		typename rftl::enable_if<rftl::is_integral<AccessType>::value, int>::type = 0>
 	static AccessType DecompressImpl( void const* source )
 	{
-		static constexpr size_t kBytesNeededingReads = SnapHighest<size_t>( storageSizeBits + storageOffsetBits, 8 ) / 8;
+		static constexpr size_t kBytesNeedingReads = SnapHighest<size_t>( storageSizeBits + storageOffsetBits, 8 ) / 8;
 		static constexpr int64_t kLeftMostByte = 0;
-		static constexpr int64_t kRightmostByte = kBytesNeededingReads - 1;
+		static constexpr int64_t kRightmostByte = kBytesNeedingReads - 1;
 
 		AccessType destination = 0;
 

@@ -237,7 +237,7 @@ void ContainerManager::RequestHardRecalc( ContainerID containerID )
 void ContainerManager::ProcessRecalcs()
 {
 	// Controllers might be defective, and result in an infinite chain, so
-	//  gaurd against infinite loops by assuming that a reasonable chain
+	//  guard against infinite loops by assuming that a reasonable chain
 	//  can't go beyond the maximum depth we've ever seen
 	// NOTE: Caching the max depth before starting, since controllers could
 	//  create children, which would trivially defeat detection of an

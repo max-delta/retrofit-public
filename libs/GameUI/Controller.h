@@ -23,12 +23,12 @@ public:
 	virtual void OnZoomFactorChange( UIContext& context, Container& container );
 
 	// NOTE: Do NOT destroy child containers or anchors, this will happen
-	//  automatically, and attempting to do so here may cause re-entrancy
+	//  automatically, and attempting to do so here may cause reentrancy
 	//  violations and undefined behavior
 	// NOTE: Container is const to help enforce this
 	virtual void OnImminentDestruction( UIContext& context, Container const& container );
 
-	// NOTE: Do not attempt to mutate the hierachy while a render pass is in
+	// NOTE: Do not attempt to mutate the hierarchy while a render pass is in
 	//  progress, as optimizations may be in place to assume it is immutable
 	// NOTE: Manager is const to help enforce this
 	virtual void OnRender( UIConstContext const& context, Container const& container, bool& blockChildRendering );

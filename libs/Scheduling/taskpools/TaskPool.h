@@ -37,10 +37,10 @@ public:
 	// NOTE: Already running or terminated tasks can not be aborted, and there
 	//  is intentionally no method of stopping them once flighted, so if you
 	//  need this functionality you will have to build it into your tasks
-	//  themselves and establish a signalling mechanism where appopriate
-	// NOTE: Implementors can NOT remove a task on abortion if it is already
+	//  themselves and establish a signaling mechanism where appropriate
+	// NOTE: Implementers can NOT remove a task on abortion if it is already
 	//  flighted/blocked, since the memory is potentially in use and being run,
-	//  but a flighted task may be returned and so an implementor should
+	//  but a flighted task may be returned and so an implementer should
 	//  perform the abortion then to prevent it from being re-fetched
 	virtual TaskID AddTask( TaskPtr&& task ) = 0;
 	virtual void AttemptAbortTask( TaskID taskID ) = 0;
@@ -53,11 +53,11 @@ public:
 
 	// Unblock a previously blocked task that was fetched
 	// NOTE: Invalid to unblock an already unblocked task
-	// NOTE: The state is purely informative, the implementor can ignore it
+	// NOTE: The state is purely informative, the implementer can ignore it
 	virtual void ReturnAndUnblockTask( TaskID taskID, TaskState newState ) = 0;
 
 	// Remove a previously blocked task that was fetched
-	// NOTE: The state is purely informative, the implementor can ignore it
+	// NOTE: The state is purely informative, the implementer can ignore it
 	virtual void RemoveBlockedTask( TaskID taskID, TaskState newState ) = 0;
 
 
@@ -70,7 +70,7 @@ protected:
 	// Called when the last fetch found no unblocked work, but new activity
 	//  unrelated to the scheduler has made tasks available, and the scheduler
 	//  should be made aware in case it was idle
-	// NOTE: Very likely to cause re-entrancy via fetch calls
+	// NOTE: Very likely to cause reentrancy via fetch calls
 	void OnTasksNewlyAvailable();
 
 	// Called when a task is being removed

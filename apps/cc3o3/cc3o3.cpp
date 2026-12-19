@@ -160,7 +160,7 @@ void ProcessFrame()
 
 	if( kAllowDeveloperHud )
 	{
-		// Developer input is global, and processed seperately from app states
+		// Developer input is global, and processed separately from app states
 		developer::ProcessInput();
 	}
 
@@ -450,7 +450,7 @@ void ProcessFrame()
 					sAppStateManager.Tick( time::FrameClock::now(), time::kSimulationFrameDuration );
 
 					// WARNING: Intentionally not re-simulating global state change
-					// NOTE: Behaviour here will be erratic, but likely non-fatal
+					// NOTE: Behavior here will be erratic, but likely non-fatal
 					//sAppStateManager.ApplyDeferredStateChange();
 				} );
 

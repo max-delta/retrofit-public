@@ -10,12 +10,12 @@ namespace details {
 void GetByte( void const* root, size_t offsetInBits, uint8_t const*& byte, uint8_t& mask )
 {
 	static constexpr size_t kBitsPerByte = 8;
-	size_t const offsetAsindex = offsetInBits / kBitsPerByte;
+	size_t const offsetAsIndex = offsetInBits / kBitsPerByte;
 
 	uint8_t const* const rootByte = reinterpret_cast<uint8_t const*>( root );
-	byte = &( rootByte[offsetAsindex] );
+	byte = &( rootByte[offsetAsIndex] );
 
-	size_t const offsetInBitsIntoByte = offsetInBits - ( offsetAsindex * kBitsPerByte );
+	size_t const offsetInBitsIntoByte = offsetInBits - ( offsetAsIndex * kBitsPerByte );
 	mask = static_cast<uint8_t>( ( 1 << 7 ) >> offsetInBitsIntoByte );
 }
 

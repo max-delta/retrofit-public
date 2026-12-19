@@ -169,7 +169,7 @@ TEST( Scheduling, AsyncThreadedSchedulerLifetime )
 	// Keep worker alive while potentially executing
 	SharedPtr<TaskWorker> strongWorker = worker.Lock();
 
-	// Run the worker asyncronously
+	// Run the worker asynchronously
 	rftl::atomic_bool terminateWorkerThread = false;
 	auto threadedWorker = [](
 		ThreadableTaskWorker* worker,

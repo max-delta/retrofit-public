@@ -4,6 +4,7 @@ ansi
 cacheline
 cachelines
 calc
+callstack
 codepath
 const
 consteval
@@ -19,6 +20,7 @@ fpack
 framepack
 framepacks
 fullscreen
+functor
 inspectable
 Intellisense
 kinda
@@ -29,12 +31,18 @@ tilemaps
 tileset
 tilesets
 params
+phys
 recalc
+recalcs
 recompute
 recurse
+recursed
+resimulation
 rftl
 savestate
 savestates
 Scaleform
 serializer
 shaders
+unescaped
+upcast

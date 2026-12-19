@@ -135,7 +135,7 @@ void VFS::EnumerateDirectory(
 	files.clear();
 	folders.clear();
 
-	// There may be some overlap across layers, but we only want to retun
+	// There may be some overlap across layers, but we only want to return
 	//  unique results
 	rftl::unordered_set<VFSPath> tempFiles;
 	rftl::unordered_set<VFSPath> tempFolders;
@@ -456,12 +456,12 @@ VFSPath VFS::CollapsePath( VFSPath const& path )
 	VFSPath retVal;
 	for( VFSPath::Element const& element : path )
 	{
-		// Ascencion
+		// Ascension
 		if( element == kPathAscensionElement )
 		{
 			if( retVal.NumElements() == 0 )
 			{
-				RFLOG_ERROR( path, RFCAT_VFS, "Excessive ascencions found during collapse" );
+				RFLOG_ERROR( path, RFCAT_VFS, "Excessive ascensions found during collapse" );
 				return kInvalid.GetChild( path );
 			}
 
@@ -638,7 +638,7 @@ bool VFS::ProcessMountFile( MountPriority priority, SeekHandle& file )
 						mMountTable.emplace_back( rftl::move( mountRule ) );
 					}
 
-					// Keep collectiong tokens
+					// Keep collecting tokens
 					curReadMode = ReadMode::k_HuntingForToken;
 				}
 			}
@@ -878,7 +878,7 @@ rftl::string VFS::AttemptMountMapping( VFSMount const& mount, VFSPath const& col
 	// Final collapse and serialize
 	VFSPath const realMountPoint = GetRealMountPoint( mount );
 	VFSPath const physTarget = CollapsePath( realMountPoint.GetChild( pathAsBranch ) );
-	RF_ASSERT_MSG( physTarget.IsDescendantOf( kInvalid ) == false, "How? Shouldn't have ascencions in anything pre-collapse" );
+	RF_ASSERT_MSG( physTarget.IsDescendantOf( kInvalid ) == false, "How? Shouldn't have ascensions in anything pre-collapse" );
 	rftl::string const filename = physTarget.CreateString();
 
 	return filename;
