@@ -183,6 +183,68 @@ bool SimpleGL::Initialize2DGraphics()
 	SetFontScale( 1.f );
 
 	SetProjectionMode( RF::gfx::SimpleGL::ProjectionMode::NDC01_00UPLEFT );
+
+	// The front faces of polygons will be drawn filled
+	glPolygonMode( GL_FRONT, GL_FILL );
+	CONSUME_ERRORS();
+
+	// The back faces of polygons will be drawn filled
+	glPolygonMode( GL_BACK, GL_FILL );
+	CONSUME_ERRORS();
+
+	// Individual vertexes in a polygon can have individual color values. These
+	//  values are then smoothed across the polygon in relation to a point's
+	//  proximity to a vertex.
+	glShadeModel( GL_SMOOTH );
+	CONSUME_ERRORS();
+
+	// Enable texture mapping
+	glEnable( GL_TEXTURE_2D );
+	CONSUME_ERRORS();
+
+	// Enable depth-buffer
+	// NOTE: May not be needed if depth-sorting is performed before raster
+	glDepthMask( GL_TRUE );
+	CONSUME_ERRORS();
+
+	// Enable depth-testing
+	// NOTE: May not be needed if depth-sorting is performed before raster
+	glEnable( GL_DEPTH_TEST );
+	CONSUME_ERRORS();
+
+	// Passes if the incoming depth value is GL_LESS than the stored depth
+	//  value
+	// NOTE: May not be needed if depth-sorting is performed before raster
+	glDepthFunc( GL_LESS );
+	CONSUME_ERRORS();
+
+	// Enable antialiasing for points
+	glEnable( GL_POINT_SMOOTH );
+	CONSUME_ERRORS();
+
+	// For deciding how to calculate antialiasing for points, we prefer the
+	//  nicest possible algorithms
+	glHint( GL_POINT_SMOOTH_HINT, GL_NICEST );
+	CONSUME_ERRORS();
+
+	// Enable antialiasing for lines
+	glEnable( GL_LINE_SMOOTH );
+	CONSUME_ERRORS();
+
+	// For deciding how to calculate antialiasing for lines, we prefer the
+	//  nicest possible algorithms
+	glHint( GL_LINE_SMOOTH_HINT, GL_NICEST );
+	CONSUME_ERRORS();
+
+	// Enable alpha-blending. Note that this is also required for antialiasing.
+	glEnable( GL_BLEND );
+	CONSUME_ERRORS();
+
+	// When we blend two colors together, alpha calculations will be done based
+	//  on the overlapping color's alpha value
+	glBlendFunc( GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA );
+	CONSUME_ERRORS();
+
 	return true;
 }
 
@@ -274,67 +336,6 @@ bool SimpleGL::SetSurfaceSize( uint16_t width, uint16_t height )
 	glMatrixMode( GL_MODELVIEW );
 	CONSUME_ERRORS();
 	glLoadIdentity();
-	CONSUME_ERRORS();
-
-	// The front faces of polygons will be drawn filled
-	glPolygonMode( GL_FRONT, GL_FILL );
-	CONSUME_ERRORS();
-
-	// The back faces of polygons will be drawn filled
-	glPolygonMode( GL_BACK, GL_FILL );
-	CONSUME_ERRORS();
-
-	// Individual vertexes in a polygon can have individual color values. These
-	//  values are then smoothed across the polygon in relation to a point's
-	//  proximity to a vertex.
-	glShadeModel( GL_SMOOTH );
-	CONSUME_ERRORS();
-
-	// Enable texture mapping
-	glEnable( GL_TEXTURE_2D );
-	CONSUME_ERRORS();
-
-	// Enable depth-buffer
-	// NOTE: May not be needed if depth-sorting is performed before raster
-	glDepthMask( GL_TRUE );
-	CONSUME_ERRORS();
-
-	// Enable depth-testing
-	// NOTE: May not be needed if depth-sorting is performed before raster
-	glEnable( GL_DEPTH_TEST );
-	CONSUME_ERRORS();
-
-	// Passes if the incoming depth value is GL_LESS than the stored depth
-	//  value
-	// NOTE: May not be needed if depth-sorting is performed before raster
-	glDepthFunc( GL_LESS );
-	CONSUME_ERRORS();
-
-	// Enable antialiasing for points
-	glEnable( GL_POINT_SMOOTH );
-	CONSUME_ERRORS();
-
-	// For deciding how to calculate antialiasing for points, we prefer the
-	//  nicest possible algorithms
-	glHint( GL_POINT_SMOOTH_HINT, GL_NICEST );
-	CONSUME_ERRORS();
-
-	// Enable antialiasing for lines
-	glEnable( GL_LINE_SMOOTH );
-	CONSUME_ERRORS();
-
-	// For deciding how to calculate antialiasing for lines, we prefer the
-	//  nicest possible algorithms
-	glHint( GL_LINE_SMOOTH_HINT, GL_NICEST );
-	CONSUME_ERRORS();
-
-	// Enable alpha-blending. Note that this is also required for antialiasing.
-	glEnable( GL_BLEND );
-	CONSUME_ERRORS();
-
-	// When we blend two colors together, alpha calculations will be done based
-	//  on the overlapping color's alpha value
-	glBlendFunc( GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA );
 	CONSUME_ERRORS();
 
 	return true;
