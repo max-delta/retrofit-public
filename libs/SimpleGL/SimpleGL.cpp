@@ -87,6 +87,7 @@ bool SimpleGL::AttachToWindow( shim::HWND hWnd )
 
 	// Fill in the structure with the results of the selection, for diagnostics
 	//  when under debugger
+	RF_TODO_ANNOTATION( "This should verify that the chosen format is acceptable" );
 	int const maxFormat = shim::DescribePixelFormat( mHDC, iFormat, sizeof( pfd ), &pfd );
 	( (void)maxFormat );
 
