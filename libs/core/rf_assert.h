@@ -1,4 +1,5 @@
 #pragma once
+#include "core/meta/FailConsteval.h"
 #include "core/compiler.h"
 #include "core/macros.h"
 
@@ -56,7 +57,14 @@ AssertResponse AssertNotification( char const* file, size_t line, char const* fa
 			{ \
 				if( !( TEST ) ) \
 				{ \
-					RF_RETAIL_FATAL_MSG( "Analysis assert", #TEST ); \
+					if consteval \
+					{ \
+						::RF::FailConsteval( MESSAGEEXPRESSION ); \
+					} \
+					else \
+					{ \
+						RF_RETAIL_FATAL_MSG( "Analysis assert", #TEST ); \
+					} \
 				} \
 			} while( false )
 		#define RF_ASSERT( TEST ) ___RF_ASSERT_IMPL___( TEST, "FAIL" )
@@ -71,7 +79,14 @@ AssertResponse AssertNotification( char const* file, size_t line, char const* fa
 			{ \
 				if( !( TEST ) ) \
 				{ \
-					::RF::assert::FatalInterrupt(); \
+					if consteval \
+					{ \
+						::RF::FailConsteval( MESSAGEEXPRESSION ); \
+					} \
+					else \
+					{ \
+						::RF::assert::FatalInterrupt(); \
+					} \
 				} \
 			} while( false )
 		#define RF_ASSERT( TEST ) RF_EMPTY_FUNCLET()
@@ -85,24 +100,34 @@ AssertResponse AssertNotification( char const* file, size_t line, char const* fa
 	#define ___RF_ASSERT_IMPL___( TEST, MESSAGEEXPRESSION ) \
 		do \
 		{ \
-			static bool ___rf_assert_skip_all_instances = false; \
-			if( \
-				___rf_assert_skip_all_instances == true || \
-				!!( TEST ) ) \
+			if consteval \
 			{ \
-				/* NOTE: Can't use '&&', or MSVC asks you if you meant '&' */ \
+				if( !( TEST ) ) \
+				{ \
+					::RF::FailConsteval( MESSAGEEXPRESSION ); \
+				} \
 			} \
 			else \
 			{ \
-				[[unlikely]] \
+				static bool ___rf_assert_skip_all_instances = false; \
 				if( \
-					::RF::assert::AssertNotification( RF_FILENAME(), static_cast<size_t>( __LINE__ ), #TEST, MESSAGEEXPRESSION ) == ::RF::assert::AssertResponse::Interrupt ) \
+					___rf_assert_skip_all_instances == true || \
+					!!( TEST ) ) \
 				{ \
-					RF_SOFTWARE_INTERRUPT(); \
+					/* NOTE: Can't use '&&', or MSVC asks you if you meant '&' */ \
 				} \
 				else \
 				{ \
-					___rf_assert_skip_all_instances = true; \
+					[[unlikely]] \
+					if( \
+						::RF::assert::AssertNotification( RF_FILENAME(), static_cast<size_t>( __LINE__ ), #TEST, MESSAGEEXPRESSION ) == ::RF::assert::AssertResponse::Interrupt ) \
+					{ \
+						RF_SOFTWARE_INTERRUPT(); \
+					} \
+					else \
+					{ \
+						___rf_assert_skip_all_instances = true; \
+					} \
 				} \
 			} \
 		} while( false )

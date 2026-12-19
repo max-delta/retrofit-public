@@ -81,6 +81,7 @@
 		<ClCompile Include="rftl_array_convert.cpp" />
 		<ClCompile Include="identifier_hashstring.cpp" />
 		<ClCompile Include="rftl_inlineoptional.cpp" />
+		<ClCompile Include="core_assert.cpp" />
 	</ItemGroup>
 	<ItemGroup>
 		<ClInclude Include="stdafx.h" />
