@@ -119,11 +119,19 @@ void RenderRollback()
 	};
 
 	time::CommonClock::time_point const currentTime = time::FrameClock::now();
-	drawText( x, y, math::Color3u8::kMagenta, "FRM: {}", timeAsIndex( currentTime ) );
+	drawText( x, y, math::Color3u8::kMagenta,
+		"FRM: {}"
+		"  F5:Rewind"
+		"  F6:Reset",
+		timeAsIndex( currentTime ) );
 	y++;
 
 	time::CommonClock::time_point const snapshotTime = rollMan.GetSharedDomain().GetManualSnapshot( kSnapshotName )->first;
-	drawText( x, y, math::Color3u8::kMagenta, "SNP: {}", timeAsIndex( snapshotTime ) );
+	drawText( x, y, math::Color3u8::kCyan,
+		"SNP: {}"
+		"  F2:Save"
+		"  F4:Load",
+		timeAsIndex( snapshotTime ) );
 	y++;
 
 	SimulationMode const simMode = DebugGetPreviousFrameSimulationMode();
@@ -478,6 +486,8 @@ void RenderReload()
 	uint8_t y = kStartY;
 
 	drawText( x, y, math::Color3u8::kMagenta, "RELOAD: ELEM+CAST" );
+	y++;
+	drawText( x, y, math::Color3u8::kCyan, "  F5:Reload" );
 	y++;
 }
 
@@ -929,7 +939,7 @@ void RenderInputDevice()
 		static constexpr char kUpperOffset = 'A' - 'a';
 		RF_ASSERT( sInputDeviceIndex < choices.size() );
 		choices.at( sInputDeviceIndex ) += kUpperOffset;
-		drawText( x, y, math::Color3u8::kGreen, "LIST [{}]", choices );
+		drawText( x, y, math::Color3u8::kGreen, "LIST [{}]  F3:Cycle  F6:Sever", choices );
 		y++;
 	}
 
