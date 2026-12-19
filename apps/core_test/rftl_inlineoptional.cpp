@@ -26,6 +26,11 @@ TEST( InlineOptional, Basics )
 	static_assert( kZero.value_or( 5 ) == 0 );
 	static_assert( Opt().value_or( 5 ) == 5 );
 	static_assert( kNull.value_or( 5 ) == 5 );
+
+	static_assert( kZero == kZero );
+	static_assert( kNull == kNull );
+	static_assert( kNull != kZero );
+	static_assert( kZero != Opt( 5 ) );
 }
 
 
@@ -56,6 +61,12 @@ TEST( InlineOptional, Bool )
 	ASSERT_EQ( kFalse.value_or( true ), false );
 	ASSERT_EQ( Opt().value_or( true ), true );
 	ASSERT_EQ( kNull.value_or( true ), true );
+
+	ASSERT_EQ( kTrue, kTrue );
+	ASSERT_EQ( kFalse, kFalse );
+	ASSERT_EQ( kNull, kNull );
+	ASSERT_NE( kNull, kTrue );
+	ASSERT_NE( kTrue, kFalse );
 }
 
 ///////////////////////////////////////////////////////////////////////////////

@@ -109,6 +109,13 @@ private:
 static_assert( sizeof( inline_optional_bool ) == sizeof( bool ) );
 
 ///////////////////////////////////////////////////////////////////////////////
+
+template<typename T, T InvalidVal>
+constexpr bool operator==( inline_optional<T, InvalidVal> const& lhs, inline_optional<T, InvalidVal> const& rhs );
+
+bool operator==( inline_optional_bool const& lhs, inline_optional_bool const& rhs );
+
+///////////////////////////////////////////////////////////////////////////////
 }
 
 #include "inline_optional.inl"
