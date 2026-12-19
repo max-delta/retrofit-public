@@ -1099,13 +1099,18 @@ void PPUController::CalculateDepthOrder( DepthOrder& depthOrder ) const
 	PPUState const& targetState = mPPUState[mRenderState];
 
 	size_t i_depthOrder = 0;
+	auto const getNextElement = [&depthOrder, &i_depthOrder]() -> DepthElement&
+	{
+		DepthElement& retVal = depthOrder.at( i_depthOrder );
+		i_depthOrder++;
+		return retVal;
+	};
 
 	// Objects
 	for( size_t i = 0; i < targetState.mNumObjects; i++ )
 	{
 		Object const& object = targetState.mObjects[i];
-		DepthElement& element = depthOrder[i_depthOrder];
-		i_depthOrder++;
+		DepthElement& element = getNextElement();
 		element.mId = math::integer_cast<uint8_t>( i );
 		element.mType = ElementType::Object;
 		element.mDepth = object.mZLayer;
@@ -1115,8 +1120,7 @@ void PPUController::CalculateDepthOrder( DepthOrder& depthOrder ) const
 	for( size_t i = 0; i < targetState.mNumTileLayers; i++ )
 	{
 		TileLayer const& tileLayer = targetState.mTileLayers[i];
-		DepthElement& element = depthOrder[i_depthOrder];
-		i_depthOrder++;
+		DepthElement& element = getNextElement();
 		element.mId = math::integer_cast<uint8_t>( i );
 		element.mType = ElementType::TileLayer;
 		element.mDepth = tileLayer.mZLayer;
@@ -1126,8 +1130,7 @@ void PPUController::CalculateDepthOrder( DepthOrder& depthOrder ) const
 	for( size_t i = 0; i < targetState.mNumStrings; i++ )
 	{
 		PPUState::String const& string = targetState.mStrings[i];
-		DepthElement& element = depthOrder[i_depthOrder];
-		i_depthOrder++;
+		DepthElement& element = getNextElement();
 		element.mId = math::integer_cast<uint8_t>( i );
 		element.mType = ElementType::String;
 		element.mDepth = string.mZLayer;
@@ -1137,8 +1140,7 @@ void PPUController::CalculateDepthOrder( DepthOrder& depthOrder ) const
 	for( size_t i = 0; i < targetDebugState.mNumLines; i++ )
 	{
 		PPUDebugState::DebugLine const& line = targetDebugState.mLines[i];
-		DepthElement& element = depthOrder[i_depthOrder];
-		i_depthOrder++;
+		DepthElement& element = getNextElement();
 		element.mId = math::integer_cast<uint8_t>( i );
 		element.mType = ElementType::DebugLine;
 		element.mDepth = line.mZLayer;
@@ -1148,8 +1150,7 @@ void PPUController::CalculateDepthOrder( DepthOrder& depthOrder ) const
 	for( size_t i = 0; i < targetDebugState.mNumStrings; i++ )
 	{
 		//PPUDebugState::DebugString const& string = targetDebugState.mStrings[i];
-		DepthElement& element = depthOrder[i_depthOrder];
-		i_depthOrder++;
+		DepthElement& element = getNextElement();
 		element.mId = math::integer_cast<uint8_t>( i );
 		element.mType = ElementType::DebugString;
 		element.mDepth = details::kDebugStringLayer;
@@ -1159,8 +1160,7 @@ void PPUController::CalculateDepthOrder( DepthOrder& depthOrder ) const
 	for( size_t i = 0; i < targetDebugState.mNumAuxStrings; i++ )
 	{
 		PPUDebugState::DebugAuxString const& string = targetDebugState.mAuxStrings[i];
-		DepthElement& element = depthOrder[i_depthOrder];
-		i_depthOrder++;
+		DepthElement& element = getNextElement();
 		element.mId = math::integer_cast<uint8_t>( i );
 		element.mType = ElementType::DebugAuxString;
 		element.mDepth = string.mZLayer;

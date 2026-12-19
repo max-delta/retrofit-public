@@ -58,7 +58,7 @@ private:
 	static constexpr size_t kMaxTotalElements =
 		PPUState::kMaxTotalElements +
 		PPUDebugState::kMaxTotalElements;
-	using DepthOrder = DepthElement[kMaxTotalElements];
+	using DepthOrder = rftl::array<DepthElement, kMaxTotalElements>;
 	using LoadRequests = rftl::vector<LoadRequest>;
 	using ResourceName = rftl::string;
 	using ResourceNameView = rftl::string_view;
