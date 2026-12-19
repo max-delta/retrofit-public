@@ -28,5 +28,35 @@ TEST( InlineOptional, Basics )
 	static_assert( kNull.value_or( 5 ) == 5 );
 }
 
+
+
+TEST( InlineOptional, Bool )
+{
+	using Opt = rftl::inline_optional_bool;
+
+	static_assert( Opt().has_value() == false );
+	static_assert( Opt( false ).has_value() );
+	static_assert( Opt( true ).has_value() );
+	static_assert( Opt( rftl::in_place, false ).has_value() );
+	static_assert( Opt( rftl::in_place, true ).has_value() );
+
+	// SUBTLE: There's an x-value version and a reference version that can be
+	//  different in theory
+	static constexpr Opt kFalse = Opt( false );
+	static constexpr Opt kTrue = Opt( true );
+	static constexpr Opt kNull = Opt();
+	ASSERT_EQ( Opt( false ).value(), false );
+	ASSERT_EQ( Opt( true ).value(), true );
+	ASSERT_EQ( kFalse.value(), false );
+	ASSERT_EQ( kTrue.value(), true );
+	ASSERT_EQ( kNull.has_value(), false );
+	ASSERT_EQ( *Opt( false ), false );
+	ASSERT_EQ( *kFalse, false );
+	ASSERT_EQ( Opt( false ).value_or( true ), false );
+	ASSERT_EQ( kFalse.value_or( true ), false );
+	ASSERT_EQ( Opt().value_or( true ), true );
+	ASSERT_EQ( kNull.value_or( true ), true );
+}
+
 ///////////////////////////////////////////////////////////////////////////////
 }

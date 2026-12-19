@@ -58,6 +58,57 @@ private:
 };
 
 ///////////////////////////////////////////////////////////////////////////////
+
+// Inline optional for a bool that uses an integer under the hood
+// NOTE: Cannot extract the value during constexpr, due to the use of
+//  reinterpret cast, which isn't permitted in constexpr at time of writing
+class inline_optional_bool
+{
+	//
+	// Types
+public:
+	using value_type = bool;
+private:
+	using rep_type = uint8_t;
+	static constexpr rep_type kInvalid = 0xAA;
+	static_assert( sizeof( rep_type ) == sizeof( value_type ) );
+
+
+	//
+	// Public methods
+public:
+	constexpr inline_optional_bool() = default;
+	constexpr inline_optional_bool( nullopt_t );
+	constexpr inline_optional_bool( value_type&& value );
+	constexpr inline_optional_bool( in_place_t, value_type value );
+
+	value_type const* operator->() const;
+	value_type* operator->();
+	value_type const& operator*() const&;
+	value_type& operator*() &;
+	value_type const&& operator*() const&&;
+	value_type&& operator*() &&;
+
+	// NOTE: Intentionally not exposing the bool operator to avoid confusion
+	constexpr bool has_value() const;
+
+	value_type const& value() const&;
+	value_type& value() &;
+	value_type const&& value() const&&;
+	value_type&& value() &&;
+
+	value_type value_or( value_type&& fallback ) const&;
+	value_type value_or( value_type&& fallback ) &&;
+
+
+	//
+	// Private data
+private:
+	rep_type mVal = kInvalid;
+};
+static_assert( sizeof( inline_optional_bool ) == sizeof( bool ) );
+
+///////////////////////////////////////////////////////////////////////////////
 }
 
 #include "inline_optional.inl"

@@ -14,7 +14,7 @@ namespace details {
 RF_CPP23_TODO( "Make asserts work using if-consteval" );
 inline constexpr void inline_optional_constexpr_assert( bool val )
 {
-	if( rftl::is_constant_evaluated() )
+	if consteval
 	{
 		if( val == false )
 		{
@@ -144,6 +144,100 @@ inline constexpr inline_optional<T, InvalidVal>::value_type inline_optional<T, I
 }
 template<typename T, T InvalidVal>
 inline constexpr inline_optional<T, InvalidVal>::value_type inline_optional<T, InvalidVal>::value_or( value_type&& fallback ) &&
+{
+	return has_value() ? value() : fallback;
+}
+
+///////////////////////////////////////////////////////////////////////////////
+
+inline constexpr inline_optional_bool::inline_optional_bool( nullopt_t )
+	: inline_optional_bool()
+{
+	//
+}
+
+
+
+inline constexpr inline_optional_bool::inline_optional_bool( value_type&& value )
+	: mVal( rftl::move( value ) )
+{
+	details::inline_optional_constexpr_assert( has_value() );
+}
+
+
+
+inline constexpr inline_optional_bool::inline_optional_bool( in_place_t, value_type value )
+	: inline_optional_bool( rftl::move( value ) )
+{
+	//
+}
+
+
+
+inline inline_optional_bool::value_type const* inline_optional_bool::operator->() const
+{
+	details::inline_optional_constexpr_assert( has_value() );
+	return reinterpret_cast<value_type const*>( &mVal );
+}
+inline inline_optional_bool::value_type* inline_optional_bool::operator->()
+{
+	details::inline_optional_constexpr_assert( has_value() );
+	return reinterpret_cast<value_type*>( &mVal );
+}
+inline inline_optional_bool::value_type const& inline_optional_bool::operator*() const&
+{
+	return value();
+}
+inline inline_optional_bool::value_type& inline_optional_bool::operator*() &
+{
+	return value();
+}
+inline inline_optional_bool::value_type const&& inline_optional_bool::operator*() const&&
+{
+	return rftl::move( value() );
+}
+inline inline_optional_bool::value_type&& inline_optional_bool::operator*() &&
+{
+	return rftl::move( value() );
+}
+
+
+
+inline constexpr bool inline_optional_bool::has_value() const
+{
+	return mVal != kInvalid;
+}
+
+
+
+inline inline_optional_bool::value_type const& inline_optional_bool::value() const&
+{
+	details::inline_optional_constexpr_assert( has_value() );
+	return *reinterpret_cast<value_type const*>( &mVal );
+}
+inline inline_optional_bool::value_type& inline_optional_bool::value() &
+{
+	details::inline_optional_constexpr_assert( has_value() );
+	return *reinterpret_cast<value_type*>( &mVal );
+}
+inline inline_optional_bool::value_type const&& inline_optional_bool::value() const&&
+{
+	details::inline_optional_constexpr_assert( has_value() );
+	return rftl::move( *reinterpret_cast<value_type const*>( &mVal ) );
+}
+inline inline_optional_bool::value_type&& inline_optional_bool::value() &&
+{
+	details::inline_optional_constexpr_assert( has_value() );
+	return rftl::move( *reinterpret_cast<value_type*>( &mVal ) );
+}
+
+
+
+inline inline_optional_bool::value_type inline_optional_bool::value_or( value_type&& fallback ) const&
+{
+	return has_value() ? value() : fallback;
+}
+inline inline_optional_bool::value_type inline_optional_bool::value_or( value_type&& fallback ) &&
 {
 	return has_value() ? value() : fallback;
 }
