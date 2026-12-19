@@ -1,37 +1,10 @@
 #pragma once
 #include "inline_optional.h"
 
-#include "core/todo.h"
-
-RF_CPP23_TODO( "Make asserts work using if-consteval" );
-#include "core/meta/FailConsteval.h"
+#include "core/rf_assert.h"
 
 
 namespace rftl {
-///////////////////////////////////////////////////////////////////////////////
-namespace details {
-
-RF_CPP23_TODO( "Make asserts work using if-consteval" );
-inline constexpr void inline_optional_constexpr_assert( bool val )
-{
-	if consteval
-	{
-		if( val == false )
-		{
-			RF::FailConsteval( "Inline optional assert failed" );
-		}
-	}
-	else
-	{
-		static constexpr auto assertion = []( bool val ) -> void
-		{
-			RF_ASSERT( val );
-		};
-		assertion( val );
-	}
-}
-
-}
 ///////////////////////////////////////////////////////////////////////////////
 
 template<typename T, T InvalidVal>
@@ -47,7 +20,7 @@ template<typename T, T InvalidVal>
 inline constexpr inline_optional<T, InvalidVal>::inline_optional( value_type&& value )
 	: mVal( rftl::move( value ) )
 {
-	details::inline_optional_constexpr_assert( has_value() );
+	RF_ASSERT( has_value() );
 }
 
 
@@ -57,7 +30,7 @@ template<typename... ArgsT>
 inline constexpr inline_optional<T, InvalidVal>::inline_optional( in_place_t, ArgsT&&... args )
 	: mVal( rftl::forward<ArgsT>( args )... )
 {
-	details::inline_optional_constexpr_assert( has_value() );
+	RF_ASSERT( has_value() );
 }
 
 
@@ -65,13 +38,13 @@ inline constexpr inline_optional<T, InvalidVal>::inline_optional( in_place_t, Ar
 template<typename T, T InvalidVal>
 inline constexpr inline_optional<T, InvalidVal>::value_type const* inline_optional<T, InvalidVal>::operator->() const
 {
-	details::inline_optional_constexpr_assert( has_value() );
+	RF_ASSERT( has_value() );
 	return &mVal;
 }
 template<typename T, T InvalidVal>
 inline constexpr inline_optional<T, InvalidVal>::value_type* inline_optional<T, InvalidVal>::operator->()
 {
-	details::inline_optional_constexpr_assert( has_value() );
+	RF_ASSERT( has_value() );
 	return &mVal;
 }
 template<typename T, T InvalidVal>
@@ -113,25 +86,25 @@ inline constexpr bool inline_optional<T, InvalidVal>::has_value() const
 template<typename T, T InvalidVal>
 inline constexpr inline_optional<T, InvalidVal>::value_type const& inline_optional<T, InvalidVal>::value() const&
 {
-	details::inline_optional_constexpr_assert( has_value() );
+	RF_ASSERT( has_value() );
 	return mVal;
 }
 template<typename T, T InvalidVal>
 inline constexpr inline_optional<T, InvalidVal>::value_type& inline_optional<T, InvalidVal>::value() &
 {
-	details::inline_optional_constexpr_assert( has_value() );
+	RF_ASSERT( has_value() );
 	return mVal;
 }
 template<typename T, T InvalidVal>
 inline constexpr inline_optional<T, InvalidVal>::value_type const&& inline_optional<T, InvalidVal>::value() const&&
 {
-	details::inline_optional_constexpr_assert( has_value() );
+	RF_ASSERT( has_value() );
 	return rftl::move( mVal );
 }
 template<typename T, T InvalidVal>
 inline constexpr inline_optional<T, InvalidVal>::value_type&& inline_optional<T, InvalidVal>::value() &&
 {
-	details::inline_optional_constexpr_assert( has_value() );
+	RF_ASSERT( has_value() );
 	return rftl::move( mVal );
 }
 
@@ -161,7 +134,7 @@ inline constexpr inline_optional_bool::inline_optional_bool( nullopt_t )
 inline constexpr inline_optional_bool::inline_optional_bool( value_type&& value )
 	: mVal( rftl::move( value ) )
 {
-	details::inline_optional_constexpr_assert( has_value() );
+	RF_ASSERT( has_value() );
 }
 
 
@@ -176,12 +149,12 @@ inline constexpr inline_optional_bool::inline_optional_bool( in_place_t, value_t
 
 inline inline_optional_bool::value_type const* inline_optional_bool::operator->() const
 {
-	details::inline_optional_constexpr_assert( has_value() );
+	RF_ASSERT( has_value() );
 	return reinterpret_cast<value_type const*>( &mVal );
 }
 inline inline_optional_bool::value_type* inline_optional_bool::operator->()
 {
-	details::inline_optional_constexpr_assert( has_value() );
+	RF_ASSERT( has_value() );
 	return reinterpret_cast<value_type*>( &mVal );
 }
 inline inline_optional_bool::value_type const& inline_optional_bool::operator*() const&
@@ -212,22 +185,22 @@ inline constexpr bool inline_optional_bool::has_value() const
 
 inline inline_optional_bool::value_type const& inline_optional_bool::value() const&
 {
-	details::inline_optional_constexpr_assert( has_value() );
+	RF_ASSERT( has_value() );
 	return *reinterpret_cast<value_type const*>( &mVal );
 }
 inline inline_optional_bool::value_type& inline_optional_bool::value() &
 {
-	details::inline_optional_constexpr_assert( has_value() );
+	RF_ASSERT( has_value() );
 	return *reinterpret_cast<value_type*>( &mVal );
 }
 inline inline_optional_bool::value_type const&& inline_optional_bool::value() const&&
 {
-	details::inline_optional_constexpr_assert( has_value() );
+	RF_ASSERT( has_value() );
 	return rftl::move( *reinterpret_cast<value_type const*>( &mVal ) );
 }
 inline inline_optional_bool::value_type&& inline_optional_bool::value() &&
 {
-	details::inline_optional_constexpr_assert( has_value() );
+	RF_ASSERT( has_value() );
 	return rftl::move( *reinterpret_cast<value_type*>( &mVal ) );
 }
 
