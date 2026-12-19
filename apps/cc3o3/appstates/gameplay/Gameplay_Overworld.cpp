@@ -55,7 +55,7 @@ struct Gameplay_Overworld::InternalState
 
 	static constexpr gfx::ppu::DepthLayer kLayerTerrain = 25;
 	static constexpr gfx::ppu::DepthLayer kLayerAreaDebug = 10;
-	static constexpr gfx::ppu::DepthLayer kLayerCharStart = 5;
+	static constexpr gfx::ppu::DepthLayer kLayerCharStart = 0;
 	static constexpr gfx::ppu::DepthLayer kLayerAreaLabel = -10;
 	static constexpr gfx::ppu::DepthLayer kLayerClouds = -25;
 	static constexpr gfx::ppu::DepthLayer kLayerDebugOverlay = gfx::ppu::kNearestLayer;

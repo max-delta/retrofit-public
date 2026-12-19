@@ -220,10 +220,11 @@ bool SimpleGL::Initialize2DGraphics()
 	glEnable( GL_DEPTH_TEST );
 	CONSUME_ERRORS();
 
-	// Passes if the incoming depth value is GL_LESS than the stored depth
-	//  value
+	// Passes if the incoming depth value is GL_LEQUAL than the stored depth
+	//  value, so a subsequent write to the same depth will succeed (in
+	//  contrast to GL_LESS which would block it)
 	// NOTE: May not be needed if depth-sorting is performed before raster
-	glDepthFunc( GL_LESS );
+	glDepthFunc( GL_LEQUAL );
 	CONSUME_ERRORS();
 
 	// Enable antialiasing for points

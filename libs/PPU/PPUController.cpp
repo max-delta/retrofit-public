@@ -1029,7 +1029,8 @@ void PPUController::Render() const
 			//  have already written to the depth buffer
 			// NOTE: Transparent objects on the same layer will get to write to
 			//  the depth buffer first, and so may block the grid from
-			//  rendering in those pixels
+			//  rendering in those pixels, depending on how the depth buffer is
+			//  configured to handle conflicts on the same layer
 			RenderDebugGrid();
 			hasDrawnGrid = true;
 		}
