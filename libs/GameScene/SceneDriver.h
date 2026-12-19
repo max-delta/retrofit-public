@@ -39,7 +39,7 @@ public:
 		gfx::PPUTimer& timer,
 		Direction const& dir );
 
-	void ConfigureFromScene( gfx::ppu::PPUController const& ppu, Scene& scene );
+	void ConfigureFromScene( Scene& scene );
 	void AnimateAndRender( gfx::ppu::PPUController& ppu, Scene& scene );
 	void Clear();
 

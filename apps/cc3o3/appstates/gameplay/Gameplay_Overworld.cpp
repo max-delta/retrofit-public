@@ -79,7 +79,6 @@ void Gameplay_Overworld::OnEnter( AppStateChangeContext& context )
 	InternalState& internalState = *mInternalState;
 
 	file::VFS& vfs = *app::gVfs;
-	gfx::ppu::PPUController const& ppu = *app::gGraphics;
 	campaign::CampaignManager& campaign = *gCampaignManager;
 
 	// Load overworld
@@ -114,7 +113,7 @@ void Gameplay_Overworld::OnEnter( AppStateChangeContext& context )
 				sceneLayer.mDepth );
 		}
 
-		internalState.mSceneDriver.ConfigureFromScene( ppu, scene );
+		internalState.mSceneDriver.ConfigureFromScene( scene );
 	}
 
 	// Setup overworld characters

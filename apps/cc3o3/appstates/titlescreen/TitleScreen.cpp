@@ -39,7 +39,6 @@ void TitleScreen::OnEnter( AppStateChangeContext& context )
 {
 	mInternalState = DefaultCreator<InternalState>::Create();
 	InternalState& internalState = *mInternalState;
-	gfx::ppu::PPUController const& ppu = *app::gGraphics;
 
 	// Setup background
 	{
@@ -51,7 +50,7 @@ void TitleScreen::OnEnter( AppStateChangeContext& context )
 		bool const loaded = scene.LoadResources( app::gGraphics, *app::gVfs, "main_menu" );
 		RFLOG_TEST_AND_NOTIFY( loaded, nullptr, RFCAT_CC3O3, "Failed to load resources for title screen scene" );
 
-		internalState.mSceneDriver.ConfigureFromScene( ppu, scene );
+		internalState.mSceneDriver.ConfigureFromScene( scene );
 	}
 
 	// Start sub-states

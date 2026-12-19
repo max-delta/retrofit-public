@@ -248,7 +248,7 @@ void SceneDriver::ApplyParallax(
 
 
 
-void SceneDriver::ConfigureFromScene( gfx::ppu::PPUController const& ppu, Scene& scene )
+void SceneDriver::ConfigureFromScene( Scene& scene )
 {
 	RF_ASSERT( scene.HaveResourcesBeenLoaded() );
 	size_t const numLayers = scene.mLayers.size();
