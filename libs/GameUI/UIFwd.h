@@ -1,8 +1,6 @@
 #pragma once
 #include "project.h"
 
-#include "core/macros.h"
-
 #include "rftl/extension/stretch_set.h"
 #include "rftl/unordered_set"
 #include "rftl/vector"
