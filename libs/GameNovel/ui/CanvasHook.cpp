@@ -1,0 +1,16 @@
+#include "stdafx.h"
+#include "CanvasHook.h"
+
+
+namespace RF::novel::ui {
+///////////////////////////////////////////////////////////////////////////////
+
+CanvasHook::CanvasHook( scene::SceneDriver& sceneDriver, scene::Scene& scene )
+	: mSceneDriver( sceneDriver )
+	, mScene( scene )
+{
+	//
+}
+
+///////////////////////////////////////////////////////////////////////////////
+}

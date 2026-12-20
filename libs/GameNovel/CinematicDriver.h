@@ -5,6 +5,7 @@
 #include "GameNovel/ui/UIFwd.h"
 
 #include "GameScene/Scene.h"
+#include "GameScene/SceneDriver.h"
 
 #include "GameDialogue/DialogueFwd.h"
 
@@ -156,6 +157,9 @@ private:
 
 	WeakPtr<ui::controller::DialogueBox> mDialogueBox;
 	WeakPtr<ui::controller::SceneCanvas> mSceneCanvas;
+
+	scene::SceneDriver mSceneDriver;
+	UniquePtr<novel::ui::CanvasHook const> mCanvasHook;
 
 	CinematicActions::Value mQueuedActions = CinematicActions::Invalid;
 };

@@ -10,6 +10,9 @@
 		<ClCompile Include="ui\controllers\SceneCanvas.cpp">
 			<Filter>ui\controllers</Filter>
 		</ClCompile>
+		<ClCompile Include="ui\CanvasHook.cpp">
+			<Filter>ui</Filter>
+		</ClCompile>
 	</ItemGroup>
 	<ItemGroup>
 		<ClInclude Include="project.h" />
@@ -36,6 +39,9 @@
 		<ClInclude Include="NovelFwd.h" />
 		<ClInclude Include="ui\controllers\SceneCanvas.h">
 			<Filter>ui\controllers</Filter>
+		</ClInclude>
+		<ClInclude Include="ui\CanvasHook.h">
+			<Filter>ui</Filter>
 		</ClInclude>
 	</ItemGroup>
 	<ItemGroup>

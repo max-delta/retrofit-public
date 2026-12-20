@@ -3,6 +3,7 @@
 
 #include "GameNovel/ui/controllers/DialogueBox.h"
 #include "GameNovel/ui/controllers/SceneCanvas.h"
+#include "GameNovel/ui/CanvasHook.h"
 
 #include "GameDialogue/DialogueSequence.h"
 
@@ -11,6 +12,7 @@
 #include "core_math/math_casts.h"
 
 #include "core/meta/BitwiseEnums.h"
+#include "core/ptr/default_creator.h"
 
 #include "rftl/extension/algorithms.h"
 
@@ -286,6 +288,14 @@ void CinematicDriver::TickCinematic( ui::UIContext& uiContext )
 void CinematicDriver::ChangeSequence( SequenceParams&& sequenceParams )
 {
 	RF_ASSERT( sequenceParams.mSequence != nullptr );
+
+	// Unhook the canvas since it holds a reference to a scene within the
+	//  params that are now getting replaced
+	RF_TODO_ANNOTATION(
+		"Figure out a better way to enforce the lifetime here so that it"
+		" doesn't risk leaving behind a dangling reference" );
+	mCanvasHook = nullptr;
+
 	mSequenceParams = rftl::move( sequenceParams );
 
 	details::SanitizeSequenceParams( mSequenceParams );
@@ -442,14 +452,21 @@ bool CinematicDriver::SubTickCinematic_Advance_Scene( Context const& context, Ti
 	}
 	else
 	{
-		scene::Scene const& scene = mSequenceParams.mSceneData.at( sceneID );
+		scene::Scene& scene = mSequenceParams.mSceneData.at( sceneID );
 		RF_TODO_ANNOTATION(
 			"Should this always reset the scene? What if it's the same scene?"
 			" That will result in an animation reset, is that actually"
 			" desirable in all cases?" );
-		// HACK: Grab first layer and stomp it in
-		RF_TODO_ANNOTATION( "Implement" )
-		sceneCanvas.mTODOTileLayer = scene.mLayers.at( 0 ).mResources.mTileLayer.Clone();
+
+		// Configure the driver for the new scene
+		mSceneDriver.ConfigureFromScene( scene );
+
+		// Create a transfer hook for the canvas and hand it over
+		RF_TODO_ANNOTATION(
+			"Figure out a better way to enforce the lifetime here so that it"
+			" doesn't risk leaving behind a dangling reference" );
+		mCanvasHook = DefaultCreator<ui::CanvasHook>::Create( mSceneDriver, scene );
+		sceneCanvas.mCanvasHook = mCanvasHook;
 	}
 
 	// Allow further sub-ticking

@@ -2,16 +2,10 @@
 #include "project.h"
 
 #include "GameNovel/ui/UIFwd.h"
+#include "GameNovel/NovelFwd.h"
 
 #include "GameUI/controllers/InstancedController.h"
 
-#include "PPU/TileLayer.h"
-
-
-// Forwards
-namespace RF::novel {
-class CinematicDriver;
-}
 
 namespace RF::novel::ui::controller {
 ///////////////////////////////////////////////////////////////////////////////
@@ -41,7 +35,7 @@ public:
 	//
 	// Private data
 private:
-	gfx::ppu::TileLayer mTODOTileLayer = {};
+	WeakPtr<CanvasHook const> mCanvasHook;
 };
 
 ///////////////////////////////////////////////////////////////////////////////

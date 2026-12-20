@@ -1,6 +1,10 @@
 #include "stdafx.h"
 #include "SceneCanvas.h"
 
+#include "GameNovel/ui/CanvasHook.h"
+
+#include "GameScene/SceneDriver.h"
+
 #include "GameUI/ContainerManager.h"
 #include "GameUI/Container.h"
 #include "GameUI/UIContext.h"
@@ -25,29 +29,29 @@ SceneCanvas::SceneCanvas() = default;
 
 void SceneCanvas::OnRender( UIConstContext const& context, Container const& container, bool& blockChildRendering )
 {
-	gfx::ppu::PPUController& renderer = GetRenderer( context.GetContainerManager() );
-
-	( (void)container.mAABB );
-	gfx::ppu::DepthLayer const zLayer =
-		context.GetContainerManager().GetRecommendedRenderDepth( container );
-	RF_TODO_ANNOTATION(
-		"Callback to novel to hand over AABB for it to render to? Implement inline?" );
-
-	if( mTODOTileLayer.NumTiles() == 0 )
+	if( mCanvasHook == nullptr )
 	{
+		blockChildRendering = true;
 		return;
 	}
 
-	mTODOTileLayer.mXCoord = 0;
-	mTODOTileLayer.mYCoord = 0;
-	mTODOTileLayer.mZLayer = zLayer;
+	gfx::ppu::PPUController& renderer = GetRenderer( context.GetContainerManager() );
+	gfx::ppu::DepthLayer const zLayer =
+		context.GetContainerManager().GetRecommendedRenderDepth( container );
 
-	renderer.DrawTileLayer( mTODOTileLayer );
+	RF_TODO_ANNOTATION( "Do something with these?" );
+	( (void)zLayer );
+	( (void)container.mAABB );
+
+	CanvasHook const& hook = *mCanvasHook;
+	hook.mSceneDriver.AnimateAndRender( renderer, hook.mScene );
 }
+
+
 
 void SceneCanvas::ClearAll()
 {
-	mTODOTileLayer = {};
+	mCanvasHook = nullptr;
 }
 
 ///////////////////////////////////////////////////////////////////////////////
