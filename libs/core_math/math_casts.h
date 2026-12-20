@@ -13,10 +13,6 @@ constexpr DST integer_cast( SRC const src );
 template<typename DST, typename SRC>
 constexpr DST integer_truncast( SRC const src );
 
-// Convert to an integer in constexpr contexts
-template<typename DST, typename SRC>
-consteval DST integer_constcast( SRC const src );
-
 // Reinterpret integer bits as their unsigned equivalent
 template<typename SRC,
 	typename rftl::enable_if<rftl::is_integral<SRC>::value && rftl::is_unsigned<SRC>::value, int>::type = 0>

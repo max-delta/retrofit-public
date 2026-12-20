@@ -44,13 +44,15 @@ gfx::ppu::Coord ElementGridSelector::CalcContainerDimensions( ElementTileSize si
 		case ElementTileSize::Full:
 			return {
 				kElementTilesetFull.mTileWidth,
-				kElementTilesetFull.mTileHeight *
-					math::integer_constcast<gfx::ppu::CoordElem>( character::kMaxSlotsPerElementLevel ) };
+				angry_cast<gfx::ppu::CoordElem>(
+					kElementTilesetFull.mTileHeight *
+					math::integer_cast<gfx::ppu::CoordElem>( character::kMaxSlotsPerElementLevel ) ) };
 		case ElementTileSize::Medium:
 			return {
 				kElementTilesetMedium.mTileWidth,
-				kElementTilesetMedium.mTileHeight *
-					math::integer_constcast<gfx::ppu::CoordElem>( character::kMaxSlotsPerElementLevel ) };
+				angry_cast<gfx::ppu::CoordElem>(
+					kElementTilesetMedium.mTileHeight *
+					math::integer_cast<gfx::ppu::CoordElem>( character::kMaxSlotsPerElementLevel ) ) };
 		case ElementTileSize::Micro:
 		case ElementTileSize::Mini:
 		case ElementTileSize::Invalid:
@@ -139,8 +141,9 @@ void ElementGridSelector::OnRender( UIConstContext const& context, Container con
 
 	static constexpr gfx::ppu::Coord kWingDimensions = {
 		kWingTileset.mTileWidth,
-		kWingTileset.mTileHeight *
-			math::integer_constcast<gfx::ppu::CoordElem>( character::kMaxSlotsPerElementLevel ) };
+		angry_cast<gfx::ppu::CoordElem>(
+			kWingTileset.mTileHeight *
+			math::integer_cast<gfx::ppu::CoordElem>( character::kMaxSlotsPerElementLevel ) ) };
 
 	// Left wing elements
 	{

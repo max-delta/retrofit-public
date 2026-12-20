@@ -39,16 +39,20 @@ gfx::ppu::Coord ElementGrid::CalcContainerDimensions( ElementTileSize size )
 	{
 		case ElementTileSize::Mini:
 			return {
-				kElementTilesetMini.mTileWidth *
-					math::integer_constcast<gfx::ppu::CoordElem>( element::kNumElementLevels ),
-				kElementTilesetMini.mTileHeight *
-					math::integer_constcast<gfx::ppu::CoordElem>( character::kMaxSlotsPerElementLevel ) };
+				angry_cast<gfx::ppu::CoordElem>(
+					kElementTilesetMini.mTileWidth *
+					math::integer_cast<gfx::ppu::CoordElem>( element::kNumElementLevels ) ),
+				angry_cast<gfx::ppu::CoordElem>(
+					kElementTilesetMini.mTileHeight *
+					math::integer_cast<gfx::ppu::CoordElem>( character::kMaxSlotsPerElementLevel ) ) };
 		case ElementTileSize::Micro:
 			return {
-				kElementTilesetMicro.mTileWidth *
-					math::integer_constcast<gfx::ppu::CoordElem>( element::kNumElementLevels ),
-				kElementTilesetMicro.mTileHeight *
-					math::integer_constcast<gfx::ppu::CoordElem>( character::kMaxSlotsPerElementLevel ) };
+				angry_cast<gfx::ppu::CoordElem>(
+					kElementTilesetMicro.mTileWidth *
+					math::integer_cast<gfx::ppu::CoordElem>( element::kNumElementLevels ) ),
+				angry_cast<gfx::ppu::CoordElem>(
+					kElementTilesetMicro.mTileHeight *
+					math::integer_cast<gfx::ppu::CoordElem>( character::kMaxSlotsPerElementLevel ) ) };
 		case ElementTileSize::Full:
 		case ElementTileSize::Medium:
 		case ElementTileSize::Invalid:
@@ -119,17 +123,17 @@ void ElementGrid::OnInstanceAssign( UIContext& context, Container& container )
 		for( size_t i_col = 0; i_col < element::kNumElementLevels; i_col++ )
 		{
 			mTileLayer.GetMutableTile( i_col, character::kMaxSlotsPerElementLevel ).SetIndex( // Clang-format is trash garbage
-				math::integer_constcast<gfx::TileIndex>( // Clang-format is trash garbage
+				math::integer_cast<gfx::TileIndex>( // Clang-format is trash garbage
 					math::enum_bitcast( ElementTilesetIndex::TopBorder ) ) );
 		}
 		for( size_t i_row = 0; i_row < character::kMaxSlotsPerElementLevel; i_row++ )
 		{
 			mTileLayer.GetMutableTile( element::kNumElementLevels, i_row ).SetIndex( // Clang-format is trash garbage
-				math::integer_constcast<gfx::TileIndex>( // Clang-format is trash garbage
+				math::integer_cast<gfx::TileIndex>( // Clang-format is trash garbage
 					math::enum_bitcast( ElementTilesetIndex::LeftBorder ) ) );
 		}
 		mTileLayer.GetMutableTile( element::kNumElementLevels, character::kMaxSlotsPerElementLevel ).SetIndex( // Clang-format is trash garbage
-			math::integer_constcast<gfx::TileIndex>( // Clang-format is trash garbage
+			math::integer_cast<gfx::TileIndex>( // Clang-format is trash garbage
 				math::enum_bitcast( ElementTilesetIndex::TopLeftBorder ) ) );
 	}
 

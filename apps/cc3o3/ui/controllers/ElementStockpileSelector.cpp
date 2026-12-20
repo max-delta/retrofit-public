@@ -43,8 +43,9 @@ gfx::ppu::Coord ElementStockpileSelector::CalcContainerDimensions( ElementTileSi
 		case ElementTileSize::Full:
 			return {
 				kElementTilesetFull.mTileWidth,
-				kElementTilesetFull.mTileHeight *
-					math::integer_constcast<gfx::ppu::CoordElem>( character::kMaxSlotsPerElementLevel ) };
+				angry_cast<gfx::ppu::CoordElem>(
+					kElementTilesetFull.mTileHeight *
+					math::integer_cast<gfx::ppu::CoordElem>( character::kMaxSlotsPerElementLevel ) ) };
 		case ElementTileSize::Medium:
 		case ElementTileSize::Micro:
 		case ElementTileSize::Mini:

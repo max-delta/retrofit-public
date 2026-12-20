@@ -69,7 +69,7 @@ ScopeIdentifier ObjectManager::GetGenerationScopeFromObjectIdentifier( ObjectIde
 	static constexpr size_t kBitsToShiftScope = kBytesToShiftScope * 8;
 	static_assert( kBitsToShiftScope == 32, "Bad math" );
 
-	static constexpr ObjectIdentifier kMask = math::integer_constcast<ObjectIdentifier>( math::GetAllBitsSet<ScopeIdentifier>() ) << kBitsToShiftScope;
+	static constexpr ObjectIdentifier kMask = math::integer_cast<ObjectIdentifier>( math::GetAllBitsSet<ScopeIdentifier>() ) << kBitsToShiftScope;
 	return math::integer_cast<ScopeIdentifier>( ( identifier & kMask ) >> kBitsToShiftScope );
 }
 
