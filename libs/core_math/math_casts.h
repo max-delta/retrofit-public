@@ -7,11 +7,11 @@ namespace RF::math {
 
 // Convert to an integer, assert if truncation occurred
 template<typename DST, typename SRC>
-DST integer_cast( SRC const src );
+constexpr DST integer_cast( SRC const src );
 
 // Convert to an integer, truncate if necessary
 template<typename DST, typename SRC>
-DST integer_truncast( SRC const src );
+constexpr DST integer_truncast( SRC const src );
 
 // Convert to an integer in constexpr contexts
 template<typename DST, typename SRC>
@@ -33,10 +33,10 @@ constexpr DST float_cast( SRC const src );
 // Convert to a real number, safely casting as needed
 template<typename DST, typename SRC, //
 	typename rftl::enable_if<rftl::is_integral<DST>::value, int>::type = 0>
-DST real_cast( SRC const src );
+constexpr DST real_cast( SRC const src );
 template<typename DST, typename SRC, //
 	typename rftl::enable_if<rftl::is_floating_point<DST>::value, int>::type = 0>
-DST real_cast( SRC const src );
+constexpr DST real_cast( SRC const src );
 
 // Reinterpret character bits as their integer equivalent
 constexpr int8_t char_integer_bitcast( char const src );
@@ -47,7 +47,7 @@ constexpr uint16_t char_integer_bitcast( char16_t const src );
 constexpr uint32_t char_integer_bitcast( char32_t const src );
 
 // Just '0' + (1-9) with a check
-char char_digitcast( uint8_t oneThroughNine );
+constexpr char char_digitcast( uint8_t oneThroughNine );
 
 // Reinterpret to/from an enum and its underlying type
 template<typename SRC,

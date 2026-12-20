@@ -150,7 +150,7 @@ constexpr typename rftl::enable_if<could_underflow<DST, SRC>::value == false, bo
 
 
 template<typename DST, typename SRC, typename rftl::enable_if<rftl::is_integral<SRC>::value, int>::type = 0>
-void integer_cast_assert( DST const dst, SRC const src )
+constexpr void integer_cast_assert( DST const dst, SRC const src )
 {
 	static_assert( rftl::is_integral<DST>::value, "integral_cast only valid on integral types" );
 	RF_ASSERT( dst == static_cast<DST>( src ) );
@@ -159,7 +159,7 @@ void integer_cast_assert( DST const dst, SRC const src )
 
 
 template<typename DST, typename SRC, typename rftl::enable_if<rftl::is_floating_point<SRC>::value, int>::type = 0>
-void integer_cast_assert( DST const dst, SRC const src )
+constexpr void integer_cast_assert( DST const dst, SRC const src )
 {
 	static_assert( rftl::is_integral<DST>::value, "integral_cast only valid on integral types" );
 	RF_ASSERT( static_cast<SRC>( dst ) >= src - 1 );
@@ -170,7 +170,7 @@ void integer_cast_assert( DST const dst, SRC const src )
 ///////////////////////////////////////////////////////////////////////////////
 
 template<typename DST, typename SRC>
-DST integer_cast( SRC const src )
+constexpr DST integer_cast( SRC const src )
 {
 	static_assert( rftl::is_integral<DST>::value, "integral_cast only valid on integral types" );
 	DST retVal = integer_truncast<DST>( src );
@@ -181,7 +181,7 @@ DST integer_cast( SRC const src )
 
 
 template<typename DST, typename SRC>
-DST integer_truncast( SRC const src )
+constexpr DST integer_truncast( SRC const src )
 {
 	static_assert( rftl::is_integral<DST>::value, "integral_truncast only valid on integral types" );
 
@@ -374,7 +374,7 @@ constexpr DST float_cast( SRC const src )
 
 
 template<typename DST, typename SRC, typename rftl::enable_if<rftl::is_integral<DST>::value, int>::type>
-DST real_cast( SRC const src )
+constexpr DST real_cast( SRC const src )
 {
 	return integer_cast<DST>( src );
 }
@@ -382,7 +382,7 @@ DST real_cast( SRC const src )
 
 
 template<typename DST, typename SRC, typename rftl::enable_if<rftl::is_floating_point<DST>::value, int>::type>
-DST real_cast( SRC const src )
+constexpr DST real_cast( SRC const src )
 {
 	return float_cast<DST>( src );
 }
@@ -423,7 +423,7 @@ constexpr uint32_t char_integer_bitcast( char32_t const src )
 
 
 
-inline char char_digitcast( uint8_t oneThroughNine )
+inline constexpr char char_digitcast( uint8_t oneThroughNine )
 {
 	RF_ASSERT( oneThroughNine <= 9 );
 	return '0' + oneThroughNine;

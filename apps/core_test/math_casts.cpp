@@ -2,6 +2,15 @@
 
 #include "core_math/math_casts.h"
 
+RF_TODO_ANNOTATION(
+	"Figure out why both Google and Clang are constantly competing to be the"
+	" biggest piece of trash in the whole industry" );
+// error : zero as null pointer constant [-Werror,-Wzero-as-null-pointer-constant]
+// message : expanded from macro 'RF_CLANG_WORKAROUND_ASSERT_EQ'
+// message : expanded from macro 'ASSERT_EQ'
+// message : expanded from macro 'GTEST_ASSERT_EQ'
+RF_CLANG_PUSH();
+RF_CLANG_IGNORE( "-Wzero-as-null-pointer-constant" );
 
 namespace RF::math {
 ///////////////////////////////////////////////////////////////////////////////
@@ -145,3 +154,5 @@ TEST( MathCasts, IntegerUnsignedBitCast )
 
 ///////////////////////////////////////////////////////////////////////////////
 }
+
+RF_CLANG_POP();
