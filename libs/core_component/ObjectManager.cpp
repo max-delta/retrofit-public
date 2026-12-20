@@ -90,7 +90,7 @@ bool ObjectManager::IsValidObject( ObjectIdentifier identifier ) const
 
 	if( DoesObjectExistInternal( identifier ) == false )
 	{
-		// Doesn't currrently exist
+		// Doesn't currently exist
 		return false;
 	}
 
