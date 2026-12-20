@@ -81,7 +81,7 @@ AssertResponse AssertNotification( char const* file, size_t line, char const* fa
 				{ \
 					if consteval \
 					{ \
-						::RF::FailConsteval( MESSAGEEXPRESSION ); \
+						::RF::FailConsteval( "FAIL" ); \
 					} \
 					else \
 					{ \
