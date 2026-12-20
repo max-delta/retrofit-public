@@ -25,7 +25,7 @@ inline void const* GetBasePointerFromDerivedUntyped( void const* ptr )
 
 
 // The compiler knows whether it will need to generate code to do pointer
-//  tranformation to handle poorly-written code with multiple inheritance, or
+//  transformation to handle poorly-written code with multiple inheritance, or
 //  if it's normal types that don't require any change in the pointer address
 template<typename BASE, typename DERIVED>
 inline constexpr bool IsBasePointerAlwaysSameAsDerivedPointer()
