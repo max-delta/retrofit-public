@@ -9,5 +9,8 @@
 	</ItemGroup>
 	<ItemGroup>
 		<ClCompile Include="stdafx.cpp" />
+		<ClCompile Include="GenericStateCollection.cpp" />
+		<ClCompile Include="FiniteStateMachine.cpp" />
+		<ClCompile Include="NestedStateMachine.cpp" />
 	</ItemGroup>
 </Project>

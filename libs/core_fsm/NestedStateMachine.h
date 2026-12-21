@@ -1,7 +1,7 @@
 #pragma once
 
-// TODO: Templatize
 #include "core_fsm/FiniteStateMachine.h"
+#include "core/todo.h"
 
 #include "rftl/vector"
 
@@ -22,7 +22,7 @@ public:
 	using StateChangeContext = typename StateMachine::StateChangeContext;
 	using Allocator = TAlloc;
 private:
-	// TODO: Rebind support
+	RF_TODO_ANNOTATION( "Rebind support" );
 	using StateMachineAlloc = Allocator;
 	using StateMachineStack = rftl::vector<StateMachine, StateMachineAlloc>;
 

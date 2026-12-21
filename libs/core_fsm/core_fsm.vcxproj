@@ -34,6 +34,9 @@
 		<ClInclude Include="GenericStateCollection.h" />
 	</ItemGroup>
 	<ItemGroup>
+		<ClCompile Include="FiniteStateMachine.cpp" />
+		<ClCompile Include="GenericStateCollection.cpp" />
+		<ClCompile Include="NestedStateMachine.cpp" />
 		<ClCompile Include="stdafx.cpp">
 			<PrecompiledHeader>Create</PrecompiledHeader>
 		</ClCompile>

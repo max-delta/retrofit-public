@@ -1,7 +1,7 @@
 #pragma once
 #include "project.h"
 
-#include "GameAppState/AppStateFwd.h"
+#include "GameAppState/AppStateRef.h"
 
 #include "core_fsm/FiniteStateMachine.h"
 #include "core_time/CommonClock.h"
@@ -14,10 +14,11 @@
 namespace RF::appstate {
 ///////////////////////////////////////////////////////////////////////////////
 
-class GAMEAPPSTATE_API AppStateManager final : private fsm::FiniteStateMachine<
-	AppStateRef,
-	AppStateID,
-	AppStateChangeContext>
+class GAMEAPPSTATE_API AppStateManager final :
+	private fsm::FiniteStateMachine<
+		AppStateRef,
+		AppStateID,
+		AppStateChangeContext>
 {
 	RF_NO_COPY( AppStateManager );
 

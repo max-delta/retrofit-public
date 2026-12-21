@@ -1,6 +1,5 @@
 #pragma once
 
-// TODO: Templatize
 #include "core_fsm/GenericStateCollection.h"
 #include "core_fsm/VoidState.h"
 
@@ -18,7 +17,8 @@ template<
 	typename TState = VoidState,
 	typename TStateID = nullptr_t,
 	typename TStateChangeContext = nullptr_t,
-	typename TStateCollection = GenericStateCollection<TStateID, TState>>
+	size_t EstimatedCount = 10,
+	typename TStateCollection = GenericStateCollection<TStateID, TState, EstimatedCount>>
 class FiniteStateMachine
 {
 	RF_DEFAULT_COPY( FiniteStateMachine );
@@ -28,6 +28,7 @@ public:
 	using StateID = TStateID;
 	using StateCollection = TStateCollection;
 	using StateChangeContext = TStateChangeContext;
+	static constexpr size_t kEstimatedCount = EstimatedCount;
 
 
 public:
@@ -95,6 +96,7 @@ protected:
 	{
 		//
 	}
+
 	void SetStateCollection( WeakPtr<StateCollection> const& stateCollection )
 	{
 		RF_ASSERT( mStateCollection == nullptr );
@@ -125,8 +127,9 @@ private:
 template<
 	typename TState = VoidState,
 	typename TStateID = nullptr_t,
-	typename TStateCollection = GenericStateCollection<TStateID, TState>>
-class BasicFiniteStateMachine : public FiniteStateMachine<TState, TStateID, nullptr_t, TStateCollection>
+	size_t EstimatedCount = 10,
+	typename TStateCollection = GenericStateCollection<TStateID, TState, EstimatedCount>>
+class BasicFiniteStateMachine : public FiniteStateMachine<TState, TStateID, nullptr_t, EstimatedCount, TStateCollection>
 {
 public:
 	explicit BasicFiniteStateMachine( WeakPtr<typename BasicFiniteStateMachine::StateCollection> const& stateCollection )

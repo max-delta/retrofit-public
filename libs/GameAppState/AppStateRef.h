@@ -12,6 +12,7 @@ namespace RF::appstate {
 class GAMEAPPSTATE_API AppStateRef
 {
 	RF_NO_COPY( AppStateRef );
+	RF_DEFAULT_MOVE( AppStateRef );
 
 public:
 	AppStateRef() = default;
