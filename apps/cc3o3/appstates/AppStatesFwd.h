@@ -17,6 +17,7 @@ enum : AppStateID
 
 	DevTestCombatCharts,
 	DevTestElementLab,
+	DevTestFileExplorer,
 	DevTestGridCharts,
 	DevTestLobby,
 	DevTestRollback,
@@ -42,6 +43,7 @@ class InitialLoading;
 
 class DevTestCombatCharts;
 class DevTestElementLab;
+class DevTestFileExplorer;
 class DevTestGridCharts;
 class DevTestLobby;
 class DevTestRollback;

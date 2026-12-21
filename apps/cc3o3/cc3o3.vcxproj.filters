@@ -335,6 +335,9 @@
 		<ClCompile Include="scene\SceneLoader.cpp">
 			<Filter>scene</Filter>
 		</ClCompile>
+		<ClCompile Include="appstates\devtest\DevTestFileExplorer.cpp">
+			<Filter>appstates\devtest</Filter>
+		</ClCompile>
 	</ItemGroup>
 	<ItemGroup>
 		<ClInclude Include="project.h" />
@@ -931,6 +934,9 @@
 		</ClInclude>
 		<ClInclude Include="scene\SceneFwd.h">
 			<Filter>scene</Filter>
+		</ClInclude>
+		<ClInclude Include="appstates\devtest\DevTestFileExplorer.h">
+			<Filter>appstates\devtest</Filter>
 		</ClInclude>
 	</ItemGroup>
 	<ItemGroup>

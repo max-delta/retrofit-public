@@ -7,6 +7,7 @@
 #include "cc3o3/appstates/gameplay/Gameplay.h"
 #include "cc3o3/appstates/devtest/DevTestCombatCharts.h"
 #include "cc3o3/appstates/devtest/DevTestElementLab.h"
+#include "cc3o3/appstates/devtest/DevTestFileExplorer.h"
 #include "cc3o3/appstates/devtest/DevTestGridCharts.h"
 #include "cc3o3/appstates/devtest/DevTestLobby.h"
 #include "cc3o3/appstates/devtest/DevTestRollback.h"
@@ -91,6 +92,7 @@ void Startup( init::StartupConfig const& config )
 	{
 		sAppStateManager.AddState( appstate::id::DevTestCombatCharts, DefaultCreator<appstate::DevTestCombatCharts>::Create() );
 		sAppStateManager.AddState( appstate::id::DevTestElementLab, DefaultCreator<appstate::DevTestElementLab>::Create() );
+		sAppStateManager.AddState( appstate::id::DevTestFileExplorer, DefaultCreator<appstate::DevTestFileExplorer>::Create() );
 		sAppStateManager.AddState( appstate::id::DevTestGridCharts, DefaultCreator<appstate::DevTestGridCharts>::Create() );
 		sAppStateManager.AddState( appstate::id::DevTestLobby, DefaultCreator<appstate::DevTestLobby>::Create() );
 		sAppStateManager.AddState( appstate::id::DevTestRollback, DefaultCreator<appstate::DevTestRollback>::Create() );

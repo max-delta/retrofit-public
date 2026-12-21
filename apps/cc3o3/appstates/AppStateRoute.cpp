@@ -17,6 +17,7 @@ enum class Mode : uint8_t
 	// Various developer tests
 	DevTestCombatCharts,
 	DevTestElementLab,
+	DevTestFileExplorer,
 	DevTestGridCharts,
 	DevTestLobby,
 	DevTestRollback,
@@ -67,6 +68,10 @@ AppStateID GetStateAfterInitialLoad()
 	if( fasttrack::sMode == fasttrack::Mode::DevTestElementLab )
 	{
 		return id::DevTestElementLab;
+	}
+	if( fasttrack::sMode == fasttrack::Mode::DevTestFileExplorer )
+	{
+		return id::DevTestFileExplorer;
 	}
 	if( fasttrack::sMode == fasttrack::Mode::DevTestGridCharts )
 	{
