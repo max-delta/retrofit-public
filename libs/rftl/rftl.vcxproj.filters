@@ -154,6 +154,9 @@
 		<ClInclude Include="extension\stretch_set.h">
 			<Filter>extension</Filter>
 		</ClInclude>
+		<ClInclude Include="extension\stretch_map.h">
+			<Filter>extension</Filter>
+		</ClInclude>
 	</ItemGroup>
 	<ItemGroup>
 		<None Include="patch\preinclude.inl">
