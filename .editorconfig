@@ -21,6 +21,7 @@ charset = latin1
 
 # This codebase is primarily in US English, and has a list of custom exclusions
 # NOTE: Use 'Edit -> Advanced -> Toggle spell checker' to enable
+# NOTE: The default is in '%localappdata%\Microsoft\VisualStudio\18.0_...\exclusion.dic'
 [*]
 spelling_languages = en-us
 spelling_exclusion_path = .\exclusion.dic
