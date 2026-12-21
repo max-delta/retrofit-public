@@ -72,7 +72,7 @@ static rftl::optional<time::CommonClock::time_point> sHardTimeReset = {};
 // This is important enough that we want it to show up on the callstack, but
 //  want to keep all the complex rollback logic together
 template<typename FuncT>
-RF_NO_INLINE void RollbackTickWrapper( FuncT const& func )
+RF_NO_INLINE static void RollbackTickWrapper( FuncT const& func )
 {
 	func();
 }
