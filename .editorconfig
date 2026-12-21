@@ -22,5 +22,5 @@ charset = latin1
 # This codebase is primarily in US English, and has a list of custom exclusions
 # NOTE: Use 'Edit -> Advanced -> Toggle spell checker' to enable
 [*]
-spelling_language = en-us
+spelling_languages = en-us
 spelling_exclusion_path = .\exclusion.dic
