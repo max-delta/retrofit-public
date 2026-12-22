@@ -174,8 +174,8 @@ void DevTestGridCharts::OnTick( AppStateTickContext& context )
 	// Grid
 	uint8_t const xStart = 5;
 	uint8_t const yStart = 7;
-	uint8_t const xstep = 2;
-	uint8_t const ystep = 1;
+	uint8_t const xStep = 2;
+	uint8_t const yStep = 1;
 	x = xStart;
 	y = yStart;
 	{
@@ -186,8 +186,8 @@ void DevTestGridCharts::OnTick( AppStateTickContext& context )
 		for( element::ElementLevel const& level : element::kElementLevels )
 		{
 			drawText( x, y, " {}", level );
-			y += ystep;
-			y += ystep;
+			y += yStep;
+			y += yStep;
 
 			size_t const& minCount = minSlots.GetNumSlotsAtLevel( level );
 			size_t const& curCount = curSlots.GetNumSlotsAtLevel( level );
@@ -202,9 +202,9 @@ void DevTestGridCharts::OnTick( AppStateTickContext& context )
 				{
 					drawText( x, y, " O" );
 				}
-				y += ystep;
+				y += yStep;
 			}
-			x += xstep;
+			x += xStep;
 			y = yStart;
 		}
 	}
