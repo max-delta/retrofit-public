@@ -50,6 +50,51 @@ inline bool SegmentedIdentifier<ElementT>::operator==( SegmentedIdentifier const
 
 
 template<typename ElementT>
+inline bool SegmentedIdentifier<ElementT>::operator<( SegmentedIdentifier const& rhs ) const
+{
+	size_t const numLhs = this->NumElements();
+	size_t const numRhs = rhs.NumElements();
+	for( size_t i = 0; i < numLhs && i < numRhs; i++ )
+	{
+		Element const& elemLhs = this->GetElement( i );
+		Element const& elemRhs = rhs.GetElement( i );
+
+		if( elemLhs < elemRhs )
+		{
+			return true;
+		}
+
+		if( elemLhs > elemRhs )
+		{
+			return false;
+		}
+
+		// Equivalent, keep iterating deeper
+		RF_ASSERT( elemLhs == elemRhs );
+		continue;
+	}
+
+	// At this point, all common elements are considered equal
+
+	// The shorter is considered lesser
+	if( numLhs < numRhs )
+	{
+		return true;
+	}
+	if( numLhs > numRhs )
+	{
+		return false;
+	}
+
+	// Equal
+	RF_ASSERT( numLhs == numRhs );
+	RF_ASSERT( *this == rhs );
+	return false;
+}
+
+
+
+template<typename ElementT>
 inline SegmentedIdentifier<ElementT> SegmentedIdentifier<ElementT>::GetParent() const
 {
 	// Copy

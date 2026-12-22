@@ -34,6 +34,7 @@ public:
 	explicit SegmentedIdentifier( Element element, Nodes... elements );
 
 	bool operator==( SegmentedIdentifier const& rhs ) const;
+	bool operator<( SegmentedIdentifier const& rhs ) const;
 
 	// Create new identifier relative to this identifier
 	SegmentedIdentifier GetParent() const;
