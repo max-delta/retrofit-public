@@ -355,7 +355,7 @@ void SessionManager::ProcessPendingConnectionOperations(
 		WriterLock const connectionLock( mConnectionsMutex );
 
 		comm::EndpointManager& endpointManager = *mEndpointManager;
-		rftl::erase_duplicates( connectionsToDestroy );
+		rftl::sort_and_unique( connectionsToDestroy );
 		for( ConnectionIdentifier const& id : connectionsToDestroy )
 		{
 			RFLOG_DEBUG( nullptr, RFCAT_GAMESYNC, "Destroying a connection in operations" );

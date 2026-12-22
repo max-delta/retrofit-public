@@ -17,6 +17,11 @@ template<typename Container, typename Compare>
 void sort( Container& container, Compare const& compare );
 
 template<typename Container>
+size_t sort_and_unique( Container& container );
+template<typename Container, typename Compare>
+size_t sort_and_unique( Container& container, Compare const& compare );
+
+template<typename Container>
 void pop_front_via_erase( Container& container );
 
 template<typename Container>
@@ -24,9 +29,6 @@ auto erase_all( Container& container, typename Container::value_type const& valu
 
 template<typename Container, typename UnaryPredicate>
 auto erase_if( Container& container, UnaryPredicate const& condition ) -> typename Container::iterator;
-
-template<typename Container>
-size_t erase_duplicates( Container& container );
 
 template<typename Container>
 auto replace( Container& container, typename Container::value_type const& oldVal, typename Container::value_type const& newVal ) -> Container&;

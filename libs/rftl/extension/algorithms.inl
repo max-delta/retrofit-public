@@ -6,6 +6,19 @@
 
 namespace rftl {
 ///////////////////////////////////////////////////////////////////////////////
+namespace details {
+
+template<typename Container>
+inline size_t erase_sorted_duplicates( Container& container )
+{
+	size_t const originalSize = container.size();
+	typename Container::const_iterator const newEnd = rftl::unique( container.begin(), container.end() );
+	container.erase( newEnd, container.end() );
+	return container.size() - originalSize;
+}
+
+}
+///////////////////////////////////////////////////////////////////////////////
 
 template<typename Container, typename Comparable>
 bool contains( Container const& container, Comparable const& value )
@@ -49,6 +62,22 @@ void sort( Container& container, Compare const& compare )
 
 
 template<typename Container>
+size_t sort_and_unique( Container& container )
+{
+	sort( container );
+	return details::erase_sorted_duplicates( container );
+}
+
+template<typename Container, typename Compare>
+size_t sort_and_unique( Container& container, Compare const& compare )
+{
+	sort( container, compare );
+	return details::erase_sorted_duplicates( container );
+}
+
+
+
+template<typename Container>
 void pop_front_via_erase( Container& container )
 {
 	container.erase( container.begin() );
@@ -75,17 +104,6 @@ inline auto erase_if( Container& container, UnaryPredicate const& condition ) ->
 	return container.erase(
 		rftl::remove_if( container.begin(), container.end(), condition ),
 		container.end() );
-}
-
-
-
-template<typename Container>
-inline size_t erase_duplicates( Container& container )
-{
-	size_t const originalSize = container.size();
-	typename Container::const_iterator const newEnd = rftl::unique( container.begin(), container.end() );
-	container.erase( newEnd, container.end() );
-	return container.size() - originalSize;
 }
 
 
