@@ -5,10 +5,12 @@
 #include "Logging/Logging.h"
 
 #include "core/macros.h"
+#include "core/meta/BitwiseEnums.h"
 #include "core/ptr/default_creator.h"
 #include "core_math/math_casts.h"
 #include "core_math/math_clamps.h"
 
+#include "rftl/extension/algorithms.h"
 #include "rftl/algorithm"
 #include "rftl/ios"
 #include "rftl/filesystem"
@@ -352,6 +354,8 @@ VFSPath VFS::AttemptMapToVFS( rftl::string const& physicalPath, VFSMount::Permis
 
 	for( VFSMount const& mount : mMountTable )
 	{
+		using namespace enable_bitwise_enums;
+
 		// NOTE: Technically faster to check permissions before path, but
 		//  less easy to debug, and not performance-critical at time of writing
 
@@ -379,8 +383,8 @@ VFSPath VFS::AttemptMapToVFS( rftl::string const& physicalPath, VFSMount::Permis
 			continue;
 		}
 
-		uint8_t const applicablePermissions = math::integer_cast<uint8_t>( static_cast<uint8_t>( mount.mPermissions ) & static_cast<uint8_t>( desiredPermissions ) );
-		if( applicablePermissions != static_cast<uint8_t>( desiredPermissions ) )
+		VFSMount::Permissions const applicablePermissions = mount.mPermissions & desiredPermissions;
+		if( applicablePermissions != desiredPermissions )
 		{
 			// Not all permissions fulfilled
 			continue;
@@ -401,10 +405,10 @@ VFSPath VFS::AttemptMapToVFS( rftl::string const& physicalPath, VFSMount::Permis
 void VFS::DebugDumpMountTable() const
 {
 	RFLOG_INFO( nullptr, RFCAT_VFS, "Mount table:" );
-	for( VFSMount const& mountRule : mMountTable )
+	for( VFSMount const& mount : mMountTable )
 	{
 		char const* type = nullptr;
-		switch( mountRule.mType )
+		switch( mount.mType )
 		{
 			case VFSMount::Type::Absolute:
 				type = "Absolute      ";
@@ -421,7 +425,7 @@ void VFS::DebugDumpMountTable() const
 				break;
 		}
 		char const* permissions = nullptr;
-		switch( mountRule.mPermissions )
+		switch( mount.mPermissions )
 		{
 			case VFSMount::Permissions::ReadOnly:
 				permissions = "Read   ";
@@ -441,12 +445,38 @@ void VFS::DebugDumpMountTable() const
 			nullptr,
 			RFCAT_VFS,
 			"  {: >3} {} {} \"{}\" \"{}\"",
-			mountRule.mPriority,
+			mount.mPriority,
 			type,
 			permissions,
-			mountRule.mVirtualPath,
-			mountRule.mRealMount );
+			mount.mVirtualPath,
+			mount.mRealMount );
 	}
+}
+
+
+
+rftl::vector<VFSPath> VFS::DebugGetMountPoints( VFSMount::Permissions permissions ) const
+{
+	rftl::vector<VFSPath> retVal;
+
+	// For each mount...
+	for( VFSMount const& mount : mMountTable )
+	{
+		using namespace enable_bitwise_enums;
+
+		if( ( mount.mPermissions & permissions ) != permissions )
+		{
+			// Missing some permissions
+			continue;
+		}
+
+		// Add the path
+		retVal.emplace_back( mount.mVirtualPath );
+	}
+
+	// Return as unique set
+	rftl::sort_and_unique( retVal );
+	return retVal;
 }
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -491,6 +521,18 @@ VFSPath VFS::ChrootCollapse( VFSPath const& path )
 	//  of mount points
 	// NOTE: Not actually secure
 	VFSPath const collapsedPath = CollapsePath( path );
+
+	if( collapsedPath == kRoot )
+	{
+		// This IS the root, which is a little odd to be asking for, but should
+		//  be reasonably safe as it means it will atleast be an absolute path,
+		//  and we're mostly concerned about squashing relative paths
+		RFLOG_WARNING( collapsedPath, RFCAT_VFS, "Virtual path is just the root" );
+		return collapsedPath;
+	}
+
+	// The normal case is that the path should be something descended from
+	//  root, otherwise it means they're escaping the chroot
 	if( collapsedPath.IsDescendantOf( kRoot ) == false )
 	{
 		RFLOG_ERROR( collapsedPath, RFCAT_VFS, "Virtual path doesn't descend from root" );
@@ -852,7 +894,9 @@ VFSPath VFS::GetRealMountPoint( VFSMount const& mount ) const
 
 rftl::string VFS::AttemptMountMapping( VFSMount const& mount, VFSPath const& collapsedPath, VFSMount::Permissions const& permissions ) const
 {
-	if( ( static_cast<int>( mount.mPermissions ) & static_cast<int>( permissions ) ) != static_cast<int>( permissions ) )
+	using namespace enable_bitwise_enums;
+
+	if( ( mount.mPermissions & permissions ) != permissions )
 	{
 		// Missing some permissions
 		return rftl::string();
@@ -969,8 +1013,10 @@ SeekHandlePtr VFS::OpenFile( VFSPath const& uncollapsedPath, VFSMount::Permissio
 					{
 						// Try to create parents
 						{
+							using namespace enable_bitwise_enums;
+
 							// Must be a writeable mount point
-							if( ( static_cast<uint8_t>( finalMount.mPermissions ) & VFSMount::kWriteBit ) == 0 )
+							if( ( rftl::to_underlying( finalMount.mPermissions ) & VFSMount::kWriteBit ) == 0 )
 							{
 								RFLOG_WARNING( path, RFCAT_VFS, "Can't create parents, mount rule not writable" );
 							}

@@ -100,6 +100,7 @@ public:
 	VFSPath AttemptMapToVFS( rftl::string const& physicalPath, VFSMount::Permissions desiredPermissions ) const;
 
 	void DebugDumpMountTable() const;
+	rftl::vector<VFSPath> DebugGetMountPoints( VFSMount::Permissions permissions ) const;
 
 
 	//
