@@ -340,7 +340,7 @@
 		<ClCompile Include="dev\DeveloperHud.cpp">
 			<Filter>dev</Filter>
 		</ClCompile>
-		<ClCompile Include="dev\DevTestHelpers.cpp">
+		<ClCompile Include="dev\DevDrawHelpers.cpp">
 			<Filter>dev</Filter>
 		</ClCompile>
 	</ItemGroup>
@@ -951,7 +951,7 @@
 		<ClInclude Include="dev\stdafx.h">
 			<Filter>dev</Filter>
 		</ClInclude>
-		<ClInclude Include="dev\DevTestHelpers.h">
+		<ClInclude Include="dev\DevDrawHelpers.h">
 			<Filter>dev</Filter>
 		</ClInclude>
 	</ItemGroup>

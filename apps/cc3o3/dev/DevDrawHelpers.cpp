@@ -1,13 +1,9 @@
-#pragma once
-#include "project.h"
-
-#include "core_math/Color3u8.h"
+#include "stdafx.h"
+#include "DevDrawHelpers.h"
 
 
 namespace RF::cc::developer {
 ///////////////////////////////////////////////////////////////////////////////
-
-inline constexpr math::Color3u8 kDevTestBackgroundColor( 0, 0, 255 );
 
 ///////////////////////////////////////////////////////////////////////////////
 }

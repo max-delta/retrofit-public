@@ -7,7 +7,7 @@
 #include "cc3o3/casting/CastingEngine.h"
 #include "cc3o3/combat/CombatEngine.h"
 #include "cc3o3/combat/CombatInstance.h"
-#include "cc3o3/dev/DevTestHelpers.h"
+#include "cc3o3/dev/DevDrawHelpers.h"
 #include "cc3o3/elements/ElementDatabase.h"
 #include "cc3o3/elements/IdentifierUtils.h"
 #include "cc3o3/ui/LocalizationHelpers.h"
@@ -69,23 +69,8 @@ void DevTestElementLab::OnTick( AppStateTickContext& context )
 
 	gfx::ppu::PPUController& ppu = *app::gGraphics;
 
-
-	ui::Font const font = app::gFontRegistry->SelectBestFont( ui::font::NarrowQuarterTileMono, app::gGraphics->GetCurrentZoomFactor() );
-	auto const drawVaColorText = [&ppu, &font]<typename... TArgs>( uint8_t x, uint8_t y, math::Color3u8 const& color, rftl::format_string<TArgs...> fmt, TArgs... args ) -> bool //
-	{
-		gfx::ppu::Coord const pos = gfx::ppu::Coord( x * font.mFontHeight / 2, y * ( font.mBaselineOffset + font.mFontHeight ) );
-		return ppu.DebugDrawAuxTextVA( pos, -1, font.mFontHeight, font.mManagedFontID, false, color, fmt.get(), rftl::make_format_args( args... ) );
-	};
-	auto const drawColorText = [&drawVaColorText]<typename... TArgs>( uint8_t x, uint8_t y, math::Color3u8 const& color, rftl::format_string<TArgs...> fmt, TArgs... args ) -> bool //
-	{
-		bool const retVal = drawVaColorText( x, y, color, fmt, args... );
-		return retVal;
-	};
-	auto const drawText = [&drawVaColorText]<typename... TArgs>( uint8_t x, uint8_t y, rftl::format_string<TArgs...> fmt, TArgs... args ) -> bool //
-	{
-		bool const retVal = drawVaColorText( x, y, math::Color3u8::kWhite, fmt, args... );
-		return retVal;
-	};
+	ui::Font const font = app::gFontRegistry->SelectBestFont( ui::font::NarrowQuarterTileMono, ppu.GetCurrentZoomFactor() );
+	RF_DEV_DRAWTEXT_HELPERS( ppu, font, false );
 
 
 	drawText( 1, 1, "DEV TEST - ELEMENT LAB" );

@@ -4,6 +4,7 @@
 #include "cc3o3/cc3o3.h"
 #include "cc3o3/Common.h"
 #include "cc3o3/appstates/InitialLoading.h"
+#include "cc3o3/dev/DevDrawHelpers.h"
 #include "cc3o3/input/HardcodedSetup.h"
 #include "cc3o3/time/TimeFwd.h"
 #include "cc3o3/ui/UIFwd.h"
@@ -101,12 +102,7 @@ static void RenderRollback()
 		ppu.DebugDrawText( gfx::ppu::Coord( 16, 16 ), "No font loaded for developer hud" );
 		return;
 	}
-	auto const drawText = [&ppu, &font]<typename... TArgs>( uint8_t x, uint8_t y, math::Color3u8 const& color, rftl::format_string<TArgs...> fmt, TArgs... args ) -> bool
-	{
-		gfx::ppu::Coord const pos = gfx::ppu::Coord( x * font.mFontHeight / 2, y * ( font.mBaselineOffset + font.mFontHeight ) );
-		bool const retVal = ppu.DebugDrawAuxTextVA( pos, gfx::ppu::kNearestLayer, font.mFontHeight, font.mManagedFontID, true, color, fmt.get(), rftl::make_format_args( args... ) );
-		return retVal;
-	};
+	RF_DEV_DRAWTEXT_HELPERS( ppu, font, true );
 
 	static constexpr uint8_t kStartX = 4;
 	static constexpr uint8_t kStartY = 1;
@@ -119,7 +115,7 @@ static void RenderRollback()
 	};
 
 	time::CommonClock::time_point const currentTime = time::FrameClock::now();
-	drawText( x, y, math::Color3u8::kMagenta,
+	drawColorText( x, y, math::Color3u8::kMagenta,
 		"FRM: {}"
 		"  F5:Rewind"
 		"  F6:Reset",
@@ -127,7 +123,7 @@ static void RenderRollback()
 	y++;
 
 	time::CommonClock::time_point const snapshotTime = rollMan.GetSharedDomain().GetManualSnapshot( kSnapshotName )->first;
-	drawText( x, y, math::Color3u8::kCyan,
+	drawColorText( x, y, math::Color3u8::kCyan,
 		"SNP: {}"
 		"  F2:Save"
 		"  F4:Load",
@@ -138,20 +134,20 @@ static void RenderRollback()
 	switch( simMode )
 	{
 		case SimulationMode::OnRailsReplay:
-			drawText( x, y, math::Color3u8::kBlue, "SIM: REPLAY" );
+			drawColorText( x, y, math::Color3u8::kBlue, "SIM: REPLAY" );
 			break;
 		case SimulationMode::SingleFrameSimulate:
-			drawText( x, y, math::Color3u8::kGreen, "SIM: PREDICT" );
+			drawColorText( x, y, math::Color3u8::kGreen, "SIM: PREDICT" );
 			break;
 		case SimulationMode::RollbackAndSimulate:
-			drawText( x, y, math::Color3u8::kYellow, "SIM: ROLLBACK" );
+			drawColorText( x, y, math::Color3u8::kYellow, "SIM: ROLLBACK" );
 			break;
 		case SimulationMode::StallSimulation:
-			drawText( x, y, math::Color3u8::kRed, "SIM: STALL" );
+			drawColorText( x, y, math::Color3u8::kRed, "SIM: STALL" );
 			break;
 		case SimulationMode::Invalid:
 		default:
-			drawText( x, y, math::Color3u8::kRed, "SIM: UNKNOWN" );
+			drawColorText( x, y, math::Color3u8::kRed, "SIM: UNKNOWN" );
 			break;
 	}
 	y++;
@@ -401,21 +397,16 @@ static void RenderUIAssess()
 		ppu.DebugDrawText( gfx::ppu::Coord( 16, 16 ), "No font loaded for developer hud" );
 		return;
 	}
-	auto const drawText = [&ppu, &font]<typename... TArgs>( uint8_t x, uint8_t y, math::Color3u8 const& color, rftl::format_string<TArgs...> fmt, TArgs... args ) -> bool
-	{
-		gfx::ppu::Coord const pos = gfx::ppu::Coord( x * font.mFontHeight / 2, y * ( font.mBaselineOffset + font.mFontHeight ) );
-		bool const retVal = ppu.DebugDrawAuxTextVA( pos, gfx::ppu::kNearestLayer, font.mFontHeight, font.mManagedFontID, true, color, fmt.get(), rftl::make_format_args( args... ) );
-		return retVal;
-	};
+	RF_DEV_DRAWTEXT_HELPERS( ppu, font, true );
 
 	static constexpr uint8_t kStartX = 4;
 	static constexpr uint8_t kStartY = 1;
 	uint8_t x = kStartX;
 	uint8_t y = kStartY;
 
-	drawText( x, y, math::Color3u8::kMagenta, "UI ASSESS" );
+	drawColorText( x, y, math::Color3u8::kMagenta, "UI ASSESS" );
 	y++;
-	drawText( x, y, math::Color3u8::kCyan,
+	drawColorText( x, y, math::Color3u8::kCyan,
 		"  F2:Zoom({})"
 		"  F3:Grid({})"
 		"  F4:Cont({})"
@@ -473,21 +464,16 @@ static void RenderReload()
 		ppu.DebugDrawText( gfx::ppu::Coord( 16, 16 ), "No font loaded for developer hud" );
 		return;
 	}
-	auto const drawText = [&ppu, &font]<typename... TArgs>( uint8_t x, uint8_t y, math::Color3u8 const& color, rftl::format_string<TArgs...> fmt, TArgs... args ) -> bool
-	{
-		gfx::ppu::Coord const pos = gfx::ppu::Coord( x * font.mFontHeight / 2, y * ( font.mBaselineOffset + font.mFontHeight ) );
-		bool const retVal = ppu.DebugDrawAuxTextVA( pos, gfx::ppu::kNearestLayer, font.mFontHeight, font.mManagedFontID, true, color, fmt.get(), rftl::make_format_args( args... ) );
-		return retVal;
-	};
+	RF_DEV_DRAWTEXT_HELPERS( ppu, font, true );
 
 	static constexpr uint8_t kStartX = 4;
 	static constexpr uint8_t kStartY = 1;
 	uint8_t x = kStartX;
 	uint8_t y = kStartY;
 
-	drawText( x, y, math::Color3u8::kMagenta, "RELOAD: ELEM+CAST" );
+	drawColorText( x, y, math::Color3u8::kMagenta, "RELOAD: ELEM+CAST" );
 	y++;
-	drawText( x, y, math::Color3u8::kCyan, "  F5:Reload" );
+	drawColorText( x, y, math::Color3u8::kCyan, "  F5:Reload" );
 	y++;
 }
 
@@ -569,22 +555,17 @@ static void RenderPerf()
 		ppu.DebugDrawText( gfx::ppu::Coord( 16, 16 ), "No font loaded for developer hud" );
 		return;
 	}
-	auto const drawText = [&ppu, &font]<typename... TArgs>( uint8_t x, uint8_t y, math::Color3u8 const& color, rftl::format_string<TArgs...> fmt, TArgs... args ) -> bool
-	{
-		gfx::ppu::Coord const pos = gfx::ppu::Coord( x * font.mFontHeight / 2, y * ( font.mBaselineOffset + font.mFontHeight ) );
-		bool const retVal = ppu.DebugDrawAuxTextVA( pos, gfx::ppu::kNearestLayer, font.mFontHeight, font.mManagedFontID, true, color, fmt.get(), rftl::make_format_args( args... ) );
-		return retVal;
-	};
+	RF_DEV_DRAWTEXT_HELPERS( ppu, font, true );
 
 	static constexpr uint8_t kStartX = 4;
 	static constexpr uint8_t kStartY = 1;
 	uint8_t x = kStartX;
 	uint8_t y = kStartY;
 
-	drawText( x, y, math::Color3u8::kMagenta, "PERF" );
+	drawColorText( x, y, math::Color3u8::kMagenta, "PERF" );
 	y++;
 
-	drawText( x, y, math::Color3u8::kCyan,
+	drawColorText( x, y, math::Color3u8::kCyan,
 		"FRAME: {}"
 		"  F6:Unlimited({})",
 		rftl::chrono::duration_cast<rftl::chrono::microseconds>( DebugGetLastFrameTime() ),
@@ -605,33 +586,28 @@ static void RenderInputDevice()
 		ppu.DebugDrawText( gfx::ppu::Coord( 16, 16 ), "No font loaded for developer hud" );
 		return;
 	}
-	auto const drawText = [&ppu, &font]<typename... TArgs>( uint8_t x, uint8_t y, math::Color3u8 const& color, rftl::format_string<TArgs...> fmt, TArgs... args ) -> bool
-	{
-		gfx::ppu::Coord const pos = gfx::ppu::Coord( x * font.mFontHeight / 2, y * ( font.mBaselineOffset + font.mFontHeight ) );
-		bool const retVal = ppu.DebugDrawAuxTextVA( pos, gfx::ppu::kNearestLayer, font.mFontHeight, font.mManagedFontID, true, color, fmt.get(), rftl::make_format_args( args... ) );
-		return retVal;
-	};
+	RF_DEV_DRAWTEXT_HELPERS( ppu, font, true );
 
 	static constexpr uint8_t kStartX = 4;
 	static constexpr uint8_t kStartY = 1;
 	uint8_t x = kStartX;
 	uint8_t y = kStartY;
 
-	drawText( x, y, math::Color3u8::kMagenta, "INPUTDEVICE" );
+	drawColorText( x, y, math::Color3u8::kMagenta, "INPUTDEVICE" );
 	y++;
 
 	// Helper for device drawing
-	auto const drawDevice = [&drawText, &x, &y]( WeakPtr<input::InputDevice const> const deviceHandle ) -> void
+	auto const drawDevice = [&drawColorText, &x, &y]( WeakPtr<input::InputDevice const> const deviceHandle ) -> void
 	{
 		if( deviceHandle == nullptr )
 		{
-			drawText( x, y, math::Color3u8::kRed, "NULL DEVICE" );
+			drawColorText( x, y, math::Color3u8::kRed, "NULL DEVICE" );
 			y++;
 			return;
 		}
 
 		input::InputDevice const& device = *deviceHandle;
-		drawText( x, y, math::Color3u8::kCyan, "ID: <{}>", device.mIdentifier );
+		drawColorText( x, y, math::Color3u8::kCyan, "ID: <{}>", device.mIdentifier );
 		y++;
 
 		// Raw input controllers are usually going to eat all the data out of
@@ -643,7 +619,7 @@ static void RenderInputDevice()
 		//  there would then be no way to re-enable it (unless it was something
 		//  like a temporary time-delayed disable)
 		RF_TODO_ANNOTATION( "Some mechanism to block the consumption of input buffers" );
-		drawText( x, y, math::Color3u8::kYellow, "REMINDER: Buffers usually get consumed" );
+		drawColorText( x, y, math::Color3u8::kYellow, "REMINDER: Buffers usually get consumed" );
 		y++;
 
 		{
@@ -668,7 +644,7 @@ static void RenderInputDevice()
 					{
 						logicStream << " " << iostream_cast( event.mCode ) << ( event.mNewState == input::DigitalPinState::Active ? '#' : '-' );
 					}
-					drawText( x, y, math::Color3u8::kWhite, "  lev: {}", logicStream.str() );
+					drawColorText( x, y, math::Color3u8::kWhite, "  lev: {}", logicStream.str() );
 					y++;
 				}
 
@@ -688,13 +664,13 @@ static void RenderInputDevice()
 					{
 						physStream << " " << iostream_cast( event.mCode ) << ( event.mNewState == input::DigitalPinState::Active ? '#' : '-' );
 					}
-					drawText( x, y, math::Color3u8::kWhite, "  pev: {}", physStream.str() );
+					drawColorText( x, y, math::Color3u8::kWhite, "  pev: {}", physStream.str() );
 					y++;
 				}
 			}
 			else
 			{
-				drawText( x, y, math::Color3u8::kYellow, "NO DIGITAL" );
+				drawColorText( x, y, math::Color3u8::kYellow, "NO DIGITAL" );
 				y++;
 			}
 
@@ -713,13 +689,13 @@ static void RenderInputDevice()
 
 					input::AnalogSignalValue const value = analog.GetCurrentSignalValue( index );
 
-					drawText( x, y, math::Color3u8::kWhite, "  {}: {}", name, value );
+					drawColorText( x, y, math::Color3u8::kWhite, "  {}: {}", name, value );
 					y++;
 				}
 			}
 			else
 			{
-				drawText( x, y, math::Color3u8::kYellow, "NO ANALOG" );
+				drawColorText( x, y, math::Color3u8::kYellow, "NO ANALOG" );
 				y++;
 			}
 
@@ -734,29 +710,29 @@ static void RenderInputDevice()
 					unicode::ConvertToUtf32(
 						textStream16 ) );
 
-				drawText( x, y, math::Color3u8::kWhite, "  txt: {}", textStream );
+				drawColorText( x, y, math::Color3u8::kWhite, "  txt: {}", textStream );
 				y++;
 			}
 			else
 			{
-				drawText( x, y, math::Color3u8::kYellow, "NO TEXT" );
+				drawColorText( x, y, math::Color3u8::kYellow, "NO TEXT" );
 				y++;
 			}
 		}
 	};
 
 	// Helper for raw controller drawing
-	auto const drawRawController = [&drawText, &x, &y]( WeakPtr<input::RawController const> const controllerHandle ) -> void
+	auto const drawRawController = [&drawColorText, &x, &y]( WeakPtr<input::RawController const> const controllerHandle ) -> void
 	{
 		if( controllerHandle == nullptr )
 		{
-			drawText( x, y, math::Color3u8::kRed, "NULL RAW CONTROLLER" );
+			drawColorText( x, y, math::Color3u8::kRed, "NULL RAW CONTROLLER" );
 			y++;
 			return;
 		}
 
 		input::RawController const& controller = *controllerHandle;
-		drawText( x, y, math::Color3u8::kCyan, "ID: <{}>", controller.mIdentifier );
+		drawColorText( x, y, math::Color3u8::kCyan, "ID: <{}>", controller.mIdentifier );
 		y++;
 
 		{
@@ -777,7 +753,7 @@ static void RenderInputDevice()
 					{
 						rawCommandStream << " " << iostream_safecast( command.mType );
 					}
-					drawText( x, y, math::Color3u8::kWhite, "  rcmd: {}", rawCommandStream.str() );
+					drawColorText( x, y, math::Color3u8::kWhite, "  rcmd: {}", rawCommandStream.str() );
 					y++;
 				}
 
@@ -807,7 +783,7 @@ static void RenderInputDevice()
 						{
 							rawSignalStream << " " << signal.mValue;
 						}
-						drawText( x, y, math::Color3u8::kWhite, "  {}: {}", index, rawSignalStream.str() );
+						drawColorText( x, y, math::Color3u8::kWhite, "  {}: {}", index, rawSignalStream.str() );
 						y++;
 					}
 				}
@@ -820,7 +796,7 @@ static void RenderInputDevice()
 						unicode::ConvertToUtf32(
 							textStream16 ) );
 
-					drawText( x, y, math::Color3u8::kWhite, "  txt: {}", textStream );
+					drawColorText( x, y, math::Color3u8::kWhite, "  txt: {}", textStream );
 					y++;
 				}
 			}
@@ -828,17 +804,17 @@ static void RenderInputDevice()
 	};
 
 	// Helper for game controller drawing
-	auto const drawGameController = [&drawText, &x, &y]( WeakPtr<input::GameController const> const controllerHandle ) -> void
+	auto const drawGameController = [&drawColorText, &x, &y]( WeakPtr<input::GameController const> const controllerHandle ) -> void
 	{
 		if( controllerHandle == nullptr )
 		{
-			drawText( x, y, math::Color3u8::kRed, "NULL GAME CONTROLLER" );
+			drawColorText( x, y, math::Color3u8::kRed, "NULL GAME CONTROLLER" );
 			y++;
 			return;
 		}
 
 		input::GameController const& controller = *controllerHandle;
-		drawText( x, y, math::Color3u8::kCyan, "ID: <{}>", controller.mIdentifier );
+		drawColorText( x, y, math::Color3u8::kCyan, "ID: <{}>", controller.mIdentifier );
 		y++;
 
 		{
@@ -859,7 +835,7 @@ static void RenderInputDevice()
 					{
 						gameCommandStream << " " << iostream_safecast( command.mType );
 					}
-					drawText( x, y, math::Color3u8::kWhite, "  gcmd: {}", gameCommandStream.str() );
+					drawColorText( x, y, math::Color3u8::kWhite, "  gcmd: {}", gameCommandStream.str() );
 					y++;
 				}
 
@@ -889,7 +865,7 @@ static void RenderInputDevice()
 						{
 							gameSignalStream << " " << signal.mValue;
 						}
-						drawText( x, y, math::Color3u8::kWhite, "  {}: {}", index, gameSignalStream.str() );
+						drawColorText( x, y, math::Color3u8::kWhite, "  {}: {}", index, gameSignalStream.str() );
 						y++;
 					}
 				}
@@ -909,17 +885,17 @@ static void RenderInputDevice()
 		controllerManager.DebugPeekGameControllers();
 	if( devices.empty() )
 	{
-		drawText( x, y, math::Color3u8::kYellow, "NO DEVICES STORED" );
+		drawColorText( x, y, math::Color3u8::kYellow, "NO DEVICES STORED" );
 		y++;
 	}
 	if( rawControllers.empty() )
 	{
-		drawText( x, y, math::Color3u8::kYellow, "NO RAW CONTROLLERS STORED" );
+		drawColorText( x, y, math::Color3u8::kYellow, "NO RAW CONTROLLERS STORED" );
 		y++;
 	}
 	if( gameControllers.empty() )
 	{
-		drawText( x, y, math::Color3u8::kYellow, "NO GAME CONTROLLERS STORED" );
+		drawColorText( x, y, math::Color3u8::kYellow, "NO GAME CONTROLLERS STORED" );
 		y++;
 	}
 
@@ -927,7 +903,7 @@ static void RenderInputDevice()
 	size_t const numChoices = devices.size() + rawControllers.size() + gameControllers.size();
 	if( numChoices == 0 )
 	{
-		drawText( x, y, math::Color3u8::kRed, "NO STORAGE CHOICES" );
+		drawColorText( x, y, math::Color3u8::kRed, "NO STORAGE CHOICES" );
 		y++;
 		return;
 	}
@@ -944,7 +920,7 @@ static void RenderInputDevice()
 		static constexpr char kUpperOffset = 'A' - 'a';
 		RF_ASSERT( sInputDeviceIndex < choices.size() );
 		choices.at( sInputDeviceIndex ) += kUpperOffset;
-		drawText( x, y, math::Color3u8::kGreen, "LIST [{}]  F3:Cycle  F6:Sever", choices );
+		drawColorText( x, y, math::Color3u8::kGreen, "LIST [{}]  F3:Cycle  F6:Sever", choices );
 		y++;
 	}
 
@@ -971,7 +947,7 @@ static void RenderInputDevice()
 	RF_DBGFAIL_MSG( "Bad math / logic" );
 
 #else
-	drawText( x, y, math::Color3u8::kRed, "DEBUG INTERFACE DISABLED" );
+	drawColorText( x, y, math::Color3u8::kRed, "DEBUG INTERFACE DISABLED" );
 	y++;
 #endif
 }

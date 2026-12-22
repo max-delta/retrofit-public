@@ -79,7 +79,7 @@
 		<ClCompile Include="company\CompanyManager.cpp" />
 		<ClCompile Include="cutscene\CinematicController.cpp" />
 		<ClCompile Include="dev\DeveloperHud.cpp" />
-		<ClCompile Include="dev\DevTestHelpers.cpp" />
+		<ClCompile Include="dev\DevDrawHelpers.cpp" />
 		<ClCompile Include="exfil\Exfiltrate.cpp" />
 		<ClCompile Include="scene\SceneLoader.cpp" />
 		<ClCompile Include="StartupConfig.cpp" />
@@ -238,7 +238,7 @@
 		<ClInclude Include="cutscene\project.h" />
 		<ClInclude Include="cutscene\stdafx.h" />
 		<ClInclude Include="dev\DeveloperHud.h" />
-		<ClInclude Include="dev\DevTestHelpers.h" />
+		<ClInclude Include="dev\DevDrawHelpers.h" />
 		<ClInclude Include="dev\project.h" />
 		<ClInclude Include="dev\stdafx.h" />
 		<ClInclude Include="exfil\Exfiltrate.h" />
