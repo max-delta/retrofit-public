@@ -272,13 +272,19 @@ inline bool SegmentedIdentifier<ElementT>::IsDescendantOf( SegmentedIdentifier c
 template<typename ElementT>
 inline bool SegmentedIdentifier<ElementT>::IsImmediateDescendantOf( SegmentedIdentifier const& immediateParent ) const
 {
+	// Must be descendant, but only by 1 level
+	bool const isOnlyOneDeeper = NumElements() == immediateParent.NumElements() + 1;
+	if( isOnlyOneDeeper == false )
+	{
+		return false;
+	}
+
 	if( IsDescendantOf( immediateParent ) == false )
 	{
 		return false;
 	}
 
-	// Descendant, but only by 1 level
-	return NumElements() + 1 == immediateParent.NumElements();
+	return true;
 }
 
 
