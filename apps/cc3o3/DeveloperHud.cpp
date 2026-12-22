@@ -51,7 +51,7 @@ static size_t sInputDeviceIndex = 0;
 ///////////////////////////////////////////////////////////////////////////////
 namespace mode {
 
-void ProcessRollback( RF::input::GameCommand const& command )
+static void ProcessRollback( RF::input::GameCommand const& command )
 {
 	switch( command.mType )
 	{
@@ -86,7 +86,7 @@ void ProcessRollback( RF::input::GameCommand const& command )
 
 
 
-void RenderRollback()
+static void RenderRollback()
 {
 	using namespace rftl::chrono;
 	using rollback::RollbackManager;
@@ -353,7 +353,7 @@ void RenderRollback()
 
 
 
-void ProcessUIAssess( RF::input::GameCommand const& command )
+static void ProcessUIAssess( RF::input::GameCommand const& command )
 {
 	switch( command.mType )
 	{
@@ -390,7 +390,7 @@ void ProcessUIAssess( RF::input::GameCommand const& command )
 
 
 
-void RenderUIAssess()
+static void RenderUIAssess()
 {
 	gfx::ppu::PPUController& ppu = *app::gGraphics;
 
@@ -428,7 +428,7 @@ void RenderUIAssess()
 
 
 
-void ProcessReload( RF::input::GameCommand const& command )
+static void ProcessReload( RF::input::GameCommand const& command )
 {
 	switch( command.mType )
 	{
@@ -462,7 +462,7 @@ void ProcessReload( RF::input::GameCommand const& command )
 
 
 
-void RenderReload()
+static void RenderReload()
 {
 	gfx::ppu::PPUController& ppu = *app::gGraphics;
 
@@ -493,7 +493,7 @@ void RenderReload()
 
 
 
-void ProcessPerf( RF::input::GameCommand const& command )
+static void ProcessPerf( RF::input::GameCommand const& command )
 {
 	switch( command.mType )
 	{
@@ -525,7 +525,7 @@ void ProcessPerf( RF::input::GameCommand const& command )
 
 
 
-void ProcessInputDevice( RF::input::GameCommand const& command )
+static void ProcessInputDevice( RF::input::GameCommand const& command )
 {
 	switch( command.mType )
 	{
@@ -558,7 +558,7 @@ void ProcessInputDevice( RF::input::GameCommand const& command )
 
 
 
-void RenderPerf()
+static void RenderPerf()
 {
 	gfx::ppu::PPUController& ppu = *app::gGraphics;
 
@@ -594,7 +594,7 @@ void RenderPerf()
 
 
 
-void RenderInputDevice()
+static void RenderInputDevice()
 {
 	gfx::ppu::PPUController& ppu = *app::gGraphics;
 

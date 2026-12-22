@@ -31,6 +31,7 @@
 #define RF_NO_SHARED_EXPORTS
 
 #define RF_NO_INLINE
+#define RF_ASSIGN_TO_SECTION(...)
 
 #define RF_DLLMAIN(...)
 #define RF_EMPTY_DLLMAIN(...)
