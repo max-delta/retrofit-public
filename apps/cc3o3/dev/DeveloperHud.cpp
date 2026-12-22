@@ -1,7 +1,7 @@
 #include "stdafx.h"
 #include "DeveloperHud.h"
 
-#include "cc3o3.h"
+#include "cc3o3/cc3o3.h"
 #include "cc3o3/Common.h"
 #include "cc3o3/appstates/InitialLoading.h"
 #include "cc3o3/input/HardcodedSetup.h"

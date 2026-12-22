@@ -33,7 +33,6 @@
 		<ClCompile Include="appstates\InputHelpers.cpp">
 			<Filter>appstates</Filter>
 		</ClCompile>
-		<ClCompile Include="DeveloperHud.cpp" />
 		<ClCompile Include="appstates\devtest\DevTestRollback.cpp">
 			<Filter>appstates\devtest</Filter>
 		</ClCompile>
@@ -338,6 +337,9 @@
 		<ClCompile Include="appstates\devtest\DevTestFileExplorer.cpp">
 			<Filter>appstates\devtest</Filter>
 		</ClCompile>
+		<ClCompile Include="dev\DeveloperHud.cpp">
+			<Filter>dev</Filter>
+		</ClCompile>
 	</ItemGroup>
 	<ItemGroup>
 		<ClInclude Include="project.h" />
@@ -435,7 +437,6 @@
 		<ClInclude Include="appstates\InputHelpers.h">
 			<Filter>appstates</Filter>
 		</ClInclude>
-		<ClInclude Include="DeveloperHud.h" />
 		<ClInclude Include="time\stdafx.h">
 			<Filter>time</Filter>
 		</ClInclude>
@@ -938,6 +939,15 @@
 		<ClInclude Include="appstates\devtest\DevTestFileExplorer.h">
 			<Filter>appstates\devtest</Filter>
 		</ClInclude>
+		<ClInclude Include="dev\DeveloperHud.h">
+			<Filter>dev</Filter>
+		</ClInclude>
+		<ClInclude Include="dev\project.h">
+			<Filter>dev</Filter>
+		</ClInclude>
+		<ClInclude Include="dev\stdafx.h">
+			<Filter>dev</Filter>
+		</ClInclude>
 	</ItemGroup>
 	<ItemGroup>
 		<Filter Include="appstates">
@@ -1029,6 +1039,9 @@
 		</Filter>
 		<Filter Include="scene">
 			<UniqueIdentifier>{299cb941-89f3-48a9-b0cb-7f69c5589fa2}</UniqueIdentifier>
+		</Filter>
+		<Filter Include="dev">
+			<UniqueIdentifier>{59533872-1286-46da-9de7-3e5bf3035484}</UniqueIdentifier>
 		</Filter>
 	</ItemGroup>
 	<ItemGroup>

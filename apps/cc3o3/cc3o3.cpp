@@ -12,11 +12,11 @@
 #include "cc3o3/appstates/devtest/DevTestLobby.h"
 #include "cc3o3/appstates/devtest/DevTestRollback.h"
 #include "cc3o3/appstates/AppStateRoute.h"
+#include "cc3o3/dev/DeveloperHud.h"
 #include "cc3o3/input/InputFwd.h"
 #include "cc3o3/input/HardcodedSetup.h"
 #include "cc3o3/sync/Session.h"
 #include "cc3o3/time/TimeFwd.h"
-#include "cc3o3/DeveloperHud.h"
 #include "cc3o3/Common.h"
 
 #include "AppCommon_GraphicalClient/Common.h"

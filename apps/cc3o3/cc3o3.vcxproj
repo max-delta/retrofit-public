@@ -78,10 +78,10 @@
 		<ClCompile Include="CommonPaths.cpp" />
 		<ClCompile Include="company\CompanyManager.cpp" />
 		<ClCompile Include="cutscene\CinematicController.cpp" />
+		<ClCompile Include="dev\DeveloperHud.cpp" />
 		<ClCompile Include="exfil\Exfiltrate.cpp" />
 		<ClCompile Include="scene\SceneLoader.cpp" />
 		<ClCompile Include="StartupConfig.cpp" />
-		<ClCompile Include="DeveloperHud.cpp" />
 		<ClCompile Include="elements\ElementDatabase.cpp" />
 		<ClCompile Include="elements\ElementDesc.cpp" />
 		<ClCompile Include="elements\IdentifierUtils.cpp" />
@@ -236,6 +236,9 @@
 		<ClInclude Include="cutscene\CutsceneFwd.h" />
 		<ClInclude Include="cutscene\project.h" />
 		<ClInclude Include="cutscene\stdafx.h" />
+		<ClInclude Include="dev\DeveloperHud.h" />
+		<ClInclude Include="dev\project.h" />
+		<ClInclude Include="dev\stdafx.h" />
 		<ClInclude Include="exfil\Exfiltrate.h" />
 		<ClInclude Include="exfil\project.h" />
 		<ClInclude Include="exfil\stdafx.h" />
@@ -244,7 +247,6 @@
 		<ClInclude Include="scene\SceneLoader.h" />
 		<ClInclude Include="scene\stdafx.h" />
 		<ClInclude Include="StartupConfig.h" />
-		<ClInclude Include="DeveloperHud.h" />
 		<ClInclude Include="elements\ElementDatabase.h" />
 		<ClInclude Include="elements\ElementDesc.h" />
 		<ClInclude Include="elements\ElementFwd.h" />
