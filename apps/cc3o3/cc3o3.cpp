@@ -687,7 +687,7 @@ void DebugInstantReplay( size_t numFrames )
 	if( rollMan.GetHeadClock() <= sInstantReplayEndTime )
 	{
 		// Currently in a replay
-		RFLOG_WARNING( nullptr, RFCAT_CC3O3, "Instant replay request ignored" );
+		RFLOG_WARNING( nullptr, RFCAT_CC3O3, "Instant replay request ignored, already in a replay" );
 		return;
 	}
 
