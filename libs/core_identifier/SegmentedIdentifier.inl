@@ -157,11 +157,11 @@ inline SegmentedIdentifier<ElementT> SegmentedIdentifier<ElementT>::GetAsBranchO
 	// Descendant, trim off parent
 	SegmentedIdentifier retVal;
 	size_t const parentNumElements = parent.NumElements();
-	size_t const numElements = m_ElementList.size();
+	size_t const numElements = mElementList.size();
 	RF_ASSERT( parentNumElements < numElements );
 	for( size_t i = parentNumElements; i < numElements; i++ )
 	{
-		retVal.Append( m_ElementList[i] );
+		retVal.Append( mElementList[i] );
 	}
 	isBranch = true;
 	return retVal;
@@ -172,7 +172,7 @@ inline SegmentedIdentifier<ElementT> SegmentedIdentifier<ElementT>::GetAsBranchO
 template<typename ElementT>
 inline SegmentedIdentifier<ElementT>& SegmentedIdentifier<ElementT>::GoUp()
 {
-	m_ElementList.pop_back();
+	mElementList.pop_back();
 	return *this;
 }
 
@@ -226,7 +226,7 @@ inline SegmentedIdentifier<ElementT>& SegmentedIdentifier<ElementT>::Append( Ide
 template<typename ElementT>
 inline void SegmentedIdentifier<ElementT>::clear()
 {
-	m_ElementList.clear();
+	mElementList.clear();
 }
 
 
@@ -256,7 +256,7 @@ inline bool SegmentedIdentifier<ElementT>::IsDescendantOf( SegmentedIdentifier c
 
 	for( size_t i = 0; i < parentNumNodes; i++ )
 	{
-		if( m_ElementList[i] != closerToRoot.m_ElementList[i] )
+		if( mElementList[i] != closerToRoot.mElementList[i] )
 		{
 			// Diverges too early
 			return false;
@@ -286,7 +286,7 @@ inline bool SegmentedIdentifier<ElementT>::IsImmediateDescendantOf( SegmentedIde
 template<typename ElementT>
 inline bool SegmentedIdentifier<ElementT>::Empty() const
 {
-	return m_ElementList.empty();
+	return mElementList.empty();
 }
 
 
@@ -294,7 +294,7 @@ inline bool SegmentedIdentifier<ElementT>::Empty() const
 template<typename ElementT>
 inline size_t SegmentedIdentifier<ElementT>::NumElements() const
 {
-	return m_ElementList.size();
+	return mElementList.size();
 }
 
 
@@ -302,7 +302,7 @@ inline size_t SegmentedIdentifier<ElementT>::NumElements() const
 template<typename ElementT>
 inline typename SegmentedIdentifier<ElementT>::Element const& SegmentedIdentifier<ElementT>::GetElement( size_t index ) const
 {
-	return m_ElementList[index];
+	return mElementList[index];
 }
 
 
@@ -310,7 +310,7 @@ inline typename SegmentedIdentifier<ElementT>::Element const& SegmentedIdentifie
 template<typename ElementT>
 inline typename SegmentedIdentifier<ElementT>::Element const& SegmentedIdentifier<ElementT>::GetLastElement() const
 {
-	return m_ElementList.back();
+	return mElementList.back();
 }
 
 
@@ -318,7 +318,7 @@ inline typename SegmentedIdentifier<ElementT>::Element const& SegmentedIdentifie
 template<typename ElementT>
 inline typename SegmentedIdentifier<ElementT>::const_iterator SegmentedIdentifier<ElementT>::begin() const
 {
-	return m_ElementList.cbegin();
+	return mElementList.cbegin();
 }
 
 
@@ -326,7 +326,7 @@ inline typename SegmentedIdentifier<ElementT>::const_iterator SegmentedIdentifie
 template<typename ElementT>
 inline typename SegmentedIdentifier<ElementT>::const_iterator SegmentedIdentifier<ElementT>::end() const
 {
-	return m_ElementList.cend();
+	return mElementList.cend();
 }
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -343,9 +343,9 @@ inline SegmentedIdentifier<ElementT>& SegmentedIdentifier<ElementT>::AppendUnrol
 template<typename ElementT>
 inline SegmentedIdentifier<ElementT>& SegmentedIdentifier<ElementT>::AppendUnroll( SegmentedIdentifier const& identifier )
 {
-	for( Element const& element : identifier.m_ElementList )
+	for( Element const& element : identifier.mElementList )
 	{
-		m_ElementList.emplace_back( element );
+		mElementList.emplace_back( element );
 	}
 	return *this;
 }
@@ -355,7 +355,7 @@ inline SegmentedIdentifier<ElementT>& SegmentedIdentifier<ElementT>::AppendUnrol
 template<typename ElementT>
 inline SegmentedIdentifier<ElementT>& SegmentedIdentifier<ElementT>::AppendUnroll( Element const& element )
 {
-	m_ElementList.emplace_back( element );
+	mElementList.emplace_back( element );
 	return *this;
 }
 
@@ -364,7 +364,7 @@ inline SegmentedIdentifier<ElementT>& SegmentedIdentifier<ElementT>::AppendUnrol
 template<typename ElementT>
 inline SegmentedIdentifier<ElementT>& SegmentedIdentifier<ElementT>::AppendUnroll( Element&& element )
 {
-	m_ElementList.emplace_back( rftl::move( element ) );
+	mElementList.emplace_back( rftl::move( element ) );
 	return *this;
 }
 
@@ -375,7 +375,7 @@ template<typename ConvertibleT>
 	requires rftl::constructible_from<ElementT, ConvertibleT>
 inline SegmentedIdentifier<ElementT>& SegmentedIdentifier<ElementT>::AppendUnroll( ConvertibleT convertible )
 {
-	m_ElementList.emplace_back( rftl::move( convertible ) );
+	mElementList.emplace_back( rftl::move( convertible ) );
 	return *this;
 }
 

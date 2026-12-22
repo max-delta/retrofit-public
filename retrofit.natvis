@@ -47,6 +47,25 @@
 
 
 	<!--
+		Identifiers
+	-->
+
+	<Type Name = "RF::id::SegmentedIdentifier&lt;*&gt;">
+		<!-- Syntax is: 'ptr,[sz]na' to get array without address display -->
+		<!-- NOTE: Since these are using functions, they require an expansion -->
+		<!--  confirmation from the user in the debugger -->
+		<DisplayString>
+			{mElementList} Expanded:{mElementList.data(),[mElementList.size()]na}
+		</DisplayString>
+		<Expand>
+			<ExpandedItem>
+				mElementList
+			</ExpandedItem>
+		</Expand>
+	</Type>
+
+
+	<!--
 		Math types
 	-->
 
@@ -133,5 +152,5 @@
 		</DisplayString>
 	</Type>
 
-	
+
 </AutoVisualizer>

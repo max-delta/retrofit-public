@@ -801,7 +801,7 @@ VFSMount VFS::ProcessMountRule( MountPriority priority, rftl::string const& type
 
 		if( badPathElement )
 		{
-			retVal.mVirtualPath.m_ElementList.clear();
+			retVal.mVirtualPath.clear();
 			retVal.mType = VFSMount::Type::Invalid;
 			retVal.mPermissions = VFSMount::Permissions::Invalid;
 			return retVal;
@@ -848,8 +848,8 @@ VFSMount VFS::ProcessMountRule( MountPriority priority, rftl::string const& type
 
 		if( badPathElement )
 		{
-			retVal.mVirtualPath.m_ElementList.clear();
-			retVal.mRealMount.m_ElementList.clear();
+			retVal.mVirtualPath.clear();
+			retVal.mRealMount.clear();
 			retVal.mType = VFSMount::Type::Invalid;
 			retVal.mPermissions = VFSMount::Permissions::Invalid;
 			return retVal;

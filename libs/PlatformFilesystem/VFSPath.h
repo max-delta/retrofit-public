@@ -14,11 +14,6 @@ namespace RF::file {
 class VFSPath : public id::SegmentedIdentifier<rftl::string>
 {
 	//
-	// Friends
-private:
-	friend class VFS;
-
-	//
 	// Public methods
 public:
 	PLATFORMFILESYSTEM_API VFSPath();

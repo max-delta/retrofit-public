@@ -85,7 +85,7 @@ protected:
 	//
 	// Protected data
 protected:
-	ElementList m_ElementList;
+	ElementList mElementList;
 };
 
 ///////////////////////////////////////////////////////////////////////////////
