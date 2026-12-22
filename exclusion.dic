@@ -16,6 +16,7 @@ deserialize
 deserialized
 deserializer
 deserializing
+diag
 fastfail
 fpack
 framepack
@@ -25,6 +26,7 @@ functor
 inspectable
 Intellisense
 kinda
+laggy
 misc
 naive
 tilemap
@@ -47,3 +49,4 @@ serializer
 shaders
 unescaped
 upcast
+vars
