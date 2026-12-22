@@ -2,11 +2,12 @@
 #include "DevTestRollback.h"
 
 #include "cc3o3/Common.h"
-#include "cc3o3/ui/UIFwd.h"
-#include "cc3o3/time/TimeFwd.h"
-#include "cc3o3/state/StateFwd.h"
-#include "cc3o3/input/HardcodedSetup.h"
 #include "cc3o3/appstates/InputHelpers.h"
+#include "cc3o3/dev/DevTestHelpers.h"
+#include "cc3o3/input/HardcodedSetup.h"
+#include "cc3o3/state/StateFwd.h"
+#include "cc3o3/time/TimeFwd.h"
+#include "cc3o3/ui/UIFwd.h"
 
 #include "AppCommon_GraphicalClient/Common.h"
 
@@ -94,7 +95,7 @@ void DevTestRollback::OnEnter( AppStateChangeContext& context )
 	rollback::RollbackManager& rollMan = *gRollbackManager;
 	gfx::ppu::PPUController& ppu = *app::gGraphics;
 
-	ppu.DebugSetBackgroundColor( math::Color3u8::kBlue );
+	ppu.DebugSetBackgroundColor( developer::kDevTestBackgroundColor );
 
 	rollback::Window& window = rollMan.GetMutableSharedDomain().GetMutableWindow();
 	internalState.Bind( window, state::VariableIdentifier( "DevTest", "Rollback" ) );

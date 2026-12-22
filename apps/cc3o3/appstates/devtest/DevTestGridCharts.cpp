@@ -4,6 +4,7 @@
 #include "cc3o3/Common.h"
 #include "cc3o3/appstates/InputHelpers.h"
 #include "cc3o3/char/GridSizeMask.h"
+#include "cc3o3/dev/DevTestHelpers.h"
 #include "cc3o3/ui/UIFwd.h"
 
 #include "AppCommon_GraphicalClient/Common.h"
@@ -41,7 +42,7 @@ void DevTestGridCharts::OnEnter( AppStateChangeContext& context )
 	//InternalState& internalState = *mInternalState;
 	gfx::ppu::PPUController& ppu = *app::gGraphics;
 
-	ppu.DebugSetBackgroundColor( math::Color3u8::kBlue );
+	ppu.DebugSetBackgroundColor( developer::kDevTestBackgroundColor );
 }
 
 

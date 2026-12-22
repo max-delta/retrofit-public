@@ -7,6 +7,7 @@
 #include "cc3o3/casting/CastingEngine.h"
 #include "cc3o3/combat/CombatEngine.h"
 #include "cc3o3/combat/CombatInstance.h"
+#include "cc3o3/dev/DevTestHelpers.h"
 #include "cc3o3/elements/ElementDatabase.h"
 #include "cc3o3/elements/IdentifierUtils.h"
 #include "cc3o3/ui/LocalizationHelpers.h"
@@ -47,7 +48,7 @@ void DevTestElementLab::OnEnter( AppStateChangeContext& context )
 	//InternalState& internalState = *mInternalState;
 	gfx::ppu::PPUController& ppu = *app::gGraphics;
 
-	ppu.DebugSetBackgroundColor( math::Color3u8::kBlue );
+	ppu.DebugSetBackgroundColor( developer::kDevTestBackgroundColor );
 }
 
 

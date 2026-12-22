@@ -7,6 +7,7 @@
 #include "cc3o3/combat/Attack.h"
 #include "cc3o3/combat/Cast.h"
 #include "cc3o3/combat/CombatInstance.h"
+#include "cc3o3/dev/DevTestHelpers.h"
 #include "cc3o3/elements/IdentifierUtils.h"
 
 #include "AppCommon_GraphicalClient/Common.h"
@@ -49,7 +50,7 @@ void DevTestCombatCharts::OnEnter( AppStateChangeContext& context )
 	//InternalState& internalState = *mInternalState;
 	gfx::ppu::PPUController& ppu = *app::gGraphics;
 
-	ppu.DebugSetBackgroundColor( math::Color3u8::kBlue );
+	ppu.DebugSetBackgroundColor( developer::kDevTestBackgroundColor );
 }
 
 

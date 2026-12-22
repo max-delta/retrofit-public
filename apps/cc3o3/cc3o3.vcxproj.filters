@@ -340,6 +340,9 @@
 		<ClCompile Include="dev\DeveloperHud.cpp">
 			<Filter>dev</Filter>
 		</ClCompile>
+		<ClCompile Include="dev\DevTestHelpers.cpp">
+			<Filter>dev</Filter>
+		</ClCompile>
 	</ItemGroup>
 	<ItemGroup>
 		<ClInclude Include="project.h" />
@@ -946,6 +949,9 @@
 			<Filter>dev</Filter>
 		</ClInclude>
 		<ClInclude Include="dev\stdafx.h">
+			<Filter>dev</Filter>
+		</ClInclude>
+		<ClInclude Include="dev\DevTestHelpers.h">
 			<Filter>dev</Filter>
 		</ClInclude>
 	</ItemGroup>

@@ -3,6 +3,7 @@
 
 #include "cc3o3/cc3o3.h" // HACK: Time reset
 #include "cc3o3/appstates/InputHelpers.h"
+#include "cc3o3/dev/DevTestHelpers.h"
 #include "cc3o3/input/HardcodedSetup.h"
 #include "cc3o3/state/StateFwd.h"
 #include "cc3o3/sync/Session.h"
@@ -89,7 +90,7 @@ void DevTestLobby::OnEnter( AppStateChangeContext& context )
 	InternalState& internalState = *mInternalState;
 	gfx::ppu::PPUController& ppu = *app::gGraphics;
 
-	ppu.DebugSetBackgroundColor( math::Color3u8::kBlue );
+	ppu.DebugSetBackgroundColor( developer::kDevTestBackgroundColor );
 
 	input::HardcodedPlayerSetup( input::player::P1 );
 	input::HardcodedPlayerSetup( input::player::P2 );
