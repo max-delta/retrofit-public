@@ -60,6 +60,11 @@ public:
 		return *this;
 	}
 
+	bool operator==( view_type const& rhs ) const
+	{
+		return view() == rhs;
+	}
+
 	operator view_type() const
 	{
 		return view();
