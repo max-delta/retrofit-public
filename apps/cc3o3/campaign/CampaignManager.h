@@ -92,6 +92,7 @@ private:
 	rftl::string mLastOverworldTransition;
 	rftl::string mLastSiteTransition;
 	rftl::string mLastEncounterTransition;
+	rftl::string mLastCutsceneTransition;
 };
 
 ///////////////////////////////////////////////////////////////////////////////

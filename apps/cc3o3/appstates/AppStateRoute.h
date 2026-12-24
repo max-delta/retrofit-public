@@ -26,6 +26,7 @@ AppStateID GetStateAfterExitingDevTest();
 rftl::string GetFallbackOverworldIdentifier();
 rftl::string GetFallbackSiteIdentifier();
 rftl::string GetFallbackEncounterIdentifier();
+rftl::string GetFallbackCutsceneIdentifier();
 
 ///////////////////////////////////////////////////////////////////////////////
 }

@@ -41,6 +41,7 @@ static Mode sMode = Mode::Invalid;
 static rftl::string sOverworld = "island1";
 static rftl::string sSite = "temp";
 static rftl::string sEncounter = "temp";
+static rftl::string sCutscene = "mock";
 
 }
 ///////////////////////////////////////////////////////////////////////////////
@@ -188,6 +189,13 @@ rftl::string GetFallbackSiteIdentifier()
 rftl::string GetFallbackEncounterIdentifier()
 {
 	return fasttrack::sEncounter;
+}
+
+
+
+rftl::string GetFallbackCutsceneIdentifier()
+{
+	return fasttrack::sCutscene;
 }
 
 ///////////////////////////////////////////////////////////////////////////////

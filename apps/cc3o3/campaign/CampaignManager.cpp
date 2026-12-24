@@ -122,6 +122,7 @@ CampaignManager::CampaignManager()
 	mLastOverworldTransition = appstate::GetFallbackOverworldIdentifier();
 	mLastSiteTransition = appstate::GetFallbackSiteIdentifier();
 	mLastEncounterTransition = appstate::GetFallbackEncounterIdentifier();
+	mLastCutsceneTransition = appstate::GetFallbackCutsceneIdentifier();
 }
 
 
@@ -588,8 +589,8 @@ void CampaignManager::HardcodedCutsceneSetup( cutscene::CinematicController& cin
 	bool const scenes = cinematic.SetSceneData( paths::UIScenes() );
 	RF_ASSERT( scenes );
 
-	file::VFSPath const testFilePath = paths::Dialogues().GetChild( "mock.dlg" );
-	bool const loaded = cinematic.LoadDialogueSequence( testFilePath );
+	file::VFSPath const dialoguePath = paths::Dialogues().GetChild( rftl::string( mLastCutsceneTransition ) + ".dlg" );
+	bool const loaded = cinematic.LoadDialogueSequence( dialoguePath );
 	RF_ASSERT( loaded );
 }
 
