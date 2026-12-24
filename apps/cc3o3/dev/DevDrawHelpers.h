@@ -45,15 +45,15 @@ inline bool drawText(
 };
 
 #define RF_DEV_DRAWTEXT_HELPERS( PPU, FONT, BORDER ) \
-	auto const drawVaColorText = [&PPU, &FONT]<typename... TArgs>( uint8_t x, uint8_t y, math::Color3u8 const& color, rftl::format_string<TArgs...> fmt, TArgs... args ) -> bool \
+	[[maybe_unused]] auto const drawVaColorText = [&PPU, &FONT]<typename... TArgs>( uint8_t x, uint8_t y, math::Color3u8 const& color, rftl::format_string<TArgs...> fmt, TArgs... args ) -> bool \
 	{ \
 		return ::RF::cc::developer::drawVaColorText( PPU, FONT, x, y, BORDER, color, fmt, args... ); \
 	}; \
-	auto const drawColorText = [&PPU, &FONT]<typename... TArgs>( uint8_t x, uint8_t y, math::Color3u8 const& color, rftl::format_string<TArgs...> fmt, TArgs... args ) -> bool \
+	[[maybe_unused]] auto const drawColorText = [&PPU, &FONT]<typename... TArgs>( uint8_t x, uint8_t y, math::Color3u8 const& color, rftl::format_string<TArgs...> fmt, TArgs... args ) -> bool \
 	{ \
 		return ::RF::cc::developer::drawColorText( PPU, FONT, x, y, BORDER, color, fmt, args... ); \
 	}; \
-	auto const drawText = [&PPU, &FONT]<typename... TArgs>( uint8_t x, uint8_t y, rftl::format_string<TArgs...> fmt, TArgs... args ) -> bool \
+	[[maybe_unused]] auto const drawText = [&PPU, &FONT]<typename... TArgs>( uint8_t x, uint8_t y, rftl::format_string<TArgs...> fmt, TArgs... args ) -> bool \
 	{ \
 		return ::RF::cc::developer::drawText( PPU, FONT, x, y, BORDER, fmt, args... ); \
 	};

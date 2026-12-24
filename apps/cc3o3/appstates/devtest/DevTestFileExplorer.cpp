@@ -177,8 +177,6 @@ void DevTestFileExplorer::OnTick( AppStateTickContext& context )
 	rftl::vector<ui::FocusEventType> const focusEvents = InputHelpers::GetMainMenuInputToProcess();
 	for( ui::FocusEventType const& focusEvent : focusEvents )
 	{
-		static constexpr size_t kMaxCursorPos = 1;
-
 		switch( focusEvent )
 		{
 			case ui::focusevent::Command_NavigateToNextGroup:

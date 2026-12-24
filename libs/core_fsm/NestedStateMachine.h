@@ -11,7 +11,7 @@ namespace RF::fsm {
 
 template<
 	typename TStateMachine = FiniteStateMachine<>,
-	typename TAlloc = rftl::allocator<typename TStateMachine>>
+	typename TAlloc = rftl::allocator<TStateMachine>>
 class NestedStateMachine
 {
 public:
