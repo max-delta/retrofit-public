@@ -5,6 +5,7 @@
 #include "cc3o3/appstates/InputHelpers.h"
 #include "cc3o3/char/GridSizeMask.h"
 #include "cc3o3/dev/DevDrawHelpers.h"
+#include "cc3o3/dev/DevTestHelpers.h"
 #include "cc3o3/ui/UIFwd.h"
 
 #include "AppCommon_GraphicalClient/Common.h"
@@ -126,6 +127,11 @@ void DevTestGridCharts::OnTick( AppStateTickContext& context )
 				default:
 					break;
 			}
+		}
+
+		if( focusEvent == ui::focusevent::Command_CancelCurrentFocus )
+		{
+			developer::LeaveDevTest( context );
 		}
 	}
 

@@ -8,6 +8,7 @@
 #include "cc3o3/combat/CombatEngine.h"
 #include "cc3o3/combat/CombatInstance.h"
 #include "cc3o3/dev/DevDrawHelpers.h"
+#include "cc3o3/dev/DevTestHelpers.h"
 #include "cc3o3/elements/ElementDatabase.h"
 #include "cc3o3/elements/IdentifierUtils.h"
 #include "cc3o3/ui/LocalizationHelpers.h"
@@ -144,6 +145,11 @@ void DevTestElementLab::OnTick( AppStateTickContext& context )
 				default:
 					break;
 			}
+		}
+
+		if( focusEvent == ui::focusevent::Command_CancelCurrentFocus )
+		{
+			developer::LeaveDevTest( context );
 		}
 	}
 

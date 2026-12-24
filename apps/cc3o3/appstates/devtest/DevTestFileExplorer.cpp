@@ -4,6 +4,7 @@
 #include "cc3o3/Common.h"
 #include "cc3o3/appstates/InputHelpers.h"
 #include "cc3o3/dev/DevDrawHelpers.h"
+#include "cc3o3/dev/DevTestHelpers.h"
 #include "cc3o3/ui/UIFwd.h"
 
 #include "AppCommon_GraphicalClient/Common.h"
@@ -193,6 +194,9 @@ void DevTestFileExplorer::OnTick( AppStateTickContext& context )
 				break;
 			case ui::focusevent::Command_ActivateCurrentFocus:
 				shouldExecuteEntry = true;
+				break;
+			case ui::focusevent::Command_CancelCurrentFocus:
+				developer::LeaveDevTest( context );
 				break;
 			default:
 				break;

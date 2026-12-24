@@ -13,9 +13,15 @@ namespace RF::cc::appstate {
 AppStateID GetBootState();
 AppStateID GetStateAfterBoot();
 
+// Normal flow after initial load is to progress to the title screen
 AppStateID GetStateAfterInitialLoad();
 AppStateID GetFirstTitleScreenState();
+
+// Campaign manager will have a say in this, as it's tied to the save file and
+//  the logic of the campaign
 AppStateID GetFirstGameplayState();
+
+AppStateID GetStateAfterExitingDevTest();
 
 rftl::string GetFallbackOverworldIdentifier();
 rftl::string GetFallbackSiteIdentifier();

@@ -161,6 +161,16 @@ AppStateID GetFirstGameplayState()
 
 
 
+AppStateID GetStateAfterExitingDevTest()
+{
+	// Route to options, which is currently where you can normally enter the
+	//  dev tests from
+	fasttrack::sMode = fasttrack::Mode::TitleScreenOptions;
+	return GetStateAfterInitialLoad();
+}
+
+
+
 rftl::string GetFallbackOverworldIdentifier()
 {
 	return fasttrack::sOverworld;

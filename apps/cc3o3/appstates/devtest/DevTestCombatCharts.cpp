@@ -8,6 +8,7 @@
 #include "cc3o3/combat/Cast.h"
 #include "cc3o3/combat/CombatInstance.h"
 #include "cc3o3/dev/DevDrawHelpers.h"
+#include "cc3o3/dev/DevTestHelpers.h"
 #include "cc3o3/elements/IdentifierUtils.h"
 
 #include "AppCommon_GraphicalClient/Common.h"
@@ -152,6 +153,11 @@ void DevTestCombatCharts::OnTick( AppStateTickContext& context )
 				default:
 					break;
 			}
+		}
+
+		if( focusEvent == ui::focusevent::Command_CancelCurrentFocus )
+		{
+			developer::LeaveDevTest( context );
 		}
 	}
 
