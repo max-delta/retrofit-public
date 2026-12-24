@@ -82,21 +82,6 @@ void TitleScreen_Options::InternalState::GenerateOptions()
 	};
 
 	{
-		Option option = makeDevHop( "devhop_lobby", "DevHop -> Lobby", id::DevTestLobby );
-		option.mDesc.mAction->mEnabledByDefault = true;
-		addDefaultOption( rftl::move( option ) );
-	}
-	{
-		Option option = makeDevHop( "devhop_rollback", "DevHop -> Rollback (LEGACY)", id::DevTestRollback );
-		option.mDesc.mAction->mEnabledByDefault = true;
-		addDefaultOption( rftl::move( option ) );
-	}
-	{
-		Option option = makeDevHop( "devhop_comcharts", "DevHop -> Combat charts", id::DevTestCombatCharts );
-		option.mDesc.mAction->mEnabledByDefault = true;
-		addDefaultOption( rftl::move( option ) );
-	}
-	{
 		Option option = makeDevHop( "devhop_fileexp", "DevHop -> File explorer", id::DevTestFileExplorer );
 		option.mDesc.mAction->mEnabledByDefault = true;
 		addDefaultOption( rftl::move( option ) );
@@ -107,7 +92,22 @@ void TitleScreen_Options::InternalState::GenerateOptions()
 		addDefaultOption( rftl::move( option ) );
 	}
 	{
+		Option option = makeDevHop( "devhop_comcharts", "DevHop -> Combat charts", id::DevTestCombatCharts );
+		option.mDesc.mAction->mEnabledByDefault = true;
+		addDefaultOption( rftl::move( option ) );
+	}
+	{
 		Option option = makeDevHop( "devhop_gridcharts", "DevHop -> Grid charts", id::DevTestGridCharts );
+		option.mDesc.mAction->mEnabledByDefault = true;
+		addDefaultOption( rftl::move( option ) );
+	}
+	{
+		Option option = makeDevHop( "devhop_lobby", "DevHop -> Lobby", id::DevTestLobby );
+		option.mDesc.mAction->mEnabledByDefault = true;
+		addDefaultOption( rftl::move( option ) );
+	}
+	{
+		Option option = makeDevHop( "devhop_rollback", "DevHop -> Rollback (LEGACY)", id::DevTestRollback );
 		option.mDesc.mAction->mEnabledByDefault = true;
 		addDefaultOption( rftl::move( option ) );
 	}
