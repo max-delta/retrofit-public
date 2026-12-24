@@ -1520,6 +1520,31 @@ void PPUController::RenderTileLayer( TileLayer const& tileLayer ) const
 		doWrap( rootY, yLayerStep, drawRootY, yStep, tileRowOffset, GetHeight(), posRowEnd );
 	}
 
+	static constexpr auto determineTilePosElem =
+		[](
+			TileLayer::TileLimitBehavior const& behavior,
+			int16_t const& pos,
+			int16_t const& offset,
+			size_t const& limit ) -> size_t
+	{
+		switch( behavior )
+		{
+			case TileLayer::kTileLimitBehavior_Truncate:
+				RF_ASSERT( 0 <= pos );
+				RF_ASSERT( pos < math::integer_cast<int16_t>( limit ) );
+				return math::integer_cast<size_t>( pos );
+			case TileLayer::kTileLimitBehavior_Wrap:
+				return math::integer_cast<size_t>( pos + offset ) % limit;
+			case TileLayer::kTileLimitBehavior_Extend:
+				return math::integer_cast<size_t>(
+					math::Clamp<int16_t>(
+						0, pos, math::integer_cast<int16_t>( limit - 1 ) ) );
+			default:
+				RF_DBGFAIL();
+				return 0;
+		}
+	};
+
 	static constexpr auto determineTileIndex =
 		[](
 			TileLayer::Tile const& tile,
@@ -1594,9 +1619,11 @@ void PPUController::RenderTileLayer( TileLayer const& tileLayer ) const
 		{
 			// Determine the tile row and column
 			// NOTE: This differs from the position because of things like
-			//  wrapping logic
-			size_t const tileCol = math::integer_cast<size_t>( i_col + tileColOffset ) % tileLayer.NumColumns();
-			size_t const tileRow = math::integer_cast<size_t>( i_row + tileRowOffset ) % tileLayer.NumRows();
+			//  wrapping or extending logic
+			size_t const tileCol = determineTilePosElem(
+				tileLayer.mHorizontalBehavior, i_col, tileColOffset, tileLayer.NumColumns() );
+			size_t const tileRow = determineTilePosElem(
+				tileLayer.mVerticalBehavior, i_row, tileRowOffset, tileLayer.NumRows() );
 			TileLayer::Tile const& tile = tileLayer.GetTile( tileCol, tileRow );
 
 			// Determine the index to use

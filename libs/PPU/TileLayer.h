@@ -23,7 +23,7 @@ public:
 	using TileLimitBehavior = uint8_t;
 	static constexpr TileLimitBehavior kTileLimitBehavior_Truncate = 0; // 1,2,3]
 	static constexpr TileLimitBehavior kTileLimitBehavior_Wrap = 1; // 1,2,3],1,2,3
-	static constexpr TileLimitBehavior kTileLimitBehavior_TODOExtend = 2; // 1,2,3],3,3,3
+	static constexpr TileLimitBehavior kTileLimitBehavior_Extend = 2; // 1,2,3],3,3,3
 	static constexpr TileLimitBehavior kTileLimitBehavior_Reserved = 3;
 
 	using TileZoomFactor = uint8_t;

@@ -255,6 +255,16 @@ void SceneDriver::ConfigureFromScene( Scene& scene )
 
 	Clear();
 
+	// Set up basic layer logic
+	for( Layer& sceneLayer : scene.mLayers )
+	{
+		gfx::ppu::TileLayer& tileLayer = sceneLayer.mResources.mTileLayer;
+
+		// Assume extend behavior by default
+		tileLayer.mHorizontalBehavior = gfx::ppu::TileLayer::kTileLimitBehavior_Extend;
+		tileLayer.mVerticalBehavior = gfx::ppu::TileLayer::kTileLimitBehavior_Extend;
+	}
+
 	// If any timers need to be set, then we need to set up the whole structure
 	if( NeedsTimers( scene ) )
 	{
@@ -293,12 +303,14 @@ void SceneDriver::ConfigureFromScene( Scene& scene )
 			// Set wrapping for the directions that need it
 			bool const hasHorizonal = ( dir & ( East | West ) ) != 0;
 			bool const hasVertical = ( dir & ( North | South ) ) != 0;
-			tileLayer.mHorizontalBehavior = hasHorizonal ?
-				gfx::ppu::TileLayer::kTileLimitBehavior_Wrap :
-				gfx::ppu::TileLayer::kTileLimitBehavior_Truncate;
-			tileLayer.mVerticalBehavior = hasVertical ?
-				gfx::ppu::TileLayer::kTileLimitBehavior_Wrap :
-				gfx::ppu::TileLayer::kTileLimitBehavior_Truncate;
+			if( hasHorizonal )
+			{
+				tileLayer.mHorizontalBehavior = gfx::ppu::TileLayer::kTileLimitBehavior_Wrap;
+			}
+			if( hasVertical )
+			{
+				tileLayer.mVerticalBehavior = gfx::ppu::TileLayer::kTileLimitBehavior_Wrap;
+			}
 		}
 	}
 }
