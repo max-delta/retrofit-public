@@ -94,8 +94,8 @@ bool Layer::LoadResources( WeakPtr<gfx::ppu::PPUController> ppu, file::VFS& vfs,
 	tileLayer.mXCoord = 0;
 	tileLayer.mYCoord = 0;
 	tileLayer.mZLayer = mDepth;
-	tileLayer.mHorizontalWrapping = false;
-	tileLayer.mVerticalWrapping = false;
+	tileLayer.mHorizontalBehavior = gfx::ppu::TileLayer::kTileLimitBehavior_Truncate;
+	tileLayer.mVerticalBehavior = gfx::ppu::TileLayer::kTileLimitBehavior_Truncate;
 	tileLayer.mLooping = true;
 
 	bool const tilesLoaded =

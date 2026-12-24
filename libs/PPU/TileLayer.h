@@ -20,6 +20,12 @@ class PPU_API TileLayer
 	//
 	// Types and constants
 public:
+	using TileLimitBehavior = uint8_t;
+	static constexpr TileLimitBehavior kTileLimitBehavior_Truncate = 0; // 1,2,3]
+	static constexpr TileLimitBehavior kTileLimitBehavior_Wrap = 1; // 1,2,3],1,2,3
+	static constexpr TileLimitBehavior kTileLimitBehavior_TODOExtend = 2; // 1,2,3],3,3,3
+	static constexpr TileLimitBehavior kTileLimitBehavior_Reserved = 3;
+
 	using TileZoomFactor = uint8_t;
 	static constexpr TileZoomFactor kTileZoomFactor_Quarter = 1; // 2^(N-3)=1/4
 	static constexpr TileZoomFactor kTileZoomFactor_Half = 2; // 2^(N-3)=1/2
@@ -100,10 +106,10 @@ public:
 	bool mHorizontalFlip : 1;
 	bool mVerticalFlip : 1;
 	bool mUseTransform : 1;
-	bool mHorizontalWrapping : 1;
-	bool mVerticalWrapping : 1;
-	uint8_t reserved1 : 1;
-	uint8_t reserved2 : 5;
+	uint8_t reserved1 : 3;
+	uint8_t reserved2 : 1;
+	TileLimitBehavior mHorizontalBehavior : 2;
+	TileLimitBehavior mVerticalBehavior : 2;
 	TileZoomFactor mTileZoomFactor : 3;
 
 	float mTransform[2][2];

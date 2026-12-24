@@ -293,8 +293,12 @@ void SceneDriver::ConfigureFromScene( Scene& scene )
 			// Set wrapping for the directions that need it
 			bool const hasHorizonal = ( dir & ( East | West ) ) != 0;
 			bool const hasVertical = ( dir & ( North | South ) ) != 0;
-			tileLayer.mHorizontalWrapping = hasHorizonal;
-			tileLayer.mVerticalWrapping = hasVertical;
+			tileLayer.mHorizontalBehavior = hasHorizonal ?
+				gfx::ppu::TileLayer::kTileLimitBehavior_Wrap :
+				gfx::ppu::TileLayer::kTileLimitBehavior_Truncate;
+			tileLayer.mVerticalBehavior = hasVertical ?
+				gfx::ppu::TileLayer::kTileLimitBehavior_Wrap :
+				gfx::ppu::TileLayer::kTileLimitBehavior_Truncate;
 		}
 	}
 }

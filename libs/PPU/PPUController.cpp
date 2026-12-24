@@ -1509,11 +1509,13 @@ void PPUController::RenderTileLayer( TileLayer const& tileLayer ) const
 		posEnd = cyclesBeforeScreenEscape + 1;
 	};
 
-	if( tileLayer.mHorizontalWrapping )
+	// If we're not truncating, then we need to extend what we'll actually draw
+	//  to reach out to the sides of the screen
+	if( tileLayer.mHorizontalBehavior != TileLayer::kTileLimitBehavior_Truncate )
 	{
 		doWrap( rootX, xLayerStep, drawRootX, xStep, tileColOffset, GetWidth(), posColEnd );
 	}
-	if( tileLayer.mVerticalWrapping )
+	if( tileLayer.mVerticalBehavior != TileLayer::kTileLimitBehavior_Truncate )
 	{
 		doWrap( rootY, yLayerStep, drawRootY, yStep, tileRowOffset, GetHeight(), posRowEnd );
 	}
