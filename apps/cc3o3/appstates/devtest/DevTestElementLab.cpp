@@ -56,6 +56,8 @@ void DevTestElementLab::OnEnter( AppStateChangeContext& context )
 
 void DevTestElementLab::OnExit( AppStateChangeContext& context )
 {
+	app::gGraphics->DebugClearBackgroundColor();
+
 	mInternalState = nullptr;
 }
 

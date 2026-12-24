@@ -41,6 +41,8 @@ static constexpr DepthLayer kDebugGridLayer = 0;
 
 static constexpr DepthLayer kDefaultDebugLineLayer = 0;
 
+static math::Color3f const& kDefaultClearColor = math::Color3f::kMagenta;
+
 
 
 template<AssetType T>
@@ -204,7 +206,7 @@ bool PPUController::Initialize( uint16_t width, uint16_t height )
 	{
 		return false;
 	}
-	success = mDeviceInterface->SetBackgroundColor( math::Color3f::kMagenta );
+	success = mDeviceInterface->SetBackgroundColor( details::kDefaultClearColor );
 	RF_ASSERT( success );
 	if( success == false )
 	{
@@ -744,6 +746,13 @@ void PPUController::DebugSetGridEnabled( bool enabled )
 void PPUController::DebugSetBackgroundColor( math::Color3u8 color )
 {
 	mDeviceInterface->SetBackgroundColor( math::Color3f( color ) );
+}
+
+
+
+void PPUController::DebugClearBackgroundColor()
+{
+	mDeviceInterface->SetBackgroundColor( details::kDefaultClearColor );
 }
 
 

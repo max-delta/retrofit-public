@@ -50,6 +50,8 @@ void DevTestGridCharts::OnEnter( AppStateChangeContext& context )
 
 void DevTestGridCharts::OnExit( AppStateChangeContext& context )
 {
+	app::gGraphics->DebugClearBackgroundColor();
+
 	mInternalState = nullptr;
 }
 

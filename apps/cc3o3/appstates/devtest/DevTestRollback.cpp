@@ -115,6 +115,8 @@ void DevTestRollback::OnEnter( AppStateChangeContext& context )
 
 void DevTestRollback::OnExit( AppStateChangeContext& context )
 {
+	app::gGraphics->DebugClearBackgroundColor();
+
 	mInternalState = nullptr;
 }
 

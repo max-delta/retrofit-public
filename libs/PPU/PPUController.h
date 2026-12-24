@@ -164,6 +164,7 @@ public:
 	bool DebugIsGridEnabled() const;
 	void DebugSetGridEnabled( bool enabled );
 	void DebugSetBackgroundColor( math::Color3u8 color );
+	void DebugClearBackgroundColor();
 
 	template<typename... ArgsT>
 	bool DebugDrawText( Coord pos, rftl::format_string<ArgsT...> fmt, ArgsT&&... args );

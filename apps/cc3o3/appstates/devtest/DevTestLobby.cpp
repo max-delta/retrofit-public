@@ -113,6 +113,8 @@ void DevTestLobby::OnEnter( AppStateChangeContext& context )
 
 void DevTestLobby::OnExit( AppStateChangeContext& context )
 {
+	app::gGraphics->DebugClearBackgroundColor();
+
 	mInternalState = nullptr;
 }
 

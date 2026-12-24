@@ -58,6 +58,8 @@ void DevTestCombatCharts::OnEnter( AppStateChangeContext& context )
 
 void DevTestCombatCharts::OnExit( AppStateChangeContext& context )
 {
+	app::gGraphics->DebugClearBackgroundColor();
+
 	mInternalState = nullptr;
 }
 

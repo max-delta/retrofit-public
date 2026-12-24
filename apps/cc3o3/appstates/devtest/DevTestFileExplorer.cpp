@@ -80,6 +80,8 @@ void DevTestFileExplorer::OnEnter( AppStateChangeContext& context )
 
 void DevTestFileExplorer::OnExit( AppStateChangeContext& context )
 {
+	app::gGraphics->DebugClearBackgroundColor();
+
 	mInternalState = nullptr;
 }
 
