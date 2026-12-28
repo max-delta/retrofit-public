@@ -16,39 +16,39 @@ public:
 
 
 public:
-	AABB4();
-	AABB4( Vector2<T> topLeft, Vector2<T> bottomRight );
-	AABB4( T left, T top, T right, T bottom );
+	constexpr AABB4();
+	constexpr AABB4( Vector2<T> topLeft, Vector2<T> bottomRight );
+	constexpr AABB4( T left, T top, T right, T bottom );
 
-	bool operator==( AABB4 const& rhs ) const;
-	bool operator!=( AABB4 const& rhs ) const;
+	constexpr bool operator==( AABB4 const& rhs ) const;
+	constexpr bool operator!=( AABB4 const& rhs ) const;
 
-	AABB4 operator+( Vector2<T> const& rhs ) const;
-	AABB4 operator-( Vector2<T> const& rhs ) const;
+	constexpr AABB4 operator+( Vector2<T> const& rhs ) const;
+	constexpr AABB4 operator-( Vector2<T> const& rhs ) const;
 	AABB4& operator+=( Vector2<T> const& rhs );
 	AABB4& operator-=( Vector2<T> const& rhs );
 
 	template<typename OtherT>
 	operator AABB4<OtherT>() const;
 
-	T const& Left() const;
-	T const& Right() const;
-	T const& Top() const;
-	T const& Bottom() const;
+	constexpr T const& Left() const;
+	constexpr T const& Right() const;
+	constexpr T const& Top() const;
+	constexpr T const& Bottom() const;
 
 	T& Left();
 	T& Right();
 	T& Top();
 	T& Bottom();
 
-	T Width() const;
-	T Height() const;
-	Vector2<T> Dimensions() const;
+	constexpr T Width() const;
+	constexpr T Height() const;
+	constexpr Vector2<T> Dimensions() const;
 
 
 public:
-	Vector2<T> mTopLeft;
-	Vector2<T> mBottomRight;
+	Vector2<T> mTopLeft = {};
+	Vector2<T> mBottomRight = {};
 };
 
 ///////////////////////////////////////////////////////////////////////////////

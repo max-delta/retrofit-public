@@ -8,15 +8,12 @@ namespace RF::math {
 ///////////////////////////////////////////////////////////////////////////////
 
 template<typename T>
-inline RF::math::AABB4<T>::AABB4()
-{
-	//
-}
+inline constexpr RF::math::AABB4<T>::AABB4() = default;
 
 
 
 template<typename T>
-inline AABB4<T>::AABB4( Vector2<T> topLeft, Vector2<T> bottomRight )
+inline constexpr AABB4<T>::AABB4( Vector2<T> topLeft, Vector2<T> bottomRight )
 	: mTopLeft( topLeft )
 	, mBottomRight( bottomRight )
 {
@@ -26,7 +23,7 @@ inline AABB4<T>::AABB4( Vector2<T> topLeft, Vector2<T> bottomRight )
 
 
 template<typename T>
-inline AABB4<T>::AABB4( T left, T top, T right, T bottom )
+inline constexpr AABB4<T>::AABB4( T left, T top, T right, T bottom )
 	: mTopLeft( left, top )
 	, mBottomRight( right, bottom )
 {
@@ -36,7 +33,7 @@ inline AABB4<T>::AABB4( T left, T top, T right, T bottom )
 
 
 template<typename T>
-inline bool AABB4<T>::operator==( AABB4 const& rhs ) const
+inline constexpr bool AABB4<T>::operator==( AABB4 const& rhs ) const
 {
 	return mTopLeft == rhs.mTopLeft && mBottomRight == rhs.mBottomRight;
 }
@@ -44,7 +41,7 @@ inline bool AABB4<T>::operator==( AABB4 const& rhs ) const
 
 
 template<typename T>
-inline bool AABB4<T>::operator!=( AABB4 const& rhs ) const
+inline constexpr bool AABB4<T>::operator!=( AABB4 const& rhs ) const
 {
 	return this->operator==( rhs ) == false;
 }
@@ -52,7 +49,7 @@ inline bool AABB4<T>::operator!=( AABB4 const& rhs ) const
 
 
 template<typename T>
-inline AABB4<T> AABB4<T>::operator+( Vector2<T> const& rhs ) const
+inline constexpr AABB4<T> AABB4<T>::operator+( Vector2<T> const& rhs ) const
 {
 	return AABB4( mTopLeft + rhs, mBottomRight + rhs );
 }
@@ -60,7 +57,7 @@ inline AABB4<T> AABB4<T>::operator+( Vector2<T> const& rhs ) const
 
 
 template<typename T>
-inline AABB4<T> AABB4<T>::operator-( Vector2<T> const& rhs ) const
+inline constexpr AABB4<T> AABB4<T>::operator-( Vector2<T> const& rhs ) const
 {
 	return AABB4( mTopLeft - rhs, mBottomRight - rhs );
 }
@@ -99,7 +96,7 @@ inline AABB4<T>::operator AABB4<OtherT>() const
 
 
 template<typename T>
-inline T const& AABB4<T>::Left() const
+inline constexpr T const& AABB4<T>::Left() const
 {
 	return mTopLeft.x;
 }
@@ -107,7 +104,7 @@ inline T const& AABB4<T>::Left() const
 
 
 template<typename T>
-inline T const& AABB4<T>::Right() const
+inline constexpr T const& AABB4<T>::Right() const
 {
 	return mBottomRight.x;
 }
@@ -115,7 +112,7 @@ inline T const& AABB4<T>::Right() const
 
 
 template<typename T>
-inline T const& AABB4<T>::Top() const
+inline constexpr T const& AABB4<T>::Top() const
 {
 	return mTopLeft.y;
 }
@@ -123,7 +120,7 @@ inline T const& AABB4<T>::Top() const
 
 
 template<typename T>
-inline T const& AABB4<T>::Bottom() const
+inline constexpr T const& AABB4<T>::Bottom() const
 {
 	return mBottomRight.y;
 }
@@ -163,7 +160,7 @@ inline T& AABB4<T>::Bottom()
 
 
 template<typename T>
-inline T AABB4<T>::Width() const
+inline constexpr T AABB4<T>::Width() const
 {
 	return Abs<T>( Right() - Left() );
 }
@@ -171,7 +168,7 @@ inline T AABB4<T>::Width() const
 
 
 template<typename T>
-inline T AABB4<T>::Height() const
+inline constexpr T AABB4<T>::Height() const
 {
 	return Abs<T>( Bottom() - Top() );
 }
@@ -179,7 +176,7 @@ inline T AABB4<T>::Height() const
 
 
 template<typename T>
-inline Vector2<T> AABB4<T>::Dimensions() const
+inline constexpr Vector2<T> AABB4<T>::Dimensions() const
 {
 	return Vector2<T>( Width(), Height() );
 }
