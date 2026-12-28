@@ -1538,7 +1538,7 @@ void PPUController::RenderTileLayer( TileLayer const& tileLayer ) const
 			case TileLayer::kTileLimitBehavior_Extend:
 				return math::integer_cast<size_t>(
 					math::Clamp<int16_t>(
-						0, pos, math::integer_cast<int16_t>( limit - 1 ) ) );
+						0, pos - offset, math::integer_cast<int16_t>( limit - 1 ) ) );
 			default:
 				RF_DBGFAIL();
 				return 0;
