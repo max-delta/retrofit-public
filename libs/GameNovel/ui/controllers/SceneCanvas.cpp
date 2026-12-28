@@ -39,12 +39,16 @@ void SceneCanvas::OnRender( UIConstContext const& context, Container const& cont
 	gfx::ppu::DepthLayer const zLayer =
 		context.GetContainerManager().GetRecommendedRenderDepth( container );
 
-	RF_TODO_ANNOTATION( "Do something with these?" );
+	RF_TODO_ANNOTATION( "Do something with this?" );
 	( (void)zLayer );
-	( (void)container.mAABB );
 
 	CanvasHook const& hook = *mCanvasHook;
-	hook.mSceneDriver.AnimateAndRender( renderer, hook.mScene );
+	hook.mSceneDriver.AnimateAndRender(
+		scene::SceneDriver::RenderContext{
+			.mPpu = renderer,
+			.mScene = hook.mScene,
+			.mBounds = container.mAABB,
+		} );
 }
 
 

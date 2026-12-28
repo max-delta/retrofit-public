@@ -59,6 +59,9 @@
 		<ProjectReference Include="..\core_rftype\core_rftype.vcxproj">
 			<Project>{d9d746e1-0556-4b17-91e8-615a974edac3}</Project>
 		</ProjectReference>
+		<ProjectReference Include="..\GameUI\GameUI.vcxproj">
+			<Project>{f5eed9e1-b289-43d5-b0ab-da54f7a88c0c}</Project>
+		</ProjectReference>
 		<ProjectReference Include="..\PlatformFilesystem\PlatformFilesystem.vcxproj">
 			<Project>{a4a81e7c-ef84-4beb-b7ef-404e3184d6ab}</Project>
 		</ProjectReference>

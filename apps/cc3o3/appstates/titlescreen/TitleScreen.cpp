@@ -81,7 +81,11 @@ void TitleScreen::OnTick( AppStateTickContext& context )
 	gfx::ppu::PPUController& ppu = *app::gGraphics;
 
 	// Draw background
-	internalState.mSceneDriver.AnimateAndRender( ppu, internalState.mScene );
+	internalState.mSceneDriver.AnimateAndRender(
+		scene::SceneDriver::RenderContext{
+			.mPpu = ppu,
+			.mScene = internalState.mScene,
+		} );
 
 	// Tick sub-states
 	AppStateManager& appStateMan = internalState.mAppStateManager;

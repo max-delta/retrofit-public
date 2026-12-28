@@ -459,7 +459,11 @@ void Gameplay_Overworld::OnTick( AppStateTickContext& context )
 	ppu.ApplyViewport( internalState.mViewport );
 
 	// Draw terrain
-	internalState.mSceneDriver.AnimateAndRender( ppu, internalState.mScene );
+	internalState.mSceneDriver.AnimateAndRender(
+		scene::SceneDriver::RenderContext{
+			.mPpu = ppu,
+			.mScene = internalState.mScene,
+		} );
 
 	// Process areas
 	{

@@ -2,6 +2,7 @@
 #include "SceneDriver.h"
 
 #include "GameScene/Scene.h"
+#include "GameUI/AlignmentHelpers.h"
 
 #include "PPU/PPUController.h"
 
@@ -24,7 +25,7 @@ SceneDriver::Direction SceneDriver::GetScrollDirection( Layer const& layer )
 	struct Mapping
 	{
 		rftl::string_view mText;
-		Value mDir;
+		Value mValue;
 	};
 
 	static constexpr Mapping kEligible[] = {
@@ -52,7 +53,34 @@ SceneDriver::Direction SceneDriver::GetScrollDirection( Layer const& layer )
 	{
 		if( layer.mMode == eligible.mText )
 		{
-			return eligible.mDir;
+			return eligible.mValue;
+		}
+	}
+
+	return Invalid;
+}
+
+
+
+ui::Justification::Value SceneDriver::GetJustification( Layer const& layer )
+{
+	using namespace ui::Justification;
+
+	struct Mapping
+	{
+		rftl::string_view mText;
+		Value mValue;
+	};
+
+	static constexpr Mapping kEligible[] = {
+		{ "center_extend", MiddleCenter },
+	};
+
+	for( Mapping const& eligible : kEligible )
+	{
+		if( layer.mMode == eligible.mText )
+		{
+			return eligible.mValue;
 		}
 	}
 
@@ -255,14 +283,29 @@ void SceneDriver::ConfigureFromScene( Scene& scene )
 
 	Clear();
 
+	// Layer sizes
+	mLayerSizes.resize( numLayers );
+
+	// Justifications
+	mJustifications.resize( numLayers );
+
 	// Set up basic layer logic
-	for( Layer& sceneLayer : scene.mLayers )
+	for( size_t i = 0; i < numLayers; i++ )
 	{
+		Layer& sceneLayer = scene.mLayers.at( i );
 		gfx::ppu::TileLayer& tileLayer = sceneLayer.mResources.mTileLayer;
+		gfx::ppu::Coord& layerSize = mLayerSizes.at( i );
+		ui::Justification::Value& justification = mJustifications.at( i );
 
 		// Assume extend behavior by default
 		tileLayer.mHorizontalBehavior = gfx::ppu::TileLayer::kTileLimitBehavior_Extend;
 		tileLayer.mVerticalBehavior = gfx::ppu::TileLayer::kTileLimitBehavior_Extend;
+
+		// We will later cache the layer size
+		layerSize = {};
+
+		// Determine justification
+		justification = GetJustification( sceneLayer );
 	}
 
 	// If any timers need to be set, then we need to set up the whole structure
@@ -270,9 +313,6 @@ void SceneDriver::ConfigureFromScene( Scene& scene )
 	{
 		// Timers
 		mParallaxTimers.resize( numLayers );
-
-		// Layer sizes
-		mLayerSizes.resize( numLayers );
 
 		// Scrolling
 		mScrollDirections.resize( numLayers );
@@ -282,12 +322,9 @@ void SceneDriver::ConfigureFromScene( Scene& scene )
 
 			Layer& sceneLayer = scene.mLayers.at( i );
 			gfx::ppu::TileLayer& tileLayer = sceneLayer.mResources.mTileLayer;
-			gfx::ppu::Coord& layerSize = mLayerSizes.at( i );
+			ui::Justification::Value& justification = mJustifications.at( i );
 			gfx::PPUTimer& timer = mParallaxTimers.at( i );
 			Direction& dir = mScrollDirections.at( i );
-
-			// We will later cache the layer size
-			layerSize = {};
 
 			// Set timer to parallax rate
 			// NOTE: This means the timer ticks slower when the parallax value
@@ -299,6 +336,13 @@ void SceneDriver::ConfigureFromScene( Scene& scene )
 
 			// Note the direction for later
 			dir = GetScrollDirection( sceneLayer );
+
+			// If there's a scrolling direction, disable justification so it
+			//  doesn't try to compete with the scrolling
+			if( dir != Invalid )
+			{
+				justification = ui::Justification::Invalid;
+			}
 
 			// Set wrapping for the directions that need it
 			bool const hasHorizonal = ( dir & ( East | West ) ) != 0;
@@ -317,14 +361,21 @@ void SceneDriver::ConfigureFromScene( Scene& scene )
 
 
 
-void SceneDriver::AnimateAndRender( gfx::ppu::PPUController& ppu, Scene& scene )
+void SceneDriver::AnimateAndRender( RenderContext const& context )
 {
+	gfx::ppu::PPUController& ppu = context.mPpu;
+	Scene& scene = context.mScene;
+	gfx::ppu::AABB const bounds =
+		context.mBounds != gfx::ppu::AABB{} ?
+		context.mBounds :
+		gfx::ppu::AABB( 0, 0, ppu.GetWidth(), ppu.GetHeight() );
+
 	RF_ASSERT( scene.HaveResourcesBeenLoaded() );
 	size_t const numLayers = scene.mLayers.size();
 
 	// Check for parallax features
-	bool const hasParallax = mParallaxTimers.empty() == false;
-	if( hasParallax )
+	bool const hasParallaxLayers = mParallaxTimers.empty() == false;
+	if( hasParallaxLayers )
 	{
 		RF_ASSERT( mParallaxTimers.size() == numLayers );
 	}
@@ -337,16 +388,25 @@ void SceneDriver::AnimateAndRender( gfx::ppu::PPUController& ppu, Scene& scene )
 		Layer& sceneLayer = scene.mLayers.at( i );
 		gfx::ppu::TileLayer& tileLayer = sceneLayer.mResources.mTileLayer;
 
-		// Apply parallax
-		if( hasParallax )
+		gfx::ppu::Coord& layerSize = mLayerSizes.at( i );
+		if( layerSize == gfx::ppu::Coord{} )
 		{
-			gfx::ppu::Coord& layerSize = mLayerSizes.at( i );
-			if( layerSize == gfx::ppu::Coord{} )
-			{
-				// Cache layer size to avoid needing lookups later
-				layerSize = ppu.CalculateTileLayerSize( tileLayer );
-			}
+			// Cache layer size to avoid needing lookups later
+			layerSize = ppu.CalculateTileLayerSize( tileLayer );
+		}
 
+		// Justify
+		ui::Justification::Value const& justification = mJustifications.at( i );
+		if( justification != ui::Justification::Invalid )
+		{
+			gfx::ppu::Coord const pos = ui::AlignToJustify( layerSize, bounds, justification );
+			tileLayer.mXCoord = pos.x;
+			tileLayer.mYCoord = pos.y;
+		}
+
+		// Apply parallax
+		if( hasParallaxLayers )
+		{
 			gfx::PPUTimer& timer = mParallaxTimers.at( i );
 			Direction const& dir = mScrollDirections.at( i );
 
