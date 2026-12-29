@@ -307,11 +307,11 @@ void ContainerManager::Render() const
 		RF_ASSERT( HasValidConstraints( container ) );
 
 		// Render
-		bool shouldRenderChildren = true;
+		bool blockChildRendering = false;
 		UIConstContext const context( *this );
-		container.OnRender( context, shouldRenderChildren );
+		container.OnRender( context, blockChildRendering );
 
-		if( shouldRenderChildren )
+		if( blockChildRendering == false )
 		{
 			// Add all child containers to unvisited list
 			for( ContainerID const& childID : container.mChildContainerIDs )
