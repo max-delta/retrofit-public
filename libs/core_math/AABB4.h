@@ -43,7 +43,14 @@ public:
 
 	constexpr T Width() const;
 	constexpr T Height() const;
+	constexpr T ShortestDimension() const;
 	constexpr Vector2<T> Dimensions() const;
+
+	// NOTE: Growing by a negative distance causes a shrink
+	// WARNING: Infers the coordinate system, so an inside-out AABB will
+	//  presume an inverted coordinate system, which may not be desirable
+	[[nodiscard]] constexpr AABB4 Grown( Vector2<T> const& dimensions ) const;
+	[[nodiscard]] constexpr AABB4 Grown( T const& distance ) const;
 
 
 public:

@@ -176,9 +176,43 @@ inline constexpr T AABB4<T>::Height() const
 
 
 template<typename T>
+inline constexpr T AABB4<T>::ShortestDimension() const
+{
+	return Min( Width(), Height() );
+}
+
+
+
+template<typename T>
 inline constexpr Vector2<T> AABB4<T>::Dimensions() const
 {
 	return Vector2<T>( Width(), Height() );
+}
+
+
+
+template<typename T>
+inline constexpr AABB4<T> AABB4<T>::Grown( Vector2<T> const& dimensions ) const
+{
+	// Infer coordinate system
+	T const xMult = mTopLeft.x <= mBottomRight.x ? T( 1 ) : T( -1 );
+	T const yMult = mTopLeft.y <= mBottomRight.y ? T( 1 ) : T( -1 );
+
+	T const xDist = dimensions.x / 2 * xMult;
+	T const yDist = dimensions.y / 2 * yMult;
+	return AABB4(
+		mTopLeft.x - xDist,
+		mTopLeft.y - yDist,
+		mBottomRight.x + xDist,
+		mBottomRight.y + yDist );
+}
+
+
+
+template<typename T>
+inline constexpr AABB4<T> AABB4<T>::Grown( T const& distance ) const
+{
+	return Grown( Vector2<T>{ distance, distance } );
 }
 
 ///////////////////////////////////////////////////////////////////////////////
