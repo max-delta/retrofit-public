@@ -21,6 +21,12 @@ RFTYPE_CREATE_META( RF::ui::controller::BorderFrame )
 
 namespace RF::ui::controller {
 ///////////////////////////////////////////////////////////////////////////////
+namespace details {
+
+static constexpr uint8_t kRenderPopFrames = 3;
+
+}
+///////////////////////////////////////////////////////////////////////////////
 
 void BorderFrame::SetTileset(
 	ui::UIContext& context,
@@ -47,6 +53,14 @@ void BorderFrame::SetJustification( Justification::Value justification )
 void BorderFrame::SwapPeerTileset( gfx::ManagedTilesetID tileset )
 {
 	mTileLayer.mTilesetReference = tileset;
+}
+
+
+
+void BorderFrame::RenderPop()
+{
+	mRemainingRenderPopFrames = details::kRenderPopFrames;
+	RF_ASSERT_MSG( mRemainingRenderPopFrames == details::kRenderPopFrames, "Bad bit packing?" );
 }
 
 
@@ -79,8 +93,42 @@ void BorderFrame::OnRender( UIConstContext const& context, Container const& cont
 	RF_ASSERT( mTileLayer.NumTiles() > 0 );
 
 	gfx::ppu::PPUController& renderer = GetRenderer( context.GetContainerManager() );
+	gfx::ppu::AABB bounds = container.mAABB;
 
-	gfx::ppu::Coord const pos = AlignToJustify( mExpectedDimensions, container.mAABB, mJustification );
+	// If the frame is in the middle of 'popping', it'll recalc the tilemap and
+	//  grow before it displays child content
+	if( mRemainingRenderPopFrames > 0 )
+	{
+		// Will reserve the last frame to recalc the tile map properly
+		RF_ASSERT( mRemainingRenderPopFrames <= details::kRenderPopFrames );
+		gfx::ppu::CoordElem const reductionFactor =
+			math::integer_cast<gfx::ppu::CoordElem>( mRemainingRenderPopFrames - 1u );
+		RF_ASSERT( 0 <= reductionFactor );
+		RF_ASSERT( reductionFactor <= details::kRenderPopFrames - 1 );
+		mRemainingRenderPopFrames--;
+
+		// Reduce size
+		if( reductionFactor > 0 )
+		{
+			gfx::ppu::CoordElem const reduction =
+				rftl::min(
+					bounds.ShortestDimension(),
+					math::integer_cast<gfx::ppu::CoordElem>(
+						reductionFactor * gfx::ppu::kTileSize / 4u ) );
+			bounds = bounds.Grown( -reduction );
+		}
+
+		// Block child rendering on all frames, including the last one where
+		//  the size is fully expanded, just for an extra visual pop
+		blockChildRendering = true;
+
+		// Recalc even if size isn't reduced so on the last frame we can ensure
+		//  we won't need to recalc again later (this is why we reserve that
+		//  one frame for the true size)
+		RecalcTilemap( bounds );
+	}
+
+	gfx::ppu::Coord const pos = AlignToJustify( mExpectedDimensions, bounds, mJustification );
 
 	mTileLayer.mXCoord = pos.x;
 	mTileLayer.mYCoord = pos.y;

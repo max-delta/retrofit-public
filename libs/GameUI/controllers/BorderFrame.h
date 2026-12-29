@@ -33,6 +33,9 @@ public:
 	// NOTE: Must have the same dimensions, will not perform a recalc
 	void SwapPeerTileset( gfx::ManagedTilesetID tileset );
 
+	// Give a visual pop to the display
+	void RenderPop();
+
 	ContainerID GetChildContainerID() const;
 
 	virtual void OnInstanceAssign( UIContext& context, Container& container ) override;
@@ -55,6 +58,7 @@ private:
 	BorderFrameShape mShape = {};
 	gfx::ppu::Coord mExpectedDimensions = {};
 	Justification::Value mJustification = Justification::MiddleCenter;
+	uint8_t mRemainingRenderPopFrames : 2 = 0;
 	gfx::ppu::TileLayer mTileLayer = {};
 };
 
