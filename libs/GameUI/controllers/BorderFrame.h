@@ -52,9 +52,9 @@ private:
 	AnchorID mTopLeftAnchor = kInvalidAnchorID;
 	AnchorID mBottomRightAnchor = kInvalidAnchorID;
 	ContainerID mChildContainerID = kInvalidContainerID;
-	Justification::Value mJustification = Justification::MiddleCenter;
 	BorderFrameShape mShape = {};
 	gfx::ppu::Coord mExpectedDimensions = {};
+	Justification::Value mJustification = Justification::MiddleCenter;
 	gfx::ppu::TileLayer mTileLayer = {};
 };
 
