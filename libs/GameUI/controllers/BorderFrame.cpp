@@ -95,7 +95,7 @@ void BorderFrame::OnRender( UIConstContext const& context, Container const& cont
 
 void BorderFrame::OnAABBRecalc( UIContext& context, Container& container )
 {
-	RecalcTilemap( container );
+	RecalcTilemap( container.mAABB );
 
 	gfx::ppu::Coord const topLeft = container.mAABB.mTopLeft + ( mShape.mExpectedTileDimensions + mShape.mPaddingDimensions );
 	gfx::ppu::Coord const bottomRight = container.mAABB.mBottomRight - ( mShape.mExpectedTileDimensions + mShape.mPaddingDimensions );
@@ -105,7 +105,7 @@ void BorderFrame::OnAABBRecalc( UIContext& context, Container& container )
 
 ///////////////////////////////////////////////////////////////////////////////
 
-void BorderFrame::RecalcTilemap( Container const& container )
+void BorderFrame::RecalcTilemap( gfx::ppu::AABB const& bounds )
 {
 	using gfx::TileIndex;
 
@@ -118,8 +118,8 @@ void BorderFrame::RecalcTilemap( Container const& container )
 		return;
 	}
 
-	gfx::ppu::CoordElem const availableWidth = container.mAABB.Width();
-	gfx::ppu::CoordElem const availableHeight = container.mAABB.Height();
+	gfx::ppu::CoordElem const availableWidth = bounds.Width();
+	gfx::ppu::CoordElem const availableHeight = bounds.Height();
 	size_t const numAvailableColumns = math::integer_cast<size_t>( availableWidth / mShape.mExpectedTileDimensions.x );
 	size_t const numAvailableRows = math::integer_cast<size_t>( availableHeight / mShape.mExpectedTileDimensions.y );
 

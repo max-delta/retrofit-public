@@ -43,7 +43,8 @@ public:
 	//
 	// Private methods
 private:
-	void RecalcTilemap( Container const& container );
+	void RecalcTilemap( gfx::ppu::AABB const& bounds );
+
 
 	//
 	// Private data
