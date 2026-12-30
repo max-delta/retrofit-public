@@ -35,6 +35,8 @@ public:
 
 	// Give a visual pop to the display
 	void RenderPop();
+	void SetAutoPopOnUnhide( bool enabled );
+
 
 	ContainerID GetChildContainerID() const;
 
@@ -59,6 +61,7 @@ private:
 	gfx::ppu::Coord mExpectedDimensions = {};
 	Justification::Value mJustification = Justification::MiddleCenter;
 	uint8_t mRemainingRenderPopFrames : 2 = 0;
+	bool mAutoPopOnUnhide : 1 = false;
 	gfx::ppu::TileLayer mTileLayer = {};
 };
 

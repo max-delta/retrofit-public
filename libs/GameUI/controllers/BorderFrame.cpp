@@ -65,6 +65,13 @@ void BorderFrame::RenderPop()
 
 
 
+void BorderFrame::SetAutoPopOnUnhide( bool enabled )
+{
+	mAutoPopOnUnhide = enabled;
+}
+
+
+
 ContainerID BorderFrame::GetChildContainerID() const
 {
 	return mChildContainerID;
@@ -92,8 +99,20 @@ void BorderFrame::OnRender( UIConstContext const& context, Container const& cont
 {
 	RF_ASSERT( mTileLayer.NumTiles() > 0 );
 
-	gfx::ppu::PPUController& renderer = GetRenderer( context.GetContainerManager() );
+	ContainerManager const& containerManager = context.GetContainerManager();
+	gfx::ppu::PPUController& renderer = GetRenderer( containerManager );
 	gfx::ppu::AABB bounds = container.mAABB;
+
+	// Check for if we were recently unhidden and want to perform a render pop
+	if( mAutoPopOnUnhide && mRemainingRenderPopFrames == 0 )
+	{
+		bool const isRecentlyUnhidden =
+			containerManager.WasRenderedLastFrame( container.mContainerID ) == false;
+		if( isRecentlyUnhidden )
+		{
+			RenderPop();
+		}
+	}
 
 	// If the frame is in the middle of 'popping', it'll recalc the tilemap and
 	//  grow before it displays child content
