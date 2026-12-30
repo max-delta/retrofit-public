@@ -155,6 +155,7 @@ public:
 	character::ElementSlotIndex mTargetingSlot = {};
 	uint8_t mTargetingIndex = 0;
 
+	WeakPtr<ui::controller::BorderFrame> mActionFrame;
 	WeakPtr<ui::controller::ListBox> mActionMenu;
 	WeakPtr<ui::controller::ListBox> mAttackMenu;
 	WeakPtr<ui::controller::ElementGridSelector> mElementGridSelector;
@@ -444,6 +445,11 @@ void Gameplay_Battle::InternalState::ShiftControlChar( int8_t applyOffset )
 	int8_t const direction = applyOffset < 0 ? -1 : 1;
 	bool unusedChange;
 	EnsureControlCharCanAct( direction, unusedChange );
+
+	// Make sure that the action frame visually pops even if we go from one
+	//  action state to another, to signify the major context change of
+	//  switching to a new character
+	mActionFrame->RenderPop();
 }
 
 
@@ -852,6 +858,8 @@ void Gameplay_Battle::OnEnter( AppStateChangeContext& context )
 					floater->GetChildContainerID(),
 					DefaultCreator<ui::controller::BorderFrame>::Create() );
 			frame->SetTileset( uiContext, activeBorder.mManagedID, activeBorder.mBorderShape );
+			frame->SetAutoPopOnUnhide( true );
+			internalState.mActionFrame = frame;
 
 			// List
 			using SelectorActions = InternalState::SelectorActions;
