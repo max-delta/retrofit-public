@@ -56,6 +56,8 @@ public:
 	Container const& GetContainer( ContainerID containerID ) const;
 	Container const& GetContainer( rftl::string_view label ) const;
 
+	bool WasRenderedLastFrame( ContainerID containerID ) const;
+
 	WeakPtr<Controller> GetMutableController( ContainerID containerID );
 	WeakPtr<Controller> GetMutableController( rftl::string_view label );
 
@@ -150,6 +152,11 @@ private:
 
 	AnchorIDSet mSoftRecalcsNeeded;
 	AnchorIDSet mHardRecalcsNeeded;
+
+	// NOTE: Mutable since it is written at end of render, which is currently
+	//  marked as const to indicate that containers and structures shouldn't be
+	//  changing mid-render
+	mutable ContainerIDSet mContainersVisitedLastRender;
 
 	// TODO: Use actual value
 	size_t mMaxDepthSeen = 30;

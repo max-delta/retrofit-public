@@ -120,6 +120,13 @@ Container const& ContainerManager::GetContainer( rftl::string_view label ) const
 
 
 
+bool ContainerManager::WasRenderedLastFrame( ContainerID containerID ) const
+{
+	return mContainersVisitedLastRender.contains( containerID );
+}
+
+
+
 WeakPtr<Controller> ContainerManager::GetMutableController( ContainerID containerID )
 {
 	return GetContainer( containerID ).mWeakUIController;
@@ -293,6 +300,8 @@ void ContainerManager::ProcessRecalcs()
 
 void ContainerManager::Render() const
 {
+	ContainerIDSet containersVisitedThisRender;
+
 	// Visit all child containers, starting with root
 	ContainerIDSet containersToVisit;
 	containersToVisit.emplace( kRootContainerID );
@@ -302,6 +311,7 @@ void ContainerManager::Render() const
 		ContainerID const currentID = *containersToVisit.begin();
 		containersToVisit.erase( containersToVisit.begin() );
 		Container const& container = mContainers.at( currentID );
+		containersVisitedThisRender.emplace( currentID );
 
 		// All constraints should've been figured out by the time we render
 		RF_ASSERT( HasValidConstraints( container ) );
@@ -321,6 +331,11 @@ void ContainerManager::Render() const
 			}
 		}
 	}
+
+	// Note what we visited, since on the next render a controller may want to
+	//  ask whether it was rendered or not (for example to check if it was
+	//  recently unhidden)
+	mContainersVisitedLastRender = rftl::move( containersVisitedThisRender );
 }
 
 
