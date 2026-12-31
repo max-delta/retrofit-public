@@ -1,0 +1,61 @@
+# Gating
+
+
+## Planner
+
+Want to use a partial-order planner to aid tooling, such as debug display and
+validation of data correctness.
+
+Use actions to depend on, and to produce or consume keys. These are going to be
+the events that a player can experience and the key items or save file flags
+that further their progress in the campaign. Call these 'gates'.
+
+Use a meta blob on the gates that has their name and a generic tag-bag.
+
+Have a caller-provided whitelist of permitted prefixes for gate names and for
+key names, to enforce data authoring patterns.
+
+Have a way to query for a list of all possible gates, optionally filtered by
+name prefix and tag-pairs. This will be helpful for diagnostics.
+
+Have a way to query for a list of all possible keys, optionally filtered by
+prefix. This will be used for correctness and reachability queries. Also, when
+interfacing between the game and the planner, the keys likely ALL need to exist,
+but in a 'false' state if they're not present, since the planner doesn't
+implicitly presume false for the state, it assumes 'null' which is subtly
+different.
+
+Have a bulk check that all keys are theoretically acquirable from the start.
+The start position is all keys present in the 'false' state.
+
+Have a way to lookup a gate by name, and to check for the required keys,
+consumed keys, and granted keys. Gameplay will use these to check if it can do
+a given gate, and then what that gate does, possibly aided by the tags on it.
+
+
+## Execution in gameplay
+
+When you try to walk through an overworld area, it checks for a 'walk' key, and
+if not present it will block you from walking through it. The expectation is
+that there is a gate somewhere that will provide you that key once you complete
+the gate (likely a cutscene). Notably this means a cutscene can unlock unrelated
+areas elsewhere in the game, for example.
+
+When you try to enter an overworld area, it checks for any gate that is tagged
+for entry AND tagged for this area. Depending on the gate type, it will send you
+to a cutscene, battle, site, and so on. It will take the first available, and
+error when there's multiple eligible.
+
+After a gate completes, it needs to consume relevant keys and provide relevant
+keys, if they are listed. This is how you get save file flags and key items, or
+get them removed.
+
+After a gate for an area completes, it will check again to see what to do with
+you when you finish it, since a new gate might've opened up. This is how for
+example a cutscene would send you to a battle, then that battle would send you
+to another cutscene, then that cutscene would send you to a site, and so on.
+
+Sites depend heavily on gates for things that you might want to try doing, such
+as entering cutscenes to talk to party members, to trigger events, to jump into
+battles, and so on. Sites also notably often have the ability to teleport you,
+which is how you'd get moved from island map to archipelago map, for example.
