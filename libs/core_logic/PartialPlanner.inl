@@ -15,6 +15,15 @@ PartialPlanner<TStateID, TStateValue, TMetaValue, THash, TEquals, TAlloc>::AddAc
 
 
 template<typename TStateID, typename TStateValue, typename TMetaValue, typename THash, typename TEquals, typename TAlloc>
+inline PartialPlanner<TStateID, TStateValue, TMetaValue, THash, TEquals, TAlloc>::ActionDatabase const&
+PartialPlanner<TStateID, TStateValue, TMetaValue, THash, TEquals, TAlloc>::GetActionDatabase() const
+{
+	return mActionDatabase;
+}
+
+
+
+template<typename TStateID, typename TStateValue, typename TMetaValue, typename THash, typename TEquals, typename TAlloc>
 inline bool PartialPlanner<TStateID, TStateValue, TMetaValue, THash, TEquals, TAlloc>::Run( MetaValue const& initial, Preconditions const& initialConditions, MetaValue const& final, Postconditions const& desiredFinalConditions )
 {
 	mPlannedActionInstances = {};

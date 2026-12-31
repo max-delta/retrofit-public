@@ -146,6 +146,11 @@ public:
 public:
 	ActionDatabase() = default;
 
+	size_t GetNumActions() const
+	{
+		return mActionsByID.size();
+	}
+
 	ActionID AddAction( Action&& action )
 	{
 		ActionID const newActionID = ++mActionIDGenerator;

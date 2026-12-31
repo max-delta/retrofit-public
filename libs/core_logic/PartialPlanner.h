@@ -104,6 +104,7 @@ private:
 	// Public methods
 public:
 	ActionID AddActionToDatabase( Action&& action );
+	ActionDatabase const& GetActionDatabase() const;
 
 	bool Run( MetaValue const& initial, Preconditions const& initialConditions, MetaValue const& final, Postconditions const& desiredFinalConditions );
 
