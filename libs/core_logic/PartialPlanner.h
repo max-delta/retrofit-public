@@ -76,7 +76,7 @@ private:
 	static constexpr PlannedActionInstanceID kInvalidPlannedActionInstanceID = 0;
 	static constexpr PlannedActionInstanceID kReservedInitialPlannedActionInstanceID = 1;
 	static constexpr PlannedActionInstanceID kReservedFinalPlannedActionInstanceID = 2;
-	static constexpr PlannedActionInstanceID kFirstGenerateablePlannedActionInstanceID = 3;
+	static constexpr PlannedActionInstanceID kFirstGeneratablePlannedActionInstanceID = 3;
 	using UnmetPlannedActionNeed = rftl::pair<PlannedActionInstanceID, State>;
 	using UnmetPlannedActionNeedsAllocator = typename AllocatorTraits::template rebind_alloc<UnmetPlannedActionNeed>;
 	using UnmetPlannedActionNeeds = rftl::unordered_set<UnmetPlannedActionNeed, math::RawBytesHash<UnmetPlannedActionNeed>, rftl::equal_to<UnmetPlannedActionNeed>, UnmetPlannedActionNeedsAllocator>;
@@ -94,7 +94,7 @@ public:
 private:
 	struct CausalLink
 	{
-		PlannedActionInstanceID mFullfillingInstanceID;
+		PlannedActionInstanceID mFulfillingInstanceID;
 		State mNeedMet;
 		PlannedActionInstanceID mNeedyInstanceID;
 	};
@@ -139,40 +139,40 @@ public:
 			State const& need = unmetActionNeed.second;
 
 			// Do we have something planned that already solves that?
-			PlannedActionInstanceList const fullfillingPlannedActionInstanceIDs = FindPlannedActionInstancesWithPostCondition( need );
-			PlannedActionInstanceID fullfillingPlannedActionInstanceID = kInvalidPlannedActionInstanceID;
-			if( fullfillingPlannedActionInstanceIDs.empty() == false )
+			PlannedActionInstanceList const fulfillingPlannedActionInstanceIDs = FindPlannedActionInstancesWithPostCondition( need );
+			PlannedActionInstanceID fulfillingPlannedActionInstanceID = kInvalidPlannedActionInstanceID;
+			if( fulfillingPlannedActionInstanceIDs.empty() == false )
 			{
 				// HACK: Choose just one, but it might not work
 				RF_ASSERT_MSG(
-					fullfillingPlannedActionInstanceIDs.size() == 1,
+					fulfillingPlannedActionInstanceIDs.size() == 1,
 					"Planner found multiple ways to solve precondition. Choice resolution not yet implemented." );
-				fullfillingPlannedActionInstanceID = fullfillingPlannedActionInstanceIDs.front();
+				fulfillingPlannedActionInstanceID = fulfillingPlannedActionInstanceIDs.front();
 			}
-			if( fullfillingPlannedActionInstanceID == kInvalidPlannedActionInstanceID )
+			if( fulfillingPlannedActionInstanceID == kInvalidPlannedActionInstanceID )
 			{
 				// Do we have something not yet planned that could solve that?
-				ActionIDCollection const fullfillingActionIDList = mActionDatabase.FindActionsWithPostCondition( need );
-				ActionID fullfillingActionID = ActionDatabase::kInvalidActionID;
-				if( fullfillingActionIDList.empty() == false )
+				ActionIDCollection const fulfillingActionIDList = mActionDatabase.FindActionsWithPostCondition( need );
+				ActionID fulfillingActionID = ActionDatabase::kInvalidActionID;
+				if( fulfillingActionIDList.empty() == false )
 				{
 					// HACK: Choose just one, but it might not work
 					RF_ASSERT_MSG(
-						fullfillingActionIDList.size() == 1,
+						fulfillingActionIDList.size() == 1,
 						"Planner found multiple ways to solve precondition. Choice resolution not yet implemented." );
-					fullfillingActionID = *fullfillingActionIDList.begin();
+					fulfillingActionID = *fulfillingActionIDList.begin();
 				}
-				if( fullfillingActionID == ActionDatabase::kInvalidActionID )
+				if( fulfillingActionID == ActionDatabase::kInvalidActionID )
 				{
 					// Can't possibly meet that need!
 					RF_DBGFAIL_MSG( "Planner can't find action in database to fulfill post-condition" );
 					return false;
 				}
-				fullfillingPlannedActionInstanceID = PlanActionInstance( fullfillingActionID );
+				fulfillingPlannedActionInstanceID = PlanActionInstance( fulfillingActionID );
 
 				// This has to happen after start
 				{
-					bool const orderingViable = AddOrderingConstraint( kReservedInitialPlannedActionInstanceID, fullfillingPlannedActionInstanceID );
+					bool const orderingViable = AddOrderingConstraint( kReservedInitialPlannedActionInstanceID, fulfillingPlannedActionInstanceID );
 					if( orderingViable == false )
 					{
 						// Ordering not achievable
@@ -185,7 +185,7 @@ public:
 				//  action from stomping over other needs being met
 				for( CausalLink const& causalLink : GetCasualLinks() )
 				{
-					bool const constraintSuccess = AddConstraintToProtectNeedLoss( causalLink, fullfillingPlannedActionInstanceID );
+					bool const constraintSuccess = AddConstraintToProtectNeedLoss( causalLink, fulfillingPlannedActionInstanceID );
 					if( constraintSuccess == false )
 					{
 						RF_TODO_BREAK_MSG( "Planner unwind and try again" );
@@ -194,17 +194,17 @@ public:
 				}
 
 				// Add our newly unmet needs from this new action
-				Action const* newAction = mActionDatabase.LookupAction( fullfillingActionID );
+				Action const* newAction = mActionDatabase.LookupAction( fulfillingActionID );
 				RF_ASSERT( newAction != nullptr );
 				for( State const& condition : newAction->mPreconditions.mStates )
 				{
-					AddNeedForUnmetPlannedAction( fullfillingPlannedActionInstanceID, condition );
+					AddNeedForUnmetPlannedAction( fulfillingPlannedActionInstanceID, condition );
 				}
 			}
 
-			// The fulfiller must happen before the needer
+			// The fulfiller must happen before the need-er
 			{
-				bool const orderingViable = AddOrderingConstraint( fullfillingPlannedActionInstanceID, needyPlannedActionInstanceID );
+				bool const orderingViable = AddOrderingConstraint( fulfillingPlannedActionInstanceID, needyPlannedActionInstanceID );
 				if( orderingViable == false )
 				{
 					// Ordering not achievable
@@ -214,7 +214,7 @@ public:
 			}
 
 			// Add a link to indicate the need that is being met
-			CausalLink const& newCausalLink = AddCausalLink( fullfillingPlannedActionInstanceID, need, needyPlannedActionInstanceID );
+			CausalLink const& newCausalLink = AddCausalLink( fulfillingPlannedActionInstanceID, need, needyPlannedActionInstanceID );
 
 			// Make sure any ordering constraints are added to prevent existing
 			//  actions from stomping over this need being met
@@ -329,10 +329,10 @@ private:
 		return retVal;
 	}
 
-	CausalLink const& AddCausalLink( PlannedActionInstanceID fullfillingInstanceID, State const& needMet, PlannedActionInstanceID needyInstanceID )
+	CausalLink const& AddCausalLink( PlannedActionInstanceID fulfillingInstanceID, State const& needMet, PlannedActionInstanceID needyInstanceID )
 	{
 		CausalLink newLink;
-		newLink.mFullfillingInstanceID = fullfillingInstanceID;
+		newLink.mFulfillingInstanceID = fulfillingInstanceID;
 		newLink.mNeedMet = needMet;
 		newLink.mNeedyInstanceID = needyInstanceID;
 		return mCausalLinks.emplace_back( newLink );
@@ -450,7 +450,7 @@ private:
 	}
 	bool AddConstraintToProtectNeedLoss( CausalLink const& causalLink, PlannedActionInstanceID potentialStompingActionInstanceID )
 	{
-		if( causalLink.mFullfillingInstanceID == potentialStompingActionInstanceID )
+		if( causalLink.mFulfillingInstanceID == potentialStompingActionInstanceID )
 		{
 			return true;
 		}
@@ -476,7 +476,7 @@ private:
 					// Prevent with an ordering constraint
 
 					// Add before it's fulfilled
-					bool const success1 = AddOrderingConstraint( potentialStompingActionInstanceID, causalLink.mFullfillingInstanceID );
+					bool const success1 = AddOrderingConstraint( potentialStompingActionInstanceID, causalLink.mFulfillingInstanceID );
 					if( success1 == false )
 					{
 						// Add after it's consumed
@@ -500,7 +500,7 @@ private:
 	ActionDatabase mActionDatabase;
 
 	PlannedActionInstanceMap mPlannedActionInstances;
-	PlannedActionInstanceID mPlannedActionInstanceIDGenerator = kFirstGenerateablePlannedActionInstanceID;
+	PlannedActionInstanceID mPlannedActionInstanceIDGenerator = kFirstGeneratablePlannedActionInstanceID;
 
 	UnmetPlannedActionNeeds mUnmetPlannedActionNeeds;
 
