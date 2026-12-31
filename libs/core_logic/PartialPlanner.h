@@ -59,8 +59,9 @@ public:
 	using Allocator = TAlloc;
 	using AllocatorTraits = rftl::allocator_traits<Allocator>;
 	using ActionDatabase = logic::ActionDatabase<TStateID, TStateValue, TMetaValue, Hash, Equals, Allocator>;
-	using ActionID = typename ActionDatabase::ActionID;
 	using Action = typename ActionDatabase::Action;
+	using ActionID = typename ActionDatabase::ActionID;
+	static constexpr ActionID kInvalidActionID = ActionDatabase::kInvalidActionID;
 	using Preconditions = typename Action::Preconditions;
 	using Postconditions = typename Action::Postconditions;
 	using State = typename Preconditions::State;
@@ -251,7 +252,7 @@ public:
 		// Store dependencies
 		typename PartialPlan::PlannedActionDependencyMap& dependencyMap = retVal.mDependencies;
 		auto incomingLinkIter = [&dependencyMap](
-			typename OrderingConstraints::ConstIterator const& iter ) -> bool
+									typename OrderingConstraints::ConstIterator const& iter ) -> bool
 		{
 			dependencyMap.at( iter.to ).emplace( iter.from );
 			return true;
@@ -382,8 +383,7 @@ private:
 		// See: Kahn's algorithm
 		EdgeSet edges = {};
 		auto acquireAllEdges = [&](
-			typename OrderingConstraints::ConstIterator const& iter )->
-			bool
+								   typename OrderingConstraints::ConstIterator const& iter ) -> bool
 		{
 			edges.emplace( iter.from, iter.to );
 			return true;
