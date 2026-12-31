@@ -103,7 +103,7 @@ private:
 	//
 	// Public methods
 public:
-	ActionID AddActionToDatabase( Action const& action );
+	ActionID AddActionToDatabase( Action&& action );
 
 	bool Run( MetaValue const& initial, Preconditions const& initialConditions, MetaValue const& final, Postconditions const& desiredFinalConditions );
 

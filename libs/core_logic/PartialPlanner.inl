@@ -7,9 +7,9 @@ namespace RF::logic {
 
 template<typename TStateID, typename TStateValue, typename TMetaValue, typename THash, typename TEquals, typename TAlloc>
 inline PartialPlanner<TStateID, TStateValue, TMetaValue, THash, TEquals, TAlloc>::ActionID
-PartialPlanner<TStateID, TStateValue, TMetaValue, THash, TEquals, TAlloc>::AddActionToDatabase( Action const& action )
+PartialPlanner<TStateID, TStateValue, TMetaValue, THash, TEquals, TAlloc>::AddActionToDatabase( Action&& action )
 {
-	return mActionDatabase.AddAction( action );
+	return mActionDatabase.AddAction( rftl::move( action ) );
 }
 
 
@@ -25,13 +25,13 @@ inline bool PartialPlanner<TStateID, TStateValue, TMetaValue, THash, TEquals, TA
 	Action initialAction;
 	initialAction.mMeta = initial;
 	initialAction.mPostconditions = initialConditions;
-	ActionID const initialActionID = mActionDatabase.AddAction( initialAction );
+	ActionID const initialActionID = mActionDatabase.AddAction( rftl::move( initialAction ) );
 	PlanReservedActionInstance( initialActionID, kReservedInitialPlannedActionInstanceID );
 
 	Action finalAction;
 	finalAction.mMeta = final;
 	finalAction.mPreconditions = desiredFinalConditions; // Not required except for data completeness?
-	ActionID const finalActionID = mActionDatabase.AddAction( finalAction );
+	ActionID const finalActionID = mActionDatabase.AddAction( rftl::move( finalAction ) );
 	PlanReservedActionInstance( finalActionID, kReservedFinalPlannedActionInstanceID );
 	for( State const& condition : desiredFinalConditions.mStates )
 	{

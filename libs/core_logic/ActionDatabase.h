@@ -97,6 +97,12 @@ template<
 	typename TAlloc = rftl::allocator<TStateID>>
 struct Action
 {
+	RF_NO_COPY( Action );
+	RF_DEFAULT_MOVE( Action );
+
+public:
+	Action() = default;
+
 	using Preconditions = StateCollection<TStateID, TStateValue, THash, TEquals, TAlloc>;
 	using Postconditions = StateCollection<TStateID, TStateValue, THash, TEquals, TAlloc>;
 	using MetaValue = TMetaValue;
@@ -140,10 +146,10 @@ public:
 public:
 	ActionDatabase() = default;
 
-	ActionID AddAction( Action action )
+	ActionID AddAction( Action&& action )
 	{
 		ActionID const newActionID = ++mActionIDGenerator;
-		mActionsByID[newActionID] = action;
+		mActionsByID.emplace( newActionID, rftl::move( action ) );
 		return newActionID;
 	}
 

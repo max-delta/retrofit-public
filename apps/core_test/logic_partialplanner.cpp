@@ -38,7 +38,7 @@ TEST( LogicPartialPlanner, TrivialSingle )
 		PartialPlanner::Action action;
 		action.mMeta = "+A";
 		action.mPostconditions.mStates.emplace( 'A', true );
-		planner.AddActionToDatabase( action );
+		planner.AddActionToDatabase( rftl::move( action ) );
 	}
 
 	PartialPlanner::Preconditions initialConditions;
@@ -63,7 +63,7 @@ TEST( LogicPartialPlanner, TrivialDouble )
 		action.mMeta = "+AB";
 		action.mPostconditions.mStates.emplace( 'A', true );
 		action.mPostconditions.mStates.emplace( 'B', true );
-		planner.AddActionToDatabase( action );
+		planner.AddActionToDatabase( rftl::move( action ) );
 	}
 
 	PartialPlanner::Preconditions initialConditions;
@@ -89,13 +89,13 @@ TEST( LogicPartialPlanner, IndependentPair )
 		PartialPlanner::Action action;
 		action.mMeta = "+A";
 		action.mPostconditions.mStates.emplace( 'A', true );
-		planner.AddActionToDatabase( action );
+		planner.AddActionToDatabase( rftl::move( action ) );
 	}
 	{
 		PartialPlanner::Action action;
 		action.mMeta = "+B";
 		action.mPostconditions.mStates.emplace( 'B', true );
-		planner.AddActionToDatabase( action );
+		planner.AddActionToDatabase( rftl::move( action ) );
 	}
 
 	PartialPlanner::Preconditions initialConditions;
@@ -122,13 +122,13 @@ TEST( LogicPartialPlanner, DependentPair )
 		action.mMeta = "+A-B";
 		action.mPostconditions.mStates.emplace( 'A', true );
 		action.mPostconditions.mStates.emplace( 'B', false );
-		planner.AddActionToDatabase( action );
+		planner.AddActionToDatabase( rftl::move( action ) );
 	}
 	{
 		PartialPlanner::Action action;
 		action.mMeta = "+B";
 		action.mPostconditions.mStates.emplace( 'B', true );
-		planner.AddActionToDatabase( action );
+		planner.AddActionToDatabase( rftl::move( action ) );
 	}
 
 	PartialPlanner::Preconditions initialConditions;
@@ -159,7 +159,7 @@ TEST( LogicPartialPlanner, BadOption )
 		PartialPlanner::Action action;
 		action.mMeta = "+A";
 		action.mPostconditions.mStates.emplace( 'A', true );
-		planner.AddActionToDatabase( action );
+		planner.AddActionToDatabase( rftl::move( action ) );
 	}
 	{
 		// If the planner tries this one it will fail
@@ -168,14 +168,14 @@ TEST( LogicPartialPlanner, BadOption )
 		action.mPreconditions.mStates.emplace( 'A', true );
 		action.mPostconditions.mStates.emplace( 'A', false );
 		action.mPostconditions.mStates.emplace( 'B', true );
-		planner.AddActionToDatabase( action );
+		planner.AddActionToDatabase( rftl::move( action ) );
 	}
 	{
 		// If the planner tries this one it will succeed
 		PartialPlanner::Action action;
 		action.mMeta = "+B";
 		action.mPostconditions.mStates.emplace( 'B', true );
-		planner.AddActionToDatabase( action );
+		planner.AddActionToDatabase( rftl::move( action ) );
 	}
 
 	PartialPlanner::Preconditions initialConditions;
@@ -207,14 +207,14 @@ TEST( LogicPartialPlanner, MutuallyDependentPair )
 		action.mMeta = "+A-B";
 		action.mPostconditions.mStates.emplace( 'A', true );
 		action.mPostconditions.mStates.emplace( 'B', false );
-		planner.AddActionToDatabase( action );
+		planner.AddActionToDatabase( rftl::move( action ) );
 	}
 	{
 		PartialPlanner::Action action;
 		action.mMeta = "+B-A";
 		action.mPostconditions.mStates.emplace( 'A', false );
 		action.mPostconditions.mStates.emplace( 'B', true );
-		planner.AddActionToDatabase( action );
+		planner.AddActionToDatabase( rftl::move( action ) );
 	}
 
 	PartialPlanner::Preconditions initialConditions;

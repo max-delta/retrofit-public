@@ -77,7 +77,7 @@ bool FrameBuilder::AddTask( TaskRepresentation&& taskRepresentation, UniquePtr<s
 		RFLOG_WARNING( nullptr, RFCAT_FRAMEBUILDER, "Null task will be planned, but have no outward effect when executed" );
 	}
 
-	mPartialPlanner.AddActionToDatabase( taskRepresentation );
+	mPartialPlanner.AddActionToDatabase( rftl::move( taskRepresentation ) );
 	mTaskHandles.emplace_back( rftl::move( cloneableTask ) );
 	return true;
 }
