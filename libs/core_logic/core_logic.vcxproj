@@ -33,9 +33,13 @@
 		<ClInclude Include="stdafx.h" />
 	</ItemGroup>
 	<ItemGroup>
+		<ClCompile Include="PartialPlanner.cpp" />
 		<ClCompile Include="stdafx.cpp">
 			<PrecompiledHeader>Create</PrecompiledHeader>
 		</ClCompile>
+	</ItemGroup>
+	<ItemGroup>
+		<None Include="PartialPlanner.inl" />
 	</ItemGroup>
 	<Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 	<ImportGroup Label="ExtensionTargets">

@@ -8,5 +8,9 @@
 	</ItemGroup>
 	<ItemGroup>
 		<ClCompile Include="stdafx.cpp" />
+		<ClCompile Include="PartialPlanner.cpp" />
+	</ItemGroup>
+	<ItemGroup>
+		<None Include="PartialPlanner.inl" />
 	</ItemGroup>
 </Project>
