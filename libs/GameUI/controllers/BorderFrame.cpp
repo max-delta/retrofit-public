@@ -132,8 +132,8 @@ void BorderFrame::OnRender( UIConstContext const& context, Container const& cont
 			gfx::ppu::CoordElem const reduction =
 				rftl::min(
 					bounds.ShortestDimension(),
-					math::integer_cast<gfx::ppu::CoordElem>(
-						reductionFactor * gfx::ppu::kTileSize / 4u ) );
+					angry_cast<gfx::ppu::CoordElem>( reductionFactor *
+						math::integer_cast<gfx::ppu::CoordElem>( gfx::ppu::kTileSize / 4u ) ) );
 			bounds = bounds.Grown( -reduction );
 		}
 
