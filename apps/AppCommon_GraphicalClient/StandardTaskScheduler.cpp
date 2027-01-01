@@ -36,7 +36,7 @@ StandardTaskScheduler::StandardTaskScheduler( bool createMainThreadWorker, size_
 		WeakSharedPtr<scheduling::TaskWorker> tempHandle = mTaskScheduler->RegisterWorker( rftl::move( newWorker ) );
 		newThreadedWorker->mWorkerHandle = tempHandle.Lock();
 
-		// Run worker asyncronously
+		// Run worker asynchronously
 		RF_ASSERT( newThreadedWorker->mTerminateWorker.load( rftl::memory_order::acquire ) == false );
 		auto threadedWorker =
 			[](

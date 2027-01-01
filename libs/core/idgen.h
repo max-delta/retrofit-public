@@ -78,7 +78,7 @@ public:
 		}
 
 		ID const newID = mStorage.fetch_add( 1, rftl::memory_order::acq_rel );
-		RF_ASSERT_MSG( newID != kInvalid, "Invalid ID generation, probabaly from roll-over" );
+		RF_ASSERT_MSG( newID != kInvalid, "Invalid ID generation, probably from roll-over" );
 		return newID;
 	}
 
@@ -86,7 +86,7 @@ public:
 	ID GetLastGeneratedID() const
 	{
 		ID const nextID = mStorage.load( rftl::memory_order::acquire );
-		RF_ASSERT_MSG( nextID > kInvalid, "Invalid ID generation, probabaly from roll-over" );
+		RF_ASSERT_MSG( nextID > kInvalid, "Invalid ID generation, probably from roll-over" );
 		return nextID - 1;
 	}
 
