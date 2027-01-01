@@ -40,6 +40,24 @@ public:
 	NonloopingIDGenerator() = default;
 
 	// Thread-safe
+	NonloopingIDGenerator( NonloopingIDGenerator&& rhs )
+	{
+		ID const newVal = rhs.mStorage.exchange( kInvalid, rftl::memory_order::acq_rel );
+		mStorage.store( newVal, rftl::memory_order::release );
+	}
+
+	// Thread-safe
+	NonloopingIDGenerator& operator=( NonloopingIDGenerator&& rhs )
+	{
+		if( this != &rhs )
+		{
+			ID const newVal = rhs.mStorage.exchange( kInvalid, rftl::memory_order::acq_rel );
+			mStorage.store( newVal, rftl::memory_order::release );
+		}
+		return *this;
+	}
+
+	// Thread-safe
 	ID Generate()
 	{
 		if( kRolloverUnrealistic )
