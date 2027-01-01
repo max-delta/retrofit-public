@@ -14,20 +14,20 @@ TEST( AsyncThread, Basic )
 	rftl::atomic<bool> prepped = false;
 	auto prep = [&prepped]() -> void //
 	{
-		prepped.store( true, rftl::memory_order::memory_order_release );
+		prepped.store( true, rftl::memory_order::release );
 	};
 
 	rftl::atomic<bool> ready = false;
 	rftl::atomic<bool> ran = false;
 	auto work = [&ran]() -> void //
 	{
-		ran.store( true, rftl::memory_order::memory_order_release );
+		ran.store( true, rftl::memory_order::release );
 	};
 	auto workCheck = [&ready, &ran]() -> bool //
 	{
 		return //
-			( ready.load( rftl::memory_order::memory_order_acquire ) == true ) &&
-			( ran.load( rftl::memory_order::memory_order_acquire ) == false );
+			( ready.load( rftl::memory_order::acquire ) == true ) &&
+			( ran.load( rftl::memory_order::acquire ) == false );
 	};
 
 	static constexpr auto pause = []() -> void //
@@ -46,26 +46,26 @@ TEST( AsyncThread, Basic )
 	ASSERT_TRUE( thread.IsStarted() );
 
 	pause();
-	ASSERT_FALSE( ready.load( rftl::memory_order::memory_order_acquire ) );
-	ASSERT_FALSE( ran.load( rftl::memory_order::memory_order_acquire ) );
-	ready.store( true, rftl::memory_order::memory_order_release );
+	ASSERT_FALSE( ready.load( rftl::memory_order::acquire ) );
+	ASSERT_FALSE( ran.load( rftl::memory_order::acquire ) );
+	ready.store( true, rftl::memory_order::release );
 
 	thread.Wake();
 	ASSERT_TRUE( thread.IsStarted() );
 
-	while( ran.load( rftl::memory_order::memory_order_acquire ) == false )
+	while( ran.load( rftl::memory_order::acquire ) == false )
 	{
 		pause();
 	}
-	ASSERT_TRUE( prepped.load( rftl::memory_order::memory_order_acquire ) );
-	ASSERT_TRUE( ready.load( rftl::memory_order::memory_order_acquire ) );
-	ASSERT_TRUE( ran.load( rftl::memory_order::memory_order_acquire ) );
+	ASSERT_TRUE( prepped.load( rftl::memory_order::acquire ) );
+	ASSERT_TRUE( ready.load( rftl::memory_order::acquire ) );
+	ASSERT_TRUE( ran.load( rftl::memory_order::acquire ) );
 	ASSERT_TRUE( thread.IsStarted() );
 
 	thread.Stop();
-	ASSERT_TRUE( prepped.load( rftl::memory_order::memory_order_acquire ) );
-	ASSERT_TRUE( ready.load( rftl::memory_order::memory_order_acquire ) );
-	ASSERT_TRUE( ran.load( rftl::memory_order::memory_order_acquire ) );
+	ASSERT_TRUE( prepped.load( rftl::memory_order::acquire ) );
+	ASSERT_TRUE( ready.load( rftl::memory_order::acquire ) );
+	ASSERT_TRUE( ran.load( rftl::memory_order::acquire ) );
 	ASSERT_FALSE( thread.IsStarted() );
 }
 

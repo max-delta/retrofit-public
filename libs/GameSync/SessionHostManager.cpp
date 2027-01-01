@@ -141,7 +141,7 @@ void SessionHostManager::StartHostingASession()
 		};
 		auto workCheck = [this]() -> bool //
 		{
-			bool const wasUneventful = mLastValidationUneventful.exchange( false, rftl::memory_order::memory_order_acquire );
+			bool const wasUneventful = mLastValidationUneventful.exchange( false, rftl::memory_order::acquire );
 			if( wasUneventful )
 			{
 				return false;
@@ -262,7 +262,7 @@ bool SessionHostManager::AttemptPlayerChange( input::PlayerID id, bool claim )
 	ConnectionIdentifier const& localConnID = mSessionMembers.mLocalConnection;
 	RF_ASSERT( localConnID != kInvalidConnectionIdentifier );
 
-	mLocalPlayerChangesMade.store( true, rftl::memory_order::memory_order_release );
+	mLocalPlayerChangesMade.store( true, rftl::memory_order::release );
 	if( claim )
 	{
 		return mSessionMembers.TryClaimPlayer( id, localConnID );
@@ -394,7 +394,7 @@ void SessionHostManager::ValidateUntrustedConnections()
 	}
 	if( untrustedConnections.empty() )
 	{
-		mLastValidationUneventful.store( true, rftl::memory_order::memory_order_release );
+		mLastValidationUneventful.store( true, rftl::memory_order::release );
 		return;
 	}
 
@@ -508,7 +508,7 @@ void SessionHostManager::ValidateUntrustedConnections()
 	}
 	if( untrustedConnections.empty() )
 	{
-		mLastValidationUneventful.store( true, rftl::memory_order::memory_order_release );
+		mLastValidationUneventful.store( true, rftl::memory_order::release );
 		return;
 	}
 
@@ -597,7 +597,7 @@ protocol::ReadResult SessionHostManager::HandleMessage( MessageParams const& par
 			}
 			if( changeSuccess )
 			{
-				mLocalPlayerChangesMade.store( true, rftl::memory_order::memory_order_release );
+				mLocalPlayerChangesMade.store( true, rftl::memory_order::release );
 			}
 		}
 		return ReadResult::kSuccess;
@@ -709,7 +709,7 @@ void SessionHostManager::DoMessageWork( MessageWorkParams const& params )
 		}
 
 		// Check for other player changes
-		bool const localPlayerChangesMade = mLocalPlayerChangesMade.exchange( false, rftl::memory_order::memory_order_acq_rel );
+		bool const localPlayerChangesMade = mLocalPlayerChangesMade.exchange( false, rftl::memory_order::acq_rel );
 		if( localPlayerChangesMade )
 		{
 			sessionMembersChanged = true;

@@ -65,7 +65,7 @@ void InsertFallbackLogger()
 
 void RemoveFallbackLoggerIfPresent()
 {
-	HandlerID const previousFallbackHandlerID = sFallbackHandlerID.exchange( kInvalidHandlerID, rftl::memory_order::memory_order_acq_rel );
+	HandlerID const previousFallbackHandlerID = sFallbackHandlerID.exchange( kInvalidHandlerID, rftl::memory_order::acq_rel );
 	if( previousFallbackHandlerID != kInvalidHandlerID )
 	{
 		UnregisterHandler( previousFallbackHandlerID );

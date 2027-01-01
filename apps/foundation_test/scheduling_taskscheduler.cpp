@@ -23,7 +23,7 @@ static rftl::atomic_uint8_t sU8Val = 0;
 
 void IncU8Val()
 {
-	sU8Val.fetch_add( 1, rftl::memory_order::memory_order_release );
+	sU8Val.fetch_add( 1, rftl::memory_order::release );
 }
 
 }
@@ -35,7 +35,7 @@ TEST( Scheduling, SingleThreadedSchedulerLifetime )
 	TaskScheduler scheduler;
 	static constexpr uint8_t kInitialValue = 0;
 	static constexpr uint8_t kDesiredValue = 10;
-	details::sU8Val.store( kInitialValue, rftl::memory_order::memory_order_release );
+	details::sU8Val.store( kInitialValue, rftl::memory_order::release );
 
 	// Register worker
 	WeakSharedPtr<TaskWorker> worker;
@@ -56,7 +56,7 @@ TEST( Scheduling, SingleThreadedSchedulerLifetime )
 	// Worker will fail to find work
 	ASSERT_TRUE( scheduler.AllTasksAreCurrentlyCompleted() );
 	executingWorker->ExecuteUntilStarved();
-	ASSERT_EQ( details::sU8Val.load( rftl::memory_order::memory_order_acquire ), kInitialValue );
+	ASSERT_EQ( details::sU8Val.load( rftl::memory_order::acquire ), kInitialValue );
 
 	// Register pool
 	WeakPtr<TaskPool> pool;
@@ -74,7 +74,7 @@ TEST( Scheduling, SingleThreadedSchedulerLifetime )
 	// Worker will fail to find work
 	ASSERT_TRUE( scheduler.AllTasksAreCurrentlyCompleted() );
 	executingWorker->ExecuteUntilStarved();
-	ASSERT_EQ( details::sU8Val.load( rftl::memory_order::memory_order_acquire ), kInitialValue );
+	ASSERT_EQ( details::sU8Val.load( rftl::memory_order::acquire ), kInitialValue );
 
 	// Add tasks
 	for( uint8_t i = kInitialValue; i < kDesiredValue; i++ )
@@ -95,18 +95,18 @@ TEST( Scheduling, SingleThreadedSchedulerLifetime )
 	// Worker will fail to find work
 	ASSERT_FALSE( scheduler.AllTasksAreCurrentlyCompleted() );
 	executingWorker->ExecuteUntilStarved();
-	ASSERT_EQ( details::sU8Val.load( rftl::memory_order::memory_order_acquire ), kInitialValue );
+	ASSERT_EQ( details::sU8Val.load( rftl::memory_order::acquire ), kInitialValue );
 
 	// Start dispatching
 	scheduler.StartDispatching();
 
 	// Worker will find and execute work
 	executingWorker->ExecuteUntilStarved();
-	ASSERT_EQ( details::sU8Val.load( rftl::memory_order::memory_order_acquire ), kDesiredValue );
+	ASSERT_EQ( details::sU8Val.load( rftl::memory_order::acquire ), kDesiredValue );
 
 	// Worker will fail to find work
 	executingWorker->ExecuteUntilStarved();
-	ASSERT_EQ( details::sU8Val.load( rftl::memory_order::memory_order_acquire ), kDesiredValue );
+	ASSERT_EQ( details::sU8Val.load( rftl::memory_order::acquire ), kDesiredValue );
 
 	// Stop dispatching
 	scheduler.StopDispatching( true );
@@ -114,7 +114,7 @@ TEST( Scheduling, SingleThreadedSchedulerLifetime )
 	// Worker will fail to find work
 	ASSERT_TRUE( scheduler.AllTasksAreCurrentlyCompleted() );
 	executingWorker->ExecuteUntilStarved();
-	ASSERT_EQ( details::sU8Val.load( rftl::memory_order::memory_order_acquire ), kDesiredValue );
+	ASSERT_EQ( details::sU8Val.load( rftl::memory_order::acquire ), kDesiredValue );
 
 	// Unregister pool
 	scheduler.UnregisterPool( pool );
@@ -122,7 +122,7 @@ TEST( Scheduling, SingleThreadedSchedulerLifetime )
 	// Worker will fail to find work
 	ASSERT_TRUE( scheduler.AllTasksAreCurrentlyCompleted() );
 	executingWorker->ExecuteUntilStarved();
-	ASSERT_EQ( details::sU8Val.load( rftl::memory_order::memory_order_acquire ), kDesiredValue );
+	ASSERT_EQ( details::sU8Val.load( rftl::memory_order::acquire ), kDesiredValue );
 
 	// Unregister worker
 	{
@@ -135,7 +135,7 @@ TEST( Scheduling, SingleThreadedSchedulerLifetime )
 		// Worker will fail to find work
 		ASSERT_TRUE( scheduler.AllTasksAreCurrentlyCompleted() );
 		executingWorker->ExecuteUntilStarved();
-		ASSERT_EQ( details::sU8Val.load( rftl::memory_order::memory_order_acquire ), kDesiredValue );
+		ASSERT_EQ( details::sU8Val.load( rftl::memory_order::acquire ), kDesiredValue );
 
 		// Stop executing worker
 		strongWorker = nullptr;
@@ -151,7 +151,7 @@ TEST( Scheduling, AsyncThreadedSchedulerLifetime )
 	TaskScheduler scheduler;
 	static constexpr uint8_t kInitialValue = 0;
 	static constexpr uint8_t kDesiredValue = 10;
-	details::sU8Val.store( kInitialValue, rftl::memory_order::memory_order_release );
+	details::sU8Val.store( kInitialValue, rftl::memory_order::release );
 
 	// Register worker
 	WeakSharedPtr<TaskWorker> worker;
@@ -176,7 +176,7 @@ TEST( Scheduling, AsyncThreadedSchedulerLifetime )
 		rftl::atomic_bool const* shouldTerminate )->
 		void
 	{
-		while( shouldTerminate->load( rftl::memory_order::memory_order_acquire ) == false )
+		while( shouldTerminate->load( rftl::memory_order::acquire ) == false )
 		{
 			worker->ExecuteUntilStarved();
 			rftl::this_thread::yield();
@@ -186,7 +186,7 @@ TEST( Scheduling, AsyncThreadedSchedulerLifetime )
 
 	// Worker will fail to find work
 	ASSERT_TRUE( scheduler.AllTasksAreCurrentlyCompleted() );
-	ASSERT_EQ( details::sU8Val.load( rftl::memory_order::memory_order_acquire ), kInitialValue );
+	ASSERT_EQ( details::sU8Val.load( rftl::memory_order::acquire ), kInitialValue );
 
 	// Register pool
 	WeakPtr<TaskPool> pool;
@@ -203,7 +203,7 @@ TEST( Scheduling, AsyncThreadedSchedulerLifetime )
 
 	// Worker will fail to find work
 	ASSERT_TRUE( scheduler.AllTasksAreCurrentlyCompleted() );
-	ASSERT_EQ( details::sU8Val.load( rftl::memory_order::memory_order_acquire ), kInitialValue );
+	ASSERT_EQ( details::sU8Val.load( rftl::memory_order::acquire ), kInitialValue );
 
 	// Add tasks
 	for( uint8_t i = kInitialValue; i < kDesiredValue; i++ )
@@ -223,17 +223,17 @@ TEST( Scheduling, AsyncThreadedSchedulerLifetime )
 
 	// Worker will fail to find work
 	ASSERT_FALSE( scheduler.AllTasksAreCurrentlyCompleted() );
-	ASSERT_EQ( details::sU8Val.load( rftl::memory_order::memory_order_acquire ), kInitialValue );
+	ASSERT_EQ( details::sU8Val.load( rftl::memory_order::acquire ), kInitialValue );
 
 	// Start dispatching
 	scheduler.StartDispatching();
 
 	// Worker will find and execute work
-	while( details::sU8Val.load( rftl::memory_order::memory_order_acquire ) < kDesiredValue )
+	while( details::sU8Val.load( rftl::memory_order::acquire ) < kDesiredValue )
 	{
 		rftl::this_thread::yield();
 	}
-	ASSERT_EQ( details::sU8Val.load( rftl::memory_order::memory_order_acquire ), kDesiredValue );
+	ASSERT_EQ( details::sU8Val.load( rftl::memory_order::acquire ), kDesiredValue );
 
 	// Stop dispatching
 	scheduler.StopDispatching( true );
@@ -252,11 +252,11 @@ TEST( Scheduling, AsyncThreadedSchedulerLifetime )
 
 		// Worker will fail to find work
 		ASSERT_TRUE( scheduler.AllTasksAreCurrentlyCompleted() );
-		ASSERT_EQ( details::sU8Val.load( rftl::memory_order::memory_order_acquire ), kDesiredValue );
+		ASSERT_EQ( details::sU8Val.load( rftl::memory_order::acquire ), kDesiredValue );
 	}
 
 	// Stop executing worker
-	terminateWorkerThread.store( true, rftl::memory_order::memory_order_release );
+	terminateWorkerThread.store( true, rftl::memory_order::release );
 	threadResultHandle.wait();
 	strongWorker = nullptr;
 	ASSERT_EQ( worker.Weaken(), nullptr );

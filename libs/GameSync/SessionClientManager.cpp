@@ -95,7 +95,7 @@ void SessionClientManager::StartReceivingASession()
 		};
 		auto workCheck = [this]() -> bool //
 		{
-			bool const wasUneventful = mLastHandshakeUneventful.exchange( false, rftl::memory_order::memory_order_acquire );
+			bool const wasUneventful = mLastHandshakeUneventful.exchange( false, rftl::memory_order::acquire );
 			if( wasUneventful )
 			{
 				return false;
@@ -104,14 +104,14 @@ void SessionClientManager::StartReceivingASession()
 		};
 		auto termCheck = [this]() -> bool //
 		{
-			return mShouldReceiveASession.load( rftl::memory_order::memory_order_acquire ) == false;
+			return mShouldReceiveASession.load( rftl::memory_order::acquire ) == false;
 		};
 		mHandshakeThread.Init( prep, work, workCheck, termCheck );
 		mHandshakeThread.SetSafetyWakeupInterval( kHandshakeThrottle );
 	}
 
 	// Indicate the thread should run
-	bool const wasReceiving = mShouldReceiveASession.exchange( true, rftl::memory_order::memory_order_acq_rel );
+	bool const wasReceiving = mShouldReceiveASession.exchange( true, rftl::memory_order::acq_rel );
 	RF_ASSERT( wasReceiving == false );
 
 	RF_ASSERT( mHandshakeThread.IsStarted() == false );
@@ -127,7 +127,7 @@ void SessionClientManager::StopReceivingASession()
 
 	// Indicate our intent, which could potentially result in the handshake
 	//  thread stopping on its own if we're extremely lucky
-	bool const wasReceiving = mShouldReceiveASession.exchange( false, rftl::memory_order::memory_order_acq_rel );
+	bool const wasReceiving = mShouldReceiveASession.exchange( false, rftl::memory_order::acq_rel );
 	RF_ASSERT( wasReceiving );
 
 	// Stop all host connections
@@ -227,7 +227,7 @@ void SessionClientManager::DoHandshakes()
 		if( hostConnection.HasHandshake() )
 		{
 			// Already has handshake
-			mLastHandshakeUneventful.store( true, rftl::memory_order::memory_order_release );
+			mLastHandshakeUneventful.store( true, rftl::memory_order::release );
 			return;
 		}
 	}
@@ -263,7 +263,7 @@ void SessionClientManager::DoHandshakes()
 			if( incomingSize == 0 )
 			{
 				// No data yet
-				mLastHandshakeUneventful.store( true, rftl::memory_order::memory_order_release );
+				mLastHandshakeUneventful.store( true, rftl::memory_order::release );
 				return;
 			}
 

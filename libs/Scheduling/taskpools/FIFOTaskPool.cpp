@@ -23,8 +23,8 @@ FIFOTaskPool::TaskRecord& FIFOTaskPool::TaskRecord::operator=( TaskRecord&& rhs 
 	{
 		RF_MOVE_ASSIGN( mID );
 		RF_MOVE_ASSIGN( mTask );
-		this->mBlocked.store( rhs.mBlocked.load( rftl::memory_order::memory_order_acquire ), rftl::memory_order::memory_order_release );
-		this->mAbortPending.store( rhs.mAbortPending.load( rftl::memory_order::memory_order_acquire ), rftl::memory_order::memory_order_release );
+		this->mBlocked.store( rhs.mBlocked.load( rftl::memory_order::acquire ), rftl::memory_order::release );
+		this->mAbortPending.store( rhs.mAbortPending.load( rftl::memory_order::acquire ), rftl::memory_order::release );
 	}
 	return *this;
 }
@@ -73,11 +73,11 @@ void FIFOTaskPool::AttemptAbortTask( TaskID taskID )
 		{
 			if( record.mID == taskID )
 			{
-				bool const wasAlreadyBlocked = record.mBlocked.exchange( true, rftl::memory_order::memory_order_acq_rel );
+				bool const wasAlreadyBlocked = record.mBlocked.exchange( true, rftl::memory_order::acq_rel );
 				if( wasAlreadyBlocked )
 				{
 					// Failed to abort, will try later
-					record.mAbortPending.store( true, rftl::memory_order::memory_order_release );
+					record.mAbortPending.store( true, rftl::memory_order::release );
 					return;
 				}
 			}
@@ -121,13 +121,13 @@ void FIFOTaskPool::FetchAndBlockNextUnblockedTask( Task*& task, TaskID& taskID )
 		{
 			// Skip tasks with pending abortion
 			// NOTE: Relaxed memory order, don't particularly care
-			if( record.mAbortPending.load( rftl::memory_order::memory_order_relaxed ) )
+			if( record.mAbortPending.load( rftl::memory_order::relaxed ) )
 			{
 				continue;
 			}
 
 			// Attempt to block
-			bool const wasAlreadyBlocked = record.mBlocked.exchange( true, rftl::memory_order::memory_order_acq_rel );
+			bool const wasAlreadyBlocked = record.mBlocked.exchange( true, rftl::memory_order::acq_rel );
 			if( wasAlreadyBlocked )
 			{
 				continue;
@@ -158,7 +158,7 @@ void FIFOTaskPool::ReturnAndUnblockTask( TaskID taskID, TaskState newState )
 		{
 			if( record.mID == taskID )
 			{
-				bool const wasBlocked = record.mBlocked.exchange( false, rftl::memory_order::memory_order_acq_rel );
+				bool const wasBlocked = record.mBlocked.exchange( false, rftl::memory_order::acq_rel );
 				RF_ASSERT_MSG( wasBlocked, "Double-unblock of task" );
 			}
 		}
@@ -180,7 +180,7 @@ void FIFOTaskPool::RemoveBlockedTask( TaskID taskID, TaskState newState )
 			TaskRecord& record = *iter;
 			if( record.mID == taskID )
 			{
-				RF_ASSERT_MSG( record.mBlocked.load( rftl::memory_order::memory_order_acquire ), "Attempting to remove a non-blocked task" );
+				RF_ASSERT_MSG( record.mBlocked.load( rftl::memory_order::acquire ), "Attempting to remove a non-blocked task" );
 
 				TaskPtr task = rftl::move( record.mTask );
 				mTaskRecords.erase( iter );

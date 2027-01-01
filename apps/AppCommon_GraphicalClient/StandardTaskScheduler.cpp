@@ -37,7 +37,7 @@ StandardTaskScheduler::StandardTaskScheduler( bool createMainThreadWorker, size_
 		newThreadedWorker->mWorkerHandle = tempHandle.Lock();
 
 		// Run worker asyncronously
-		RF_ASSERT( newThreadedWorker->mTerminateWorker.load( rftl::memory_order::memory_order_acquire ) == false );
+		RF_ASSERT( newThreadedWorker->mTerminateWorker.load( rftl::memory_order::acquire ) == false );
 		auto threadedWorker =
 			[](
 				scheduling::ThreadableTaskWorker* worker,
@@ -49,7 +49,7 @@ StandardTaskScheduler::StandardTaskScheduler( bool createMainThreadWorker, size_
 			bool sleepMode = false;
 
 			// Run until terminated
-			while( shouldTerminate->load( rftl::memory_order::memory_order_acquire ) == false )
+			while( shouldTerminate->load( rftl::memory_order::acquire ) == false )
 			{
 				size_t const numExecutions = worker->ExecuteUntilStarved();
 
@@ -152,7 +152,7 @@ StandardTaskScheduler::~StandardTaskScheduler()
 	for( UniquePtr<ThreadedWorker>& worker : mThreadedWorkers )
 	{
 		mTaskScheduler->UnregisterWorker( worker->mWorkerHandle );
-		worker->mTerminateWorker.store( true, rftl::memory_order::memory_order_release );
+		worker->mTerminateWorker.store( true, rftl::memory_order::release );
 	}
 
 	// Wait for all worker threads

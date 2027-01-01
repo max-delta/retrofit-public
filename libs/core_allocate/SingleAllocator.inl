@@ -17,7 +17,7 @@ inline SingleAllocator<MaxTotalSize, Align>::SingleAllocator( ExplicitDefaultCon
 template<size_t MaxTotalSize, size_t Align>
 inline SingleAllocator<MaxTotalSize, Align>::~SingleAllocator()
 {
-	if( GetCurrentCount() > 0 && mHasRelinquishedAllAllocations.load( rftl::memory_order::memory_order_acquire ) == false )
+	if( GetCurrentCount() > 0 && mHasRelinquishedAllAllocations.load( rftl::memory_order::acquire ) == false )
 	{
 		RF_RETAIL_FATAL_MSG( "~SingleAllocator()", "Non-zero allocation count" );
 	}
@@ -28,19 +28,19 @@ inline SingleAllocator<MaxTotalSize, Align>::~SingleAllocator()
 template<size_t MaxTotalSize, size_t Align>
 inline void* SingleAllocator<MaxTotalSize, Align>::Allocate( size_t size )
 {
-	if( mHasRelinquishedAllAllocations.load( rftl::memory_order::memory_order_acquire ) )
+	if( mHasRelinquishedAllAllocations.load( rftl::memory_order::acquire ) )
 	{
 		RF_RETAIL_FATAL_MSG( "SingleAllocator::Allocate(...)", "Allocations relinquished" );
 	}
 
-	bool const hadAllocation = mHasAllocation.exchange( true, rftl::memory_order::memory_order_acq_rel );
+	bool const hadAllocation = mHasAllocation.exchange( true, rftl::memory_order::acq_rel );
 	if( hadAllocation )
 	{
 		return nullptr;
 	}
 	if( size > MaxTotalSize )
 	{
-		mHasAllocation.store( false, rftl::memory_order::memory_order_release );
+		mHasAllocation.store( false, rftl::memory_order::release );
 		return nullptr;
 	}
 	return &mStorageBytes[0];
@@ -71,7 +71,7 @@ inline void SingleAllocator<MaxTotalSize, Align>::Delete( void* ptr )
 {
 	RF_ASSERT( ptr == &mStorageBytes[0] );
 
-	bool const hadAllocation = mHasAllocation.exchange( false, rftl::memory_order::memory_order_acq_rel );
+	bool const hadAllocation = mHasAllocation.exchange( false, rftl::memory_order::acq_rel );
 	if( hadAllocation == false )
 	{
 		RF_DBGFAIL();
@@ -100,7 +100,7 @@ inline size_t SingleAllocator<MaxTotalSize, Align>::GetCurrentSize() const
 template<size_t MaxTotalSize, size_t Align>
 inline size_t SingleAllocator<MaxTotalSize, Align>::GetCurrentCount() const
 {
-	if( mHasAllocation.load( rftl::memory_order::memory_order_acquire ) )
+	if( mHasAllocation.load( rftl::memory_order::acquire ) )
 	{
 		return 1;
 	}
@@ -115,7 +115,7 @@ inline size_t SingleAllocator<MaxTotalSize, Align>::GetCurrentCount() const
 template<size_t MaxTotalSize, size_t Align>
 inline void SingleAllocator<MaxTotalSize, Align>::RelinquishAllAllocations()
 {
-	mHasRelinquishedAllAllocations.store( true, rftl::memory_order::memory_order_release );
+	mHasRelinquishedAllAllocations.store( true, rftl::memory_order::release );
 }
 
 ///////////////////////////////////////////////////////////////////////////////

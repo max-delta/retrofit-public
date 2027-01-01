@@ -17,7 +17,7 @@ TEST( ThreadSignal, Basic )
 
 	static constexpr auto wait = []( rftl::atomic<bool>& ready, ThreadSignal& signal ) -> void //
 	{
-		ready.store( true, rftl::memory_order::memory_order_release );
+		ready.store( true, rftl::memory_order::release );
 		signal.Wait();
 	};
 
@@ -30,7 +30,7 @@ TEST( ThreadSignal, Basic )
 		// NOTE: In such an edge-case, the signal will be sent and dropped
 		//  before the wait has begun, and the wait will be left blocking on
 		//  the thread with no further signals coming
-		while( ready.load( rftl::memory_order::memory_order_acquire ) == false )
+		while( ready.load( rftl::memory_order::acquire ) == false )
 		{
 			rftl::this_thread::yield();
 		}

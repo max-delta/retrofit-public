@@ -18,7 +18,7 @@ inline LinearAllocator<MaxTotalSize, Align>::LinearAllocator( ExplicitDefaultCon
 template<size_t MaxTotalSize, size_t Align>
 inline LinearAllocator<MaxTotalSize, Align>::~LinearAllocator()
 {
-	if( GetCurrentCount() > 0 && mHasRelinquishedAllAllocations.load( rftl::memory_order::memory_order_acquire ) == false )
+	if( GetCurrentCount() > 0 && mHasRelinquishedAllAllocations.load( rftl::memory_order::acquire ) == false )
 	{
 		RF_RETAIL_FATAL_MSG( "~LinearAllocator()", "Non-zero allocation count" );
 	}
@@ -31,12 +31,12 @@ inline void* LinearAllocator<MaxTotalSize, Align>::Allocate( size_t size )
 {
 	size_t const alignedSize = math::SnapHighest( size, kAlignment );
 
-	size_t const startingOffset = mBytesAllocated.fetch_add( alignedSize, rftl::memory_order::memory_order_acq_rel );
+	size_t const startingOffset = mBytesAllocated.fetch_add( alignedSize, rftl::memory_order::acq_rel );
 	if( startingOffset >= kMaxTotalSize )
 	{
 		// Already beyond buffer
 		// NOTE: This may happen if two or more allocations both fail at the same time
-		mBytesAllocated.fetch_sub( alignedSize, rftl::memory_order::memory_order_acq_rel );
+		mBytesAllocated.fetch_sub( alignedSize, rftl::memory_order::acq_rel );
 		return nullptr;
 	}
 
@@ -46,16 +46,16 @@ inline void* LinearAllocator<MaxTotalSize, Align>::Allocate( size_t size )
 	{
 		// Not enough buffer
 		// NOTE: This may happen if two or more allocations both fail at the same time
-		mBytesAllocated.fetch_sub( alignedSize, rftl::memory_order::memory_order_acq_rel );
+		mBytesAllocated.fetch_sub( alignedSize, rftl::memory_order::acq_rel );
 		return nullptr;
 	}
 
-	if( mHasRelinquishedAllAllocations.load( rftl::memory_order::memory_order_acquire ) )
+	if( mHasRelinquishedAllAllocations.load( rftl::memory_order::acquire ) )
 	{
 		RF_RETAIL_FATAL_MSG( "LinearAllocator::Allocate(...)", "Allocations relinquished" );
 	}
 
-	mCurrentAllocations.fetch_add( 1, rftl::memory_order::memory_order_acq_rel );
+	mCurrentAllocations.fetch_add( 1, rftl::memory_order::acq_rel );
 	return &mStorageBytes[startingOffset];
 }
 
@@ -85,7 +85,7 @@ inline void LinearAllocator<MaxTotalSize, Align>::Delete( void* ptr )
 	RF_ASSERT( IsPointerWithinAllocationRange( ptr ) );
 
 	// NOTE: No deletion actually happens
-	mCurrentAllocations.fetch_sub( 1, rftl::memory_order::memory_order_acq_rel );
+	mCurrentAllocations.fetch_sub( 1, rftl::memory_order::acq_rel );
 }
 
 
@@ -101,7 +101,7 @@ inline size_t LinearAllocator<MaxTotalSize, Align>::GetMaxSize() const
 template<size_t MaxTotalSize, size_t Align>
 inline size_t LinearAllocator<MaxTotalSize, Align>::GetCurrentSize() const
 {
-	return mBytesAllocated.load( rftl::memory_order::memory_order_acquire );
+	return mBytesAllocated.load( rftl::memory_order::acquire );
 }
 
 
@@ -109,7 +109,7 @@ inline size_t LinearAllocator<MaxTotalSize, Align>::GetCurrentSize() const
 template<size_t MaxTotalSize, size_t Align>
 inline size_t LinearAllocator<MaxTotalSize, Align>::GetCurrentCount() const
 {
-	return mCurrentAllocations.load( rftl::memory_order::memory_order_acquire );
+	return mCurrentAllocations.load( rftl::memory_order::acquire );
 }
 
 
@@ -117,7 +117,7 @@ inline size_t LinearAllocator<MaxTotalSize, Align>::GetCurrentCount() const
 template<size_t MaxTotalSize, size_t Align>
 inline void LinearAllocator<MaxTotalSize, Align>::RelinquishAllAllocations()
 {
-	mHasRelinquishedAllAllocations.store( true, rftl::memory_order::memory_order_release );
+	mHasRelinquishedAllAllocations.store( true, rftl::memory_order::release );
 }
 
 

@@ -65,8 +65,8 @@ void AsyncThread::Start()
 		return;
 	}
 
-	RF_ASSERT( mRunFlag.load( rftl::memory_order::memory_order_acquire ) == false );
-	mRunFlag.store( true, rftl::memory_order::memory_order_release );
+	RF_ASSERT( mRunFlag.load( rftl::memory_order::acquire ) == false );
+	mRunFlag.store( true, rftl::memory_order::release );
 	mThread = rftl::thread( WorkThread, rftl::ref( *this ) );
 	RF_ASSERT( IsStartedGuarded( lock ) );
 }
@@ -83,8 +83,8 @@ void AsyncThread::Stop()
 		return;
 	}
 
-	RF_ASSERT( mRunFlag.load( rftl::memory_order::memory_order_acquire ) );
-	mRunFlag.store( false, rftl::memory_order::memory_order_release );
+	RF_ASSERT( mRunFlag.load( rftl::memory_order::acquire ) );
+	mRunFlag.store( false, rftl::memory_order::release );
 	Wake();
 	mThread.join();
 	mThread = {};
@@ -104,7 +104,7 @@ void AsyncThread::SetSafetyWakeupInterval( rftl::chrono::nanoseconds duration )
 {
 	mSafetyWakeupInterval.store(
 		rftl::chrono::duration_cast<SafetyTime>( duration ).count(),
-		rftl::memory_order::memory_order_release );
+		rftl::memory_order::release );
 }
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -123,7 +123,7 @@ void AsyncThread::WorkThread( AsyncThread& parent )
 {
 	static constexpr auto shouldForceTerminate = []( AsyncThread& parent ) -> bool //
 	{
-		return parent.mRunFlag.load( rftl::memory_order::memory_order_acquire ) == false;
+		return parent.mRunFlag.load( rftl::memory_order::acquire ) == false;
 	};
 
 	// NOTE: Callback changes are locked for the entire lifetime of the thread

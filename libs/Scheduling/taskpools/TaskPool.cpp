@@ -17,14 +17,14 @@ void TaskPool::SetListener( TaskPoolListener&& listener )
 
 void TaskPool::SetScheduler( TaskScheduler* scheduler )
 {
-	mScheduler.store( scheduler, rftl::memory_order::memory_order_release );
+	mScheduler.store( scheduler, rftl::memory_order::release );
 }
 
 
 
 void TaskPool::OnTasksNewlyAvailable()
 {
-	TaskScheduler* scheduler = mScheduler.load( rftl::memory_order::memory_order_acquire );
+	TaskScheduler* scheduler = mScheduler.load( rftl::memory_order::acquire );
 	if( scheduler )
 	{
 		scheduler->OnTasksNewlyAvailable( this );

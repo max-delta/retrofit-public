@@ -19,7 +19,7 @@ HeapAllocator::HeapAllocator( ExplicitDefaultConstruct )
 
 HeapAllocator::~HeapAllocator()
 {
-	if( GetCurrentCount() > 0 && mHasRelinquishedAllAllocations.load( rftl::memory_order::memory_order_acquire ) == false )
+	if( GetCurrentCount() > 0 && mHasRelinquishedAllAllocations.load( rftl::memory_order::acquire ) == false )
 	{
 		RF_RETAIL_FATAL_MSG( "~HeapAllocator()", "Non-zero allocation count" );
 	}
@@ -31,12 +31,12 @@ HeapAllocator::~HeapAllocator()
 
 void* HeapAllocator::Allocate( size_t size )
 {
-	if( mHasRelinquishedAllAllocations.load( rftl::memory_order::memory_order_acquire ) )
+	if( mHasRelinquishedAllAllocations.load( rftl::memory_order::acquire ) )
 	{
 		RF_RETAIL_FATAL_MSG( "HeapAllocator::Allocate(...)", "Allocations relinquished" );
 	}
 
-	mAllocCount.fetch_add( 1, rftl::memory_order::memory_order_acq_rel );
+	mAllocCount.fetch_add( 1, rftl::memory_order::acq_rel );
 	return platform::AllocateInLargeDynamicHeap( mHeapHandle, size );
 }
 
@@ -56,7 +56,7 @@ void* HeapAllocator::Allocate( size_t size, size_t align )
 
 void HeapAllocator::Delete( void* ptr )
 {
-	mAllocCount.fetch_sub( 1, rftl::memory_order::memory_order_acq_rel );
+	mAllocCount.fetch_sub( 1, rftl::memory_order::acq_rel );
 	platform::DeleteInLargeDynamicHeap( mHeapHandle, ptr );
 }
 
@@ -78,14 +78,14 @@ size_t HeapAllocator::GetCurrentSize() const
 
 size_t HeapAllocator::GetCurrentCount() const
 {
-	return mAllocCount.load( rftl::memory_order::memory_order_acquire );
+	return mAllocCount.load( rftl::memory_order::acquire );
 }
 
 
 
 void HeapAllocator::RelinquishAllAllocations()
 {
-	mHasRelinquishedAllAllocations.store( true, rftl::memory_order::memory_order_release );
+	mHasRelinquishedAllAllocations.store( true, rftl::memory_order::release );
 }
 
 ///////////////////////////////////////////////////////////////////////////////

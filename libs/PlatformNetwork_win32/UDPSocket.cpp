@@ -14,10 +14,10 @@ namespace RF::platform::network {
 ///////////////////////////////////////////////////////////////////////////////
 
 UDPSocket::UDPSocket( UDPSocket&& rhs )
-	: mShutdown( rhs.mShutdown.load( rftl::memory_order::memory_order_acquire ) )
+	: mShutdown( rhs.mShutdown.load( rftl::memory_order::acquire ) )
 {
-	shim::SOCKET const transfer = rhs.mSocket.exchange( shim::kINVALID_SOCKET, rftl::memory_order::memory_order_acq_rel );
-	mSocket.store( transfer, rftl::memory_order::memory_order_release );
+	shim::SOCKET const transfer = rhs.mSocket.exchange( shim::kINVALID_SOCKET, rftl::memory_order::acq_rel );
+	mSocket.store( transfer, rftl::memory_order::release );
 }
 
 
@@ -27,9 +27,9 @@ UDPSocket& UDPSocket::operator=( UDPSocket&& rhs )
 	if( this != &rhs )
 	{
 		CloseSocketIfValid();
-		shim::SOCKET const transfer = rhs.mSocket.exchange( shim::kINVALID_SOCKET, rftl::memory_order::memory_order_acq_rel );
-		mShutdown.store( rhs.mShutdown.load( rftl::memory_order::memory_order_acquire ), rftl::memory_order::memory_order_release );
-		mSocket.store( transfer, rftl::memory_order::memory_order_release );
+		shim::SOCKET const transfer = rhs.mSocket.exchange( shim::kINVALID_SOCKET, rftl::memory_order::acq_rel );
+		mShutdown.store( rhs.mShutdown.load( rftl::memory_order::acquire ), rftl::memory_order::release );
+		mSocket.store( transfer, rftl::memory_order::release );
 	}
 	return *this;
 }
@@ -250,14 +250,14 @@ bool UDPSocket::MakeNonBlocking()
 
 bool UDPSocket::IsValidSocketHandle() const
 {
-	return mSocket.load( rftl::memory_order::memory_order_acquire ) != shim::kINVALID_SOCKET;
+	return mSocket.load( rftl::memory_order::acquire ) != shim::kINVALID_SOCKET;
 }
 
 
 
 shim::SOCKET UDPSocket::GetMutableSocketHandle()
 {
-	return mSocket.load( rftl::memory_order::memory_order_acquire );
+	return mSocket.load( rftl::memory_order::acquire );
 }
 
 
@@ -265,14 +265,14 @@ shim::SOCKET UDPSocket::GetMutableSocketHandle()
 void UDPSocket::InitSocketHandle( shim::SOCKET socket )
 {
 	RF_ASSERT( IsValid() == false );
-	mSocket.store( socket, rftl::memory_order::memory_order_release );
+	mSocket.store( socket, rftl::memory_order::release );
 }
 
 
 
 void UDPSocket::ClearSocketHandle()
 {
-	mSocket.store( shim::kINVALID_SOCKET, rftl::memory_order::memory_order_release );
+	mSocket.store( shim::kINVALID_SOCKET, rftl::memory_order::release );
 }
 
 
@@ -281,7 +281,7 @@ bool UDPSocket::PeekWriteNonBlocking()
 {
 	win32::fd_set socketSet = {};
 	socketSet.fd_count = 1;
-	socketSet.fd_array[0] = mSocket.load( rftl::memory_order::memory_order_acquire );
+	socketSet.fd_array[0] = mSocket.load( rftl::memory_order::acquire );
 
 	win32::timeval const timeout = { 0, 0 };
 	int const selectResult = win32::select(
@@ -300,7 +300,7 @@ bool UDPSocket::PeekReadNonBlocking()
 {
 	win32::fd_set socketSet = {};
 	socketSet.fd_count = 1;
-	socketSet.fd_array[0] = mSocket.load( rftl::memory_order::memory_order_acquire );
+	socketSet.fd_array[0] = mSocket.load( rftl::memory_order::acquire );
 
 	win32::timeval const timeout = { 0, 0 };
 	int const selectResult = win32::select(
@@ -362,7 +362,7 @@ void UDPSocket::ShutdownSocketIfValid()
 		return;
 	}
 
-	bool const previousShutdown = mShutdown.exchange( true, rftl::memory_order::memory_order_acq_rel );
+	bool const previousShutdown = mShutdown.exchange( true, rftl::memory_order::acq_rel );
 	if( previousShutdown )
 	{
 		// Already shutdown

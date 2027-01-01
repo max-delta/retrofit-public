@@ -68,7 +68,7 @@ public:
 		else
 		{
 			// May be able to rollover, check and prevent that
-			ID const currentID = mStorage.load( rftl::memory_order::memory_order_acquire );
+			ID const currentID = mStorage.load( rftl::memory_order::acquire );
 			static_assert( kFinal + 1 > kFinal, "Unexpected rollover" );
 			if( currentID > kFinal )
 			{
@@ -77,7 +77,7 @@ public:
 			}
 		}
 
-		ID const newID = mStorage.fetch_add( 1, rftl::memory_order::memory_order_acq_rel );
+		ID const newID = mStorage.fetch_add( 1, rftl::memory_order::acq_rel );
 		RF_ASSERT_MSG( newID != kInvalid, "Invalid ID generation, probabaly from roll-over" );
 		return newID;
 	}
@@ -85,7 +85,7 @@ public:
 	// Thread-safe
 	ID GetLastGeneratedID() const
 	{
-		ID const nextID = mStorage.load( rftl::memory_order::memory_order_acquire );
+		ID const nextID = mStorage.load( rftl::memory_order::acquire );
 		RF_ASSERT_MSG( nextID > kInvalid, "Invalid ID generation, probabaly from roll-over" );
 		return nextID - 1;
 	}

@@ -65,14 +65,14 @@ public:
 	{
 		// x86 32/64:
 		//  mov reg, [var]
-		return mStrongCount.load( rftl::memory_order::memory_order_acquire );
+		return mStrongCount.load( rftl::memory_order::acquire );
 	}
 
 	CountType GetWeakCount() const
 	{
 		// x86 32/64:
 		//  mov reg, [var]
-		return mWeakCount.load( rftl::memory_order::memory_order_acquire );
+		return mWeakCount.load( rftl::memory_order::acquire );
 	}
 
 	void IncreaseStrongCount()
@@ -85,7 +85,7 @@ public:
 		{
 			// x86 32/64:
 			//  mov reg, [var]
-			CountType const currentCount = mStrongCount.load( rftl::memory_order::memory_order_acquire );
+			CountType const currentCount = mStrongCount.load( rftl::memory_order::acquire );
 			if( currentCount == 0 )
 			{
 				return;
@@ -94,7 +94,7 @@ public:
 			// x86 32/64:
 			//  lock cmpxchg [var], reg
 			CountType expected = currentCount;
-			bool const written = mStrongCount.compare_exchange_weak( expected, currentCount + 1, rftl::memory_order::memory_order_acq_rel );
+			bool const written = mStrongCount.compare_exchange_weak( expected, currentCount + 1, rftl::memory_order::acq_rel );
 			if( written )
 			{
 				return;
@@ -107,7 +107,7 @@ public:
 	{
 		// x86 32/64:
 		//  lock xadd [var], reg(-1)
-		CountType const previousValue = mStrongCount.fetch_sub( 1, rftl::memory_order::memory_order_acq_rel );
+		CountType const previousValue = mStrongCount.fetch_sub( 1, rftl::memory_order::acq_rel );
 		if( previousValue == 1 )
 		{
 			// NOTE: At this time, the strong count is 0, so any attempt to
@@ -129,14 +129,14 @@ public:
 	{
 		// x86 32/64:
 		//  lock xadd [var], reg(1)
-		mWeakCount.fetch_add( 1, rftl::memory_order::memory_order_release );
+		mWeakCount.fetch_add( 1, rftl::memory_order::release );
 	}
 
 	void DecreaseWeakCount()
 	{
 		// x86 32/64:
 		//  lock xadd [var], reg(-1)
-		CountType const previousValue = mWeakCount.fetch_sub( 1, rftl::memory_order::memory_order_acq_rel );
+		CountType const previousValue = mWeakCount.fetch_sub( 1, rftl::memory_order::acq_rel );
 		if( previousValue == 1 )
 		{
 			DeleteSelf();

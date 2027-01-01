@@ -26,8 +26,8 @@ TaskScheduler::RegisteredWorker::RegisteredWorker( RegisteredWorker&& rhs )
 	, RF_MOVE_CONSTRUCT( mActiveTaskID )
 	, RF_MOVE_CONSTRUCT( mActiveTask )
 	, RF_MOVE_CONSTRUCT( mActivePool )
-	, mFlaggedAsActive( rhs.mFlaggedAsActive.load( rftl::memory_order::memory_order_acquire ) )
-	, mFlaggedForUnregistration( rhs.mFlaggedForUnregistration.load( rftl::memory_order::memory_order_acquire ) )
+	, mFlaggedAsActive( rhs.mFlaggedAsActive.load( rftl::memory_order::acquire ) )
+	, mFlaggedForUnregistration( rhs.mFlaggedForUnregistration.load( rftl::memory_order::acquire ) )
 {
 	//
 }
@@ -42,8 +42,8 @@ TaskScheduler::RegisteredWorker& TaskScheduler::RegisteredWorker::operator=( Reg
 		RF_MOVE_ASSIGN( mActiveTaskID );
 		RF_MOVE_ASSIGN( mActiveTask );
 		RF_MOVE_ASSIGN( mActivePool );
-		this->mFlaggedAsActive.store( rhs.mFlaggedAsActive.load( rftl::memory_order::memory_order_acquire ), rftl::memory_order::memory_order_release );
-		this->mFlaggedForUnregistration.store( rhs.mFlaggedForUnregistration.load( rftl::memory_order::memory_order_acquire ), rftl::memory_order::memory_order_release );
+		this->mFlaggedAsActive.store( rhs.mFlaggedAsActive.load( rftl::memory_order::acquire ), rftl::memory_order::release );
+		this->mFlaggedForUnregistration.store( rhs.mFlaggedForUnregistration.load( rftl::memory_order::acquire ), rftl::memory_order::release );
 	}
 	return *this;
 }
@@ -128,10 +128,10 @@ void TaskScheduler::UnregisterWorker( WeakPtr<TaskWorker> const& worker )
 			}
 
 			// Flag for removal
-			registration.mFlaggedForUnregistration.store( true, rftl::memory_order::memory_order_release );
+			registration.mFlaggedForUnregistration.store( true, rftl::memory_order::release );
 
 			// Attempt to block dispatching
-			bool const wasActive = registration.mFlaggedAsActive.exchange( true, rftl::memory_order::memory_order_acq_rel );
+			bool const wasActive = registration.mFlaggedAsActive.exchange( true, rftl::memory_order::acq_rel );
 			if( wasActive )
 			{
 				// In use, will need to wait to remove
@@ -202,8 +202,8 @@ void TaskScheduler::UnregisterPool( WeakPtr<TaskPool> const& pool )
 
 void TaskScheduler::StartDispatching()
 {
-	RF_ASSERT( mDispatchingPermitted.load( rftl::memory_order::memory_order_acquire ) == false );
-	mDispatchingPermitted.store( true, rftl::memory_order::memory_order_release );
+	RF_ASSERT( mDispatchingPermitted.load( rftl::memory_order::acquire ) == false );
+	mDispatchingPermitted.store( true, rftl::memory_order::release );
 
 	AttemptDispatch();
 }
@@ -212,8 +212,8 @@ void TaskScheduler::StartDispatching()
 
 void TaskScheduler::StopDispatching( bool blockUntilWorkersIdle )
 {
-	RF_ASSERT( mDispatchingPermitted.load( rftl::memory_order::memory_order_acquire ) == true );
-	mDispatchingPermitted.store( false, rftl::memory_order::memory_order_release );
+	RF_ASSERT( mDispatchingPermitted.load( rftl::memory_order::acquire ) == true );
+	mDispatchingPermitted.store( false, rftl::memory_order::release );
 
 	if( blockUntilWorkersIdle )
 	{
@@ -223,7 +223,7 @@ void TaskScheduler::StopDispatching( bool blockUntilWorkersIdle )
 			// This should only happen if someone starts dispatching while
 			//  we're trying to stop, which means we can't honor the request to
 			//  block properly
-			RF_ASSERT( mDispatchingPermitted.load( rftl::memory_order::memory_order_acquire ) == false );
+			RF_ASSERT( mDispatchingPermitted.load( rftl::memory_order::acquire ) == false );
 
 			if( AreAllWorkersIdle() )
 			{
@@ -241,7 +241,7 @@ void TaskScheduler::StopDispatching( bool blockUntilWorkersIdle )
 bool TaskScheduler::AllTasksAreCurrentlyCompleted() const
 {
 	RF_ASSERT_MSG(
-		mDispatchingPermitted.load( rftl::memory_order::memory_order_acquire ) == false,
+		mDispatchingPermitted.load( rftl::memory_order::acquire ) == false,
 		"It is meaninglessly dangerous to check worker state when workers can"
 		" still receive newly dispatched work" );
 
@@ -316,7 +316,7 @@ void TaskScheduler::OnWorkComplete( TaskWorker* worker, Task* task, TaskState ne
 		RegisteredWorker& registration = *foundWorker;
 		RF_ASSERT( registration.mActiveTask == task );
 		RF_ASSERT( registration.mActiveTaskID != kInvalidTaskID );
-		RF_ASSERT( registration.mFlaggedAsActive.load( rftl::memory_order::memory_order_acquire ) );
+		RF_ASSERT( registration.mFlaggedAsActive.load( rftl::memory_order::acquire ) );
 
 		TaskID const taskID = registration.mActiveTaskID;
 		WeakPtr<TaskPool> weakPool = registration.mActivePool;
@@ -347,14 +347,14 @@ void TaskScheduler::OnWorkComplete( TaskWorker* worker, Task* task, TaskState ne
 			}
 		}
 
-		if( registration.mFlaggedForUnregistration.load( rftl::memory_order::memory_order_acquire ) )
+		if( registration.mFlaggedForUnregistration.load( rftl::memory_order::acquire ) )
 		{
 			shouldRemove = true;
 		}
 		else
 		{
 			// Clear worker for more work
-			registration.mFlaggedAsActive.store( false, rftl::memory_order::memory_order_release );
+			registration.mFlaggedAsActive.store( false, rftl::memory_order::release );
 		}
 	}
 
@@ -378,7 +378,7 @@ void TaskScheduler::OnTasksNewlyAvailable( TaskPool* pool )
 
 void TaskScheduler::AttemptDispatch()
 {
-	if( mDispatchingPermitted.load( rftl::memory_order::memory_order_acquire ) == false )
+	if( mDispatchingPermitted.load( rftl::memory_order::acquire ) == false )
 	{
 		// Dispatching currently disabled
 		return;
@@ -387,13 +387,13 @@ void TaskScheduler::AttemptDispatch()
 	ReaderLock lock{ mWorkerLock };
 	for( RegisteredWorker& worker : mWorkers )
 	{
-		if( worker.mFlaggedForUnregistration.load( rftl::memory_order::memory_order_acquire ) )
+		if( worker.mFlaggedForUnregistration.load( rftl::memory_order::acquire ) )
 		{
 			continue;
 		}
 
 		// Flag as active before dispatching
-		bool const wasActive = worker.mFlaggedAsActive.exchange( true, rftl::memory_order::memory_order_acq_rel );
+		bool const wasActive = worker.mFlaggedAsActive.exchange( true, rftl::memory_order::acq_rel );
 		if( wasActive )
 		{
 			continue;
@@ -403,7 +403,7 @@ void TaskScheduler::AttemptDispatch()
 		if( dispatched == false )
 		{
 			// Failed to actually dispatch, undo active flagging
-			worker.mFlaggedAsActive.store( false, rftl::memory_order::memory_order_release );
+			worker.mFlaggedAsActive.store( false, rftl::memory_order::release );
 		}
 	}
 }
@@ -412,7 +412,7 @@ void TaskScheduler::AttemptDispatch()
 
 bool TaskScheduler::AttemptDispatch( RegisteredWorker& worker )
 {
-	RF_ASSERT( worker.mFlaggedAsActive.load( rftl::memory_order::memory_order_acquire ) );
+	RF_ASSERT( worker.mFlaggedAsActive.load( rftl::memory_order::acquire ) );
 	RF_ASSERT( worker.mActiveTaskID == kInvalidTaskID );
 	RF_ASSERT( worker.mActiveTask == nullptr );
 	RF_ASSERT( worker.mActivePool == nullptr );
@@ -430,7 +430,7 @@ bool TaskScheduler::AttemptDispatch( RegisteredWorker& worker )
 		{
 			continue;
 		}
-		size_t const startIndex = priorityBlock.mLastDispatchIndex.load( rftl::memory_order::memory_order_acquire ) + 1;
+		size_t const startIndex = priorityBlock.mLastDispatchIndex.load( rftl::memory_order::acquire ) + 1;
 		size_t index = startIndex % numPools;
 		for( size_t loopCount = 0; loopCount < numPools; loopCount++ )
 		{
@@ -449,7 +449,7 @@ bool TaskScheduler::AttemptDispatch( RegisteredWorker& worker )
 				// Mark the dispatch
 				// NOTE: Race condition with other dispatching threads, but
 				//  don't really care
-				priorityBlock.mLastDispatchIndex.store( index, rftl::memory_order::memory_order_release );
+				priorityBlock.mLastDispatchIndex.store( index, rftl::memory_order::release );
 
 				// Push work to worker and return
 				worker.mActivePool = weakPool;
@@ -478,7 +478,7 @@ bool TaskScheduler::AreAllWorkersIdle() const
 	ReaderLock lock{ mWorkerLock };
 	for( RegisteredWorker const& worker : mWorkers )
 	{
-		if( worker.mFlaggedAsActive.load( rftl::memory_order::memory_order_acquire ) )
+		if( worker.mFlaggedAsActive.load( rftl::memory_order::acquire ) )
 		{
 			return false;
 		}
