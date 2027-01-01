@@ -1,6 +1,7 @@
 #pragma once
 #include "core_math/Hash.h"
 #include "core/meta/Empty.h"
+#include "core/idgen.h"
 #include "core/macros.h"
 
 #include "rftl/unordered_map"
@@ -122,6 +123,9 @@ template<
 	typename TAlloc = rftl::allocator<TStateID>>
 class ActionDatabase
 {
+	RF_NO_COPY( ActionDatabase );
+	RF_DEFAULT_MOVE( ActionDatabase );
+
 	//
 	// Types and constants
 public:
@@ -131,7 +135,8 @@ public:
 	using AllocatorTraits = rftl::allocator_traits<Allocator>;
 	using Action = Action<TStateID, TStateValue, TMetaValue, Hash, Equals, Allocator>;
 	using ActionID = uint64_t;
-	static constexpr ActionID kInvalidActionID = 0;
+	using ActionIDGenerator = NonloopingIDGenerator<ActionID>;
+	static constexpr ActionID kInvalidActionID = ActionIDGenerator::kInvalid;
 private:
 	using ReboundPair = rftl::pair<ActionID const, Action>;
 	using ReboundPairAllocator = typename AllocatorTraits::template rebind_alloc<ReboundPair>;
@@ -153,7 +158,7 @@ public:
 
 	ActionID AddAction( Action&& action )
 	{
-		ActionID const newActionID = ++mActionIDGenerator;
+		ActionID const newActionID = mActionIDGenerator.Generate();
 		mActionsByID.emplace( newActionID, rftl::move( action ) );
 		return newActionID;
 	}
@@ -193,7 +198,7 @@ public:
 	//
 	// Private data
 private:
-	ActionID mActionIDGenerator = kInvalidActionID;
+	ActionIDGenerator mActionIDGenerator;
 	ActionsByID mActionsByID;
 };
 

@@ -45,6 +45,9 @@ template<
 	typename TAlloc = rftl::allocator<TStateID>>
 class PartialPlanner
 {
+	RF_NO_COPY( PartialPlanner );
+	RF_DEFAULT_MOVE( PartialPlanner );
+
 	//
 	// Forwards
 private:
@@ -103,6 +106,8 @@ private:
 	//
 	// Public methods
 public:
+	PartialPlanner() = default;
+
 	ActionID AddActionToDatabase( Action&& action );
 	ActionDatabase const& GetActionDatabase() const;
 
