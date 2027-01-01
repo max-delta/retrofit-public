@@ -37,7 +37,7 @@ private:
 
 	using Clock = time::SteadyClock;
 	using ConnectionIdentifier = comm::EndpointIdentifier;
-	using ConnectionIDGen = NonloopingIDGenerator<ConnectionIdentifier>;
+	using ConnectionIDGen = NonLoopingIDGenerator<ConnectionIdentifier>;
 	using Connections = rftl::unordered_map<ConnectionIdentifier, Connection, math::DirectHash>;
 
 

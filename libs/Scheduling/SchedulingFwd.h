@@ -38,7 +38,7 @@ inline constexpr uint8_t kTaskStateMask = static_cast<uint8_t>( TaskState::MaxVa
 inline constexpr uint8_t kTaskPriorityMask = static_cast<uint8_t>( TaskPriority::MaxVal );
 
 using TaskID = uint64_t;
-using TaskIDGenerator = NonloopingIDGenerator<TaskID>;
+using TaskIDGenerator = NonLoopingIDGenerator<TaskID>;
 constexpr TaskID kInvalidTaskID = TaskIDGenerator::kInvalid;
 
 class Task;

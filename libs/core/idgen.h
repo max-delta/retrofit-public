@@ -11,11 +11,11 @@ namespace RF {
 ///////////////////////////////////////////////////////////////////////////////
 
 template<typename BackingType>
-class NonloopingIDGenerator
+class NonLoopingIDGenerator
 {
 	static_assert( rftl::is_integral<BackingType>::value, "Only integral types supported" );
 
-	RF_NO_COPY( NonloopingIDGenerator );
+	RF_NO_COPY( NonLoopingIDGenerator );
 
 	//
 	// Types and constants
@@ -37,17 +37,17 @@ private:
 	//
 	// Public methods
 public:
-	NonloopingIDGenerator() = default;
+	NonLoopingIDGenerator() = default;
 
 	// Thread-safe
-	NonloopingIDGenerator( NonloopingIDGenerator&& rhs )
+	NonLoopingIDGenerator( NonLoopingIDGenerator&& rhs )
 	{
 		ID const newVal = rhs.mStorage.exchange( kInvalid, rftl::memory_order::acq_rel );
 		mStorage.store( newVal, rftl::memory_order::release );
 	}
 
 	// Thread-safe
-	NonloopingIDGenerator& operator=( NonloopingIDGenerator&& rhs )
+	NonLoopingIDGenerator& operator=( NonLoopingIDGenerator&& rhs )
 	{
 		if( this != &rhs )
 		{

@@ -58,7 +58,7 @@ protected:
 	using WriterLock = rftl::unique_lock<rftl::shared_mutex>;
 
 	using Clock = time::SteadyClock;
-	using ConnectionIDGen = NonloopingIDGenerator<ConnectionIdentifier>;
+	using ConnectionIDGen = NonLoopingIDGenerator<ConnectionIdentifier>;
 
 	using Connections = rftl::unordered_map<ConnectionIdentifier, Connection, math::DirectHash>;
 	using ConnectionIDs = rftl::unordered_set<ConnectionIdentifier, math::DirectHash>;

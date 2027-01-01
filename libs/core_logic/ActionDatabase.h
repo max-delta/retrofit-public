@@ -135,7 +135,7 @@ public:
 	using AllocatorTraits = rftl::allocator_traits<Allocator>;
 	using Action = Action<TStateID, TStateValue, TMetaValue, Hash, Equals, Allocator>;
 	using ActionID = uint64_t;
-	using ActionIDGenerator = NonloopingIDGenerator<ActionID>;
+	using ActionIDGenerator = NonLoopingIDGenerator<ActionID>;
 	static constexpr ActionID kInvalidActionID = ActionIDGenerator::kInvalid;
 private:
 	using ReboundPair = rftl::pair<ActionID const, Action>;

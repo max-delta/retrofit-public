@@ -126,10 +126,10 @@ private:
 	// Private data
 private:
 	ManagerIdentifier const mManagerIdentifier;
-	NonloopingIDGenerator<InternalStateIteration> mInternalStateIteration;
+	NonLoopingIDGenerator<InternalStateIteration> mInternalStateIteration;
 
 	ScopeIdentifier const mGenerationScope;
-	NonloopingIDGenerator<ScopedObjectIdentifier> mObjectIDGenerator;
+	NonLoopingIDGenerator<ScopedObjectIdentifier> mObjectIDGenerator;
 
 	ObjectSet mValidObjects;
 

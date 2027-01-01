@@ -6,9 +6,9 @@
 namespace RF {
 ///////////////////////////////////////////////////////////////////////////////
 
-TEST( IDGen, NonloopingIDGenerator )
+TEST( IDGen, NonLoopingIDGenerator )
 {
-	using Gen = NonloopingIDGenerator<uint8_t>;
+	using Gen = NonLoopingIDGenerator<uint8_t>;
 	Gen gen;
 
 	for( Gen::ID i = Gen::kInitial; i < Gen::kFinal; i++ )
